@@ -1,0 +1,63 @@
+benchmark,questions,runs,note
+GPQA diamond,198.0,16,PR: 198 Diamond questions. Grid: 1/3168 = 198 x 16 epochs averaged.
+FrontierMath-2025-02-28-Private,290.0,1,PR: 300 Tiers 1-3 v1 minus 10 public. No clean grid (mixed epoch counts).
+FrontierMath-Tier-4-2025-07-01-Private,48.0,1,PR: 50 Tier 4 v1 minus 2 public. No clean grid.
+FrontierMath-Tiers-1-3-v2-Private,285.0,1,"PR: 295 minus 10 public (unverified). Grid: 1/285 exactly, confirming."
+FrontierMath-Tier-4-v2-Private,41.0,1,PR: 43 minus 2 public (unverified). No clean grid.
+MATH level 5,1324.0,8,PR: Level 5 problems of the MATH test split. Grid: 1/10592 = 1324 x 8 epochs averaged.
+OTIS Mock AIME 2024-2025,45.0,16,PR: 3 x 15 problems. Grid: 1/720 = 45 x 16 epochs (some runs 8).
+SWE-Bench verified,484.0,1,PR: 484 of 500 instances evaluated by Epoch. Grid weak (0.83 at 484 x 7).
+SimpleQA Verified,1000.0,1,"PR: full 1,000-prompt set. No clean grid."
+Chess Puzzles,100.0,1,PR: 100 positions. Grid: 1/100 exactly.
+EBR-bench,21.0,30,PR: single scenario scored as % of 21 objectives. Grid: 1/630 = 21 x 30.
+Mystery Game Puzzles,100.0,1,PR: 100 positions. Grid: 1/100 exactly.
+MirrorCode,30.0,1,PR: 15 programs x 2 languages. Scores partly continuous; no clean grid.
+Aider polyglot,225.0,1,PR: 225 Exercism exercises. Grid: 1/225 (0.97).
+ANLI,3200.0,1,"PR: R1 1,000 + R2 1,000 + R3 1,200 test. Source reports 3 decimals."
+ARC-AGI,100.0,1,PR: 100-task semi-private set assumed. Partial credit per task; no clean grid.
+ARC AI2,1172.0,1,"PR: Challenge test split (metadata score column is 'Challenge score'); Easy+Challenge would be 3,548."
+Balrog,,1,"PR: no count; 6 game environments, score is mean progression. Residual-implied count used."
+BBH,6511.0,1,PR: sum of 27 subtask test splits.
+CadEval,25.0,2,PR: 25 tasks with multiple replicates. Source reports 2 decimals. Replicate count not documented; 2 inferred from grid (13 of 14 scores fit 25 x 2).
+Cybench,40.0,5,PR: 40 CTF tasks. Grid: 1/200 = 40 x 5 runs.
+DeepResearch Bench,89.0,1,PR: 89 tasks (leaderboard lists 91). Rubric scores are continuous per task.
+Fiction.LiveBench,36.0,8,"PR: 36 questions, 16k-token bucket (unverified). Grid: 1/288 = 36 x 8."
+GeoBench,500.0,1,PR: no fixed count; 5 maps x ~100 images = 500 by the PR note. Source reports 2 decimals.
+GSM8K,1319.0,1,PR: test split.
+GSO-Bench,102.0,1,PR: 102 optimization tasks.
+HellaSwag,10042.0,1,PR: validation split.
+LAMBADA,5153.0,1,PR: test split.
+Lech Mazur Writing,500.0,1,"PR: 500 stories, graded by 7 LLM graders on a rubric; per-story score continuous."
+MMLU,14042.0,1,"PR: test split, 57 subjects."
+OpenBookQA,500.0,1,PR: test split. Grid: 1/500 exactly.
+OSWorld,361.0,1,PR: OSWorld-Verified set (unverified; original 369).
+PIQA,1838.0,1,PR: validation split.
+ScienceQA,4241.0,1,PR: test split.
+SimpleBench,213.0,5,PR: 213 private questions (unverified); score is AVG@5.
+Terminal Bench,89.0,10,"PR: Terminal-Bench 2.0, 89 tasks; 'Accuracy mean' over runs. Runs not documented; 10 inferred from grid (scores fit 89 x 5 or 89 x 10)."
+The Agent Company,175.0,1,PR: 175 tasks. Grid: 1/175 exactly.
+TriviaQA,11313.0,1,PR: unfiltered validation split (split usage varies).
+VPCT,100.0,4,PR: 100 images (unverified). Grid: 1/400 = 100 x 4.
+WeirdML,17.0,1,"PR: 17 tasks averaged, each scored by accuracy on a test set over 5 runs; per-task score continuous. Residual-implied count likely larger."
+Winogrande,1267.0,1,PR: validation split.
+APEX-Agents,480.0,1,PR: 480 tasks.
+ARC-AGI-2,120.0,1,PR: 120-task semi-private set assumed. No clean grid.
+HLE,2500.0,1,"PR: 2,500 questions. Grid: 1/2500 (0.96)."
+PostTrainBench,28.0,1,"PR: 28 base-model x benchmark configurations; score is a weighted average of accuracies, continuous. Residual-implied count likely larger."
+ExploitBench,41.0,16,"PR: 41 bugs, each graded on 16 flags. Grid: 1/656 = 41 x 16 flags. Runs column holds the 16 flags."
+Remote Labor Index,240.0,1,PR: 240 projects (unverified).
+GDPval,220.0,1,PR: 220 gold tasks; win rate vs experts.
+CL-bench,1899.0,1,"PR: 1,899 tasks."
+CL-bench Life,405.0,1,PR: 405 context-task pairs.
+OSWorld 2.0,108.0,1,"PR: 108 workflows, binary accuracy at 500 steps."
+Surface Evolver Bench,16.0,10,PR: 16 tasks (unverified). Grid: 1/160 = 16 x 10.
+METR Time Horizons,228.0,1,PR: 228 tasks in the TH-1.1 suite; metadata score column is average_score over tasks.
+DeepSWE,113.0,4,"PR: 113 tasks, each config run 4 times."
+ProofBench,100.0,1,PR: 100 private problems (unverified). Grid: 1/100 exactly.
+FrontierCode,100.0,1,PR: 100-task main subset (unverified).
+LMCA,1461.0,1,"PR: 1,461 arguments (unverified); score ceiling 0.85 in metadata."
+DTBench,407.0,1,PR: 407 scored questions (unverified).
+Furniture Assembly,120.0,1,"Not in PR. Grid: 1/120 exactly, taken as the count."
+FrontierSWE,34.0,1,PR: 34 tasks per v2 blog (unverified; repo has 17).
+SpireClimb,133.0,1,"Mean of two win rates: Slay the Spire 1 A20 Heart (60 runs) and Slay the Spire 2 A10 (75 runs), implied by score granularity and stderr in spireclimb_*.csv. Effective N of the mean ~ 1/((1/60+1/75)/4) = 133."
+WeirdML v3,11.0,1,"Scraper: 11 tasks in 15 configurations (hinted/hintless twins count half), equal task weights; score column is mean final effective score, continuous per task. Treated like WeirdML."
