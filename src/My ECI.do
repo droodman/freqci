@@ -66,10 +66,10 @@ mata st_matrix("myslope" ,  st_matrix("myslope" )                     / S       
 * scatters of Epoch and fracreg results
 cap frame create official_eci
 // frame official_eci: import delimited "https://epoch.ai/data/eci_scores.csv", clear
-frame official_eci: import delimited "D:\OneDrive\Documents\Work\Clients & prospects\EpochAI\ECI\data\eci_scores_uniform_12k.csv", clear
+frame official_eci: import delimited "D:\OneDrive\Documents\Work\Clients & prospects\EpochAI\ECI\freqci\data\eci_scores.csv", clear  // the Bayesian ECI
 cap frame create official_edi
 // frame official_edi: import delimited "https://epoch.ai/data/edi_scores.csv", clear
-frame official_edi: import delimited "D:\OneDrive\Documents\Work\Clients & prospects\EpochAI\ECI\data\edi_scores_uniform_12k.csv", clear
+frame official_edi: import delimited "D:\OneDrive\Documents\Work\Clients & prospects\EpochAI\ECI\freqci\data\edi_scores.csv", clear
 frame official_edi: cap ren benchmark benchmark_name
 
 frame copy default models, replace

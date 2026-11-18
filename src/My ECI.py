@@ -42,11 +42,25 @@ quasi-generalized PML.
 import http.client
 import time
 import urllib.request
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+# Where this code is. Run as a script: __file__. Run interactively (e.g. Shift+Enter in VS Code): the Interactive
+# Window sets __vsc_ipynb_file__; the Python terminal sets neither, so src/ is looked for in the working directory,
+# in its src/, or in src/ one folder down (e.g. freqci/src from the folder above the project).
+_this = globals().get("__file__") or globals().get("__vsc_ipynb_file__")
+_cwd = Path.cwd()
+src = Path(_this).resolve().parent if _this else next(
+    (p for p in [_cwd, _cwd / "src", *sorted(_cwd.glob("*/src"))] if (p / "eci_data.py").exists()), None)
+if src is None:
+    raise FileNotFoundError(f"cannot find this project's src/ from {_cwd}; change to the project folder first")
+here = src.parent   # project root: data/ and output/
+if str(src) not in sys.path:
+    sys.path.insert(0, str(src))   # so the local modules (eci_data, fraclogit, ...) import however this is run
 
 import eci_data
 import statsmodels.api as sm
@@ -208,10 +222,6 @@ class HetFracLogit(GenericLikelihoodModel):
 
 
 if __name__ == "__main__":
-    # this script is in src/; data/ and output/ are in the project root above it.
-    # Run interactively (no __file__), the working directory is taken to be the project root.
-    src = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd() / "src"   # this code
-    here = src.parent   # project root: data/ and output/
     outdir = here / "output" / "fraclogit"   # tables and arrays this script writes
     outdir.mkdir(parents=True, exist_ok=True)
 
@@ -293,12 +303,13 @@ if __name__ == "__main__":
     # ------------------------------------------------------------------ my results, by model and by benchmark
     my_models = (
         df.assign(releasedate=pd.to_datetime(df["date"], format="%Y-%m-%d"))
-        .groupby("model", sort=True)[["releasedate", "model_id"]]
+        .groupby("model", sort=True)[["releasedate"]]
         .first()
         .assign(myeci=myeci, myeci_lo=myeci_lo, myeci_hi=myeci_hi)
     )
     my_models["myciwidth"] = my_models["myeci_hi"] - my_models["myeci_lo"]
-    my_benchs = df.groupby("benchmark", sort=True)[["benchmark_id"]].first().assign(myedi=myedi, myslope=myslope)
+    my_benchs = pd.DataFrame({"myedi": myedi, "myslope": myslope}, index=sorted(df["benchmark"].unique()))
+    my_benchs.index.name = "benchmark"
 
     # ------------------------------------------------------------------ scatter plots
     BLUE, KELLY_GREEN, GRAY = "#2a78d6", "#4cbb17", "#c8c7c1"
@@ -332,9 +343,8 @@ if __name__ == "__main__":
     # eci_ci_low, eci_ci_high; and scores by benchmark, with (after the renames given here)
     # benchmark_name, edi, estimated_slope_scaled. The label goes into the figure file names.
     comparisons = {
-        "public": ("eci_scores.csv", "edi_scores.csv", {}),  # Epoch's published scores
-        "uniform_12k": ("eci_scores_uniform_12k.csv", "edi_scores_uniform_12k.csv",  # colleagues' Bayesian layer, work in progress
-                        {"benchmark": "benchmark_name", "discriminability_scaled": "estimated_slope_scaled"}),
+        "public": ("eci_scores.csv", "edi_scores.csv", {}),  # Epoch's published scores: the Bayesian ECI
+        "freq_2026-10-13": ("eci_scores 2026-10-13.csv", "edi_scores 2026-10-13.csv", {}),  # the earlier frequentist ECI
     }
 
     for label, (eci_file, edi_file, edi_renames) in comparisons.items():

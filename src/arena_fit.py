@@ -23,11 +23,25 @@ here). The leverage correction makes the same adjustment benchmark by benchmark.
 
 import time
 import warnings
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+# Where this code is. Run as a script: __file__. Run interactively (e.g. Shift+Enter in VS Code): the Interactive
+# Window sets __vsc_ipynb_file__; the Python terminal sets neither, so src/ is looked for in the working directory,
+# in its src/, or in src/ one folder down (e.g. freqci/src from the folder above the project).
+_this = globals().get("__file__") or globals().get("__vsc_ipynb_file__")
+_cwd = Path.cwd()
+src = Path(_this).resolve().parent if _this else next(
+    (p for p in [_cwd, _cwd / "src", *sorted(_cwd.glob("*/src"))] if (p / "eci_data.py").exists()), None)
+if src is None:
+    raise FileNotFoundError(f"cannot find this project's src/ from {_cwd}; change to the project folder first")
+here = src.parent   # project root: data/ and output/
+if str(src) not in sys.path:
+    sys.path.insert(0, str(src))   # so the local modules (eci_data, fraclogit, ...) import however this is run
 
 import eci_data
 from scipy.stats import norm
@@ -35,8 +49,6 @@ from scipy.stats import norm
 from arena_text import effort, model_metadata
 from fraclogit import FracLogit
 
-src = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd() / "src"   # this code
-here = src.parent   # project root: data/ and output/
 outdir = here / "output" / "arena"   # tables and arrays this script writes
 outdir.mkdir(parents=True, exist_ok=True)
 

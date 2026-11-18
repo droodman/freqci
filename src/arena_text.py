@@ -3,7 +3,8 @@
 Writes data/arena_text.csv: one Arena score per ECI model, with its CI and vote count.
 
 Matching follows bench_scraper's ModelMatcher (external-src/bench-scraper): exact match on Epoch's
-model-version ID or display name, then the raw names in its configs/mappings.yaml (human mappings
+model-version ID or display name, then the raw names in its configs/mappings.yaml, copied to
+data/bench_scraper_mappings.yaml (human mappings
 for every leaderboard it scrapes, used here as aliases), then exact match after its
 normalize_model_name. Matched versions map to ECI models through model_group in Epoch's
 model_metadata.csv. Names those steps miss were reviewed by hand against fuzzy candidates
@@ -18,14 +19,27 @@ import time
 import urllib.parse
 import urllib.request
 import zipfile
+import sys
 from pathlib import Path
 
 import pandas as pd
 import yaml
-
-src = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd() / "src"   # this code
+# Where this code is. Run as a script: __file__. Run interactively (e.g. Shift+Enter in VS Code): the Interactive
+# Window sets __vsc_ipynb_file__; the Python terminal sets neither, so src/ is looked for in the working directory,
+# in its src/, or in src/ one folder down (e.g. freqci/src from the folder above the project).
+_this = globals().get("__file__") or globals().get("__vsc_ipynb_file__")
+_cwd = Path.cwd()
+src = Path(_this).resolve().parent if _this else next(
+    (p for p in [_cwd, _cwd / "src", *sorted(_cwd.glob("*/src"))] if (p / "eci_data.py").exists()), None)
+if src is None:
+    raise FileNotFoundError(f"cannot find this project's src/ from {_cwd}; change to the project folder first")
 here = src.parent   # project root: data/ and output/
-MAPPINGS = here / "external-src" / "bench-scraper" / "bench-scraper-main" / "configs" / "mappings.yaml"
+if str(src) not in sys.path:
+    sys.path.insert(0, str(src))   # so the local modules (eci_data, fraclogit, ...) import however this is run
+
+
+# copy of bench-scraper's configs/mappings.yaml (Epoch's bench-scraper repository), kept in data/
+MAPPINGS = here / "data" / "bench_scraper_mappings.yaml"
 
 # Arena name -> ECI model, from review of the names the automatic steps miss. Left out: fine-tunes
 # by third parties (Tulu, Nemotron, SimPO, Hermes, ...), later point releases the ECI lacks, and
@@ -153,8 +167,8 @@ if __name__ == "__main__":
 
     def match(name):
         """(ECI model or None, how)"""
-        if name in MANUAL:
-            return MANUAL[name], "manual"
+        if name in MANUAL:   # reviewed by hand, but the model may since have left the ECI sample
+            return (MANUAL[name] if MANUAL[name] in eci_models else None), "manual"
         for how, lookup, key in (("exact", exact, name.lower()), ("mappings.yaml", alias, name.lower()),
                                  ("normalized", normalized, normalize_model_name(name))):
             if key in lookup:

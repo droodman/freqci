@@ -1,0 +1,3283 @@
+ace:
+  GPT 5 (High): gpt-5-2025-08-07_high
+  GPT 5.1 (High): gpt-5.1-2025-11-13_high
+  GPT 5.2 (High): gpt-5.2-2025-12-11_high
+  Gemini 2.5 Flash (On): gemini-2.5-flash
+  Gemini 2.5 Pro (On): gemini-2.5-pro
+  Gemini 3 Flash (High): gemini-3-flash-preview
+  Gemini 3 Pro (High): gemini-3-pro-preview
+  Opus 4.1: claude-opus-4-1-20250805_unknown
+  Opus 4.5 (High): claude-opus-4-5-20251101_unknown
+  Sonnet 4.5: claude-sonnet-4-5-20250929_unknown
+  o3 (High): o3-2025-04-16_high
+  o3 Pro (High): o3-pro-2025-06-10_high
+aider_polyglot:
+  Codestral 25.01: codestral-2501
+  DeepSeek Chat V2.5: DeepSeek-V2.5
+  DeepSeek Chat V3 (prev): __skip__
+  DeepSeek R1: DeepSeek-R1
+  DeepSeek R1 (0528): DeepSeek-R1-0528
+  DeepSeek R1 + claude-3-5-sonnet-20241022: __skip__
+  DeepSeek V3 (0324): DeepSeek-V3-0324
+  DeepSeek-V3.2-Exp (Chat): deepseek-chat
+  DeepSeek-V3.2-Exp (Reasoner): deepseek-reasoner
+  Gemini 2.0 Pro exp-02-05: gemini-2.0-pro-exp-02-05
+  Gemini 2.5 Pro Preview 03-25: gemini-2.5-pro-preview-03-25
+  Gemini 2.5 Pro Preview 05-06: gemini-2.5-pro-preview-05-06
+  Grok 3 Beta: grok-3-beta
+  Grok 3 Mini Beta (high): grok-3-mini-beta_high
+  Grok 3 Mini Beta (low): grok-3-mini-beta_low
+  Kimi K2: moonshotai/kimi-k2-0905
+  Llama 4 Maverick: Llama-4-Maverick-17B-128E-Instruct
+  Optimus Alpha: __drop__
+  Quasar Alpha: __drop__
+  QwQ-32B: QwQ-32B
+  QwQ-32B + Qwen 2.5 Coder Instruct: __skip__
+  Qwen2.5-Coder-32B-Instruct: Qwen2.5-Coder-32B-Instruct
+  Qwen3 235B A22B diff, no think, Alibaba API: Qwen3-235B-A22B-Instruct-2507
+  Qwen3 32B: Qwen3-32B
+  chatgpt-4o-latest (2025-02-15): chatgpt-4o-01-29-2025
+  chatgpt-4o-latest (2025-03-29): chatgpt-4o-03-27-2025
+  claude-3-5-haiku-20241022: claude-3-5-haiku-20241022
+  claude-3-5-sonnet-20241022: claude-3-5-sonnet-20241022
+  claude-3-7-sonnet-20250219 (32k thinking tokens): claude-3-7-sonnet-20250219_32K
+  claude-3-7-sonnet-20250219 (no thinking): claude-3-7-sonnet-20250219
+  claude-opus-4-20250514 (32k thinking): claude-opus-4-20250514_32K
+  claude-opus-4-20250514 (no think): claude-opus-4-20250514
+  claude-sonnet-4-20250514 (32k thinking): claude-sonnet-4-20250514_32K
+  claude-sonnet-4-20250514 (no thinking): claude-sonnet-4-20250514
+  command-a-03-2025-quality: c4ai-command-a-03-2025
+  gemini-2.0-flash-exp: gemini-2.0-flash-exp
+  gemini-2.0-flash-thinking-exp-01-21: gemini-2.0-flash-thinking-exp-01-21
+  gemini-2.5-flash-preview-04-17 (default): gemini-2.5-flash-preview-04-17
+  gemini-2.5-flash-preview-05-20 (24k think): gemini-2.5-flash-preview-05-20_23K
+  gemini-2.5-flash-preview-05-20 (no think): gemini-2.5-flash-preview-05-20
+  gemini-2.5-pro-preview-06-05 (32k think): gemini-2.5-pro-preview-06-05_32K
+  gemini-2.5-pro-preview-06-05 (default think): gemini-2.5-pro-preview-06-05
+  gemini-exp-1206: gemini-exp-1206
+  gemma-3-27b-it: gemma-3-27b-it
+  gpt-4.1: gpt-4.1-2025-04-14
+  gpt-4.1-mini: gpt-4.1-mini-2025-04-14
+  gpt-4.1-nano: gpt-4.1-nano-2025-04-14
+  gpt-4.5-preview: gpt-4.5-preview-2025-02-27
+  gpt-4o-2024-08-06: gpt-4o-2024-08-06
+  gpt-4o-2024-11-20: gpt-4o-2024-11-20
+  gpt-4o-mini-2024-07-18: gpt-4o-mini-2024-07-18
+  gpt-5 (high): gpt-5-2025-08-07_high
+  gpt-5 (low): gpt-5-2025-08-07_low
+  gpt-5 (medium): gpt-5-2025-08-07_medium
+  gpt-oss-120b (high): openai/gpt-oss-120b_high
+  grok-4 (high): grok-4-0709_high
+  o1-2024-12-17 (high): o1-2024-12-17_high
+  o1-mini-2024-09-12: o1-mini-2024-09-12_unknown
+  o3: o3-2025-04-16_unknown
+  o3 (high): o3-2025-04-16_high
+  o3 (high) + gpt-4.1: __drop__::Composite model
+  o3-mini (high): o3-mini-2025-01-31_high
+  o3-mini (medium): o3-mini-2025-01-31_medium
+  o3-pro (high): o3-pro-2025-06-10_high
+  o4-mini (high): o4-mini-2025-04-16_high
+  openhands-lm-32b-v0.1: openhands-lm-32b-v0.1
+  qwen-max-2025-01-25: qwen-max-2025-01-25
+  yi-lightning: yi-lightning
+ale_bench:
+  claude-4-sonnet: claude-sonnet-4-20250514_32K
+  claude-4.1-opus: claude-opus-4-1-20250805_16K
+  claude-4.5-haiku: claude-haiku-4-5-20251001_32K
+  claude-4.5-opus: claude-opus-4-5-20251101_16K
+  claude-4.5-sonnet: claude-sonnet-4-5-20250929_32K
+  claude-4.6-opus-no-thinking: claude-opus-4-6
+  claude-4.6-sonnet-medium: claude-sonnet-4-6_medium
+  claude-4.7-opus-no-thinking: claude-opus-4-7
+  claude-4.8-opus-high: claude-opus-4-8_high
+  claude-4.8-opus-no-thinking: claude-opus-4-8_none
+  claude-fable-5-high: claude-fable-5_high
+  claude-fable-5.1-high: claude-fable-5-1_high
+  claude-opus-5-high: claude-opus-5_high
+  claude-opus-5.5-high: claude-opus-5-5_high
+  claude-sonnet-5-high: claude-sonnet-5_high
+  codestral-2508: codestral-2508
+  deepseek-r1-0528: DeepSeek-R1-0528
+  deepseek-v3.1-terminus: DeepSeek-V3.1-Terminus
+  deepseek-v4-flash-0731-max: deepseek-v4-flash-0731_max
+  deepseek-v4-flash-high: deepseek-v4-flash_high
+  deepseek-v4-flash-no-thinking: deepseek-v4-flash_none
+  deepseek-v4-pro-0813-max: deepseek-v4-pro-0813_max
+  deepseek-v4-pro-high: deepseek-v4-pro_high
+  deepseek-v4-pro-no-thinking: deepseek-v4-pro_none
+  deepseek-v4.1-flash-max: deepseek-v4.1-flash_max
+  gemini-2.5-flash-lite-thinking: gemini-2.5-flash-lite-preview-06-17-thinking
+  gemini-2.5-flash-thinking: gemini-2.5-flash
+  gemini-2.5-pro-thinking: gemini-2.5-pro_32K
+  gemini-3-flash-preview-high: gemini-3-flash-preview
+  gemini-3-pro-preview-high: gemini-3-pro-preview
+  gemini-3-pro-preview-low: gemini-3-pro-preview
+  gemini-3.1-flash-lite-preview-high: gemini-3.1-flash-lite
+  gemini-3.1-pro-preview-high: gemini-3.1-pro-preview
+  gemini-3.1-pro-preview-low: gemini-3.1-pro-preview
+  gemini-3.5-flash-high: gemini-3.5-flash_high
+  gemini-3.5-flash-lite-high: gemini-3.5-flash-lite_high
+  gemini-3.6-flash-high: gemini-3.6-flash_high
+  gemini-3.7-flash-high: gemini-3.7-flash_high
+  gemini-3.8-flash-high: gemini-3.8-flash_high
+  gemma-4-26b-a4b-it: gemma-4-26b-a4b
+  gemma-4-31b-it: gemma-4-31b-it
+  glm-4.5: glm-4.5
+  glm-4.6: glm-4.6
+  glm-4.7: glm-4.7
+  glm-5: glm-5
+  glm-5-turbo: __defer__
+  glm-5.1: glm-5.1
+  glm-5.2-high: glm-5.2_high
+  glm-5.2-max: glm-5.2_max
+  glm-5.3-flash-high: glm-5.3-flash_high
+  glm-5.3-high: glm-5.3_high
+  gpt-4.1: gpt-4.1-2025-04-14
+  gpt-5: gpt-5-2025-08-07_minimal
+  gpt-5-mini-thinking: gpt-5-mini-2025-08-07_high
+  gpt-5-nano-thinking: gpt-5-nano-2025-08-07_high
+  gpt-5-thinking: gpt-5-2025-08-07_high
+  gpt-5.1-codex-high: gpt-5.1-codex
+  gpt-5.1-codex-max-high: gpt-5.1-codex-max
+  gpt-5.1-codex-max-xhigh: gpt-5.1-codex-max
+  gpt-5.1-thinking: gpt-5.1-2025-11-13_high
+  gpt-5.2-codex-xhigh: gpt-5.2-codex
+  gpt-5.2-high: gpt-5.2-2025-12-11_high
+  gpt-5.2-medium: gpt-5.2-2025-12-11_medium
+  gpt-5.3-codex-xhigh: gpt-5.3-codex_xhigh
+  gpt-5.4-high: gpt-5.4-2026-03-05_high
+  gpt-5.4-medium: gpt-5.4-2026-03-05_medium
+  gpt-5.4-mini-high: gpt-5.4-mini-2026-03-17_high
+  gpt-5.4-nano-high: gpt-5.4-nano-2026-03-17_high
+  gpt-5.4-none: gpt-5.4-2026-03-05_none
+  gpt-5.5-medium: gpt-5.5_medium
+  gpt-5.5-none: gpt-5.5_none
+  gpt-5.5-xhigh: gpt-5.5_xhigh
+  gpt-5.6-luna-max: gpt-5.6-luna_max
+  gpt-5.6-sol-max: gpt-5.6-sol_max
+  gpt-5.6-terra-max: gpt-5.6-terra_max
+  gpt-6-astra-max: gpt-6-astra_max
+  gpt-6-luna-xhigh: gpt-6-luna_xhigh
+  gpt-6-sol-max: gpt-6-sol_max
+  gpt-oss-120b: gpt-oss-120b
+  gpt-oss-20b: gpt-oss-20b
+  grok-4.1-fast: grok-4-1-fast-reasoning
+  grok-4.20-beta: grok-4-20
+  grok-4.3: grok-4.3_unknown
+  grok-4.5-high: grok-4.5_high
+  grok-4.6-xhigh: grok-4.6_xhigh
+  grok-code-fast-1: grok-code-fast-1
+  hy3-high: __defer__
+  inkling-max: Inkling
+  kimi-k2-0905: moonshotai/kimi-k2-0905
+  kimi-k2-thinking: kimi-k2-thinking
+  kimi-k2.5: kimi-k2.5
+  kimi-k2.6: kimi-k2.6
+  kimi-k2.7-code: kimi-k2.7-code
+  kimi-k3-max: kimi-k3_max
+  ling-2.6-1t: Ring-2.6-1T
+  llama-4-maverick: Llama-4-Maverick-17B-128E-Instruct-FP8
+  longcat-2.0: __defer__
+  mercury-2: mercury-2
+  mercury-2.5-high: mercury-2.5_high
+  mimo-v2-flash: mimo-v2-flash
+  mimo-v2-pro: mimo-v2-pro
+  mimo-v2.5: mimo-v2.5
+  mimo-v2.5-pro: mimo-v2.5-pro
+  minimax-m2.1: MiniMax-M2.1
+  minimax-m2.5: MiniMax-M2.5
+  minimax-m2.7: MiniMax-M2.7
+  minimax-m3: MiniMax-M3
+  mistral-large-3-2512: mistral-large-2512
+  mistral-medium-3.1: mistral-medium-2508
+  mistral-medium-3.5: mistral-medium-2604
+  mistral-small-4: mistral-small-2603
+  muse-glimmer-30b-high: __defer__
+  nemotron-3-super: nemotron-3-super
+  nemotron-3.5-lightning: __defer__
+  nova-2-lite-v1: amazon.nova-lite-v1:0
+  nova-premier-v1: __defer__
+  o3-high: o3-2025-04-16_high
+  o4-mini-high: o4-mini-2025-04-16_high
+  qwen3-coder: Qwen3-Coder-480B-A35B-Instruct
+  qwen3-coder-plus: qwen3-coder-plus
+  qwen3-max: qwen3-max-2025-09-23
+  qwen3.5-27b: qwen3.5-27B
+  qwen3.5-35b-a3b: qwen3.5-flash
+  qwen3.5-397b-a17b: qwen3.5-plus
+  qwen3.5-flash: qwen3.5-flash
+  qwen3.5-plus: qwen3.5-plus
+  qwen3.6-flash: qwen3.6-flash
+  qwen3.6-plus: qwen3.6-plus
+  # Qwen3.7 Flash has no ML Models row (only Plus and Max), so the
+  # qwen3.7-flash Model Version could not be created. Deferred 2026-08-03.
+  qwen3.7-flash: __defer__
+  qwen3.7-max: qwen3.7-max
+  solar-pro4-max: __defer__
+  step-3.7-flash-medium: step-3.7-flash
+algotune:
+  Claude Opus 4 (high): claude-opus-4-20250514_unknown
+  Claude Opus 4.1 (high): claude-opus-4-1-20250805_unknown
+  Claude Opus 4.5 (high): claude-opus-4-5-20251101_unknown
+  Claude Opus 4.6 (high): claude-opus-4-6_high
+  Claude Sonnet 4.5 (high): claude-sonnet-4-5-20250929_unknown
+  DeepSeek R1 (high): DeepSeek-R1
+  GLM-4.5 (high): glm-4.5_thinking
+  GPT-5 (high): gpt-5-2025-08-07_high
+  GPT-5 Mini (high): gpt-5-mini-2025-08-07_high
+  GPT-5 Pro (medium): gpt-5-pro-2025-10-06_medium
+  GPT-5.2 (high): gpt-5.2-2025-12-11_medium
+  GPT-5.4 (high): gpt-5.4-2026-03-05_high
+  Gemini 2.5 Pro (high): gemini-2.5-pro
+  Gemini 3 Pro Preview (high): gemini-3-pro-preview
+  Gemini 3.1 Pro Preview (high): gemini-3.1-pro-preview
+  Qwen3 Coder (high): Qwen3-Coder-480B-A35B-Instruct
+  gpt-oss-120b (high): openai/gpt-oss-120b_high
+  o4-mini (high): o4-mini-2025-04-16_high
+apex:
+  GLM 4.7: zai-org/glm-4.7
+  GLM 5 (Thinking): glm-5
+  GPT 5 (High): gpt-5-2025-08-07_high
+  GPT 5 Codex (High): gpt-5-codex_high
+  GPT 5.1 (High): gpt-5.1-2025-11-13_high
+  GPT 5.1 Codex (High): gpt-5.1-codex
+  GPT 5.2 (High): gpt-5.2-2025-12-11_high
+  GPT 5.2 (Off): gpt-5.2-2025-12-11_unknown
+  GPT 5.2 Codex (High): gpt-5.2-codex
+  GPT 5.2 Pro (High): gpt-5.2-pro-2025-12-11
+  GPT 5.3 Codex (High): gpt-5.3-codex_high
+  GPT 5.4 (High): gpt-5.4-2026-03-05_high
+  Gemini 2.5 Flash (On): gemini-2.5-flash
+  Gemini 2.5 Pro (On): gemini-2.5-pro
+  Gemini 3 Flash (High): gemini-3-flash-preview
+  Gemini 3 Pro (High): gemini-3-pro-preview
+  Gemini 3.1 Pro (High): gemini-3.1-pro-preview
+  Grok 4: grok-4-0709
+  Grok 4.1: grok-4-1
+  Grok 4.1 (Fast): grok-4-1-fast-reasoning
+  Opus 4.1: claude-opus-4-1-20250805_unknown
+  Opus 4.1 (On): claude-opus-4-1-20250805_unknown
+  Opus 4.5 (High): claude-opus-4-5-20251101_unknown
+  Opus 4.5 (On): claude-opus-4-5-20251101_unknown
+  Opus 4.6 (High): claude-opus-4-6_high
+  Opus 4.6 (Max): claude-opus-4-6_max
+  Sonnet 4.5: claude-sonnet-4-5-20250929_unknown
+  Sonnet 4.5 (On): claude-sonnet-4-5-20250929_unknown
+  Sonnet 4.6 (High): claude-sonnet-4-6_high
+  o3 (High): o3-2025-04-16_high
+apex_agents:
+  'Applied Compute: Small': __drop__
+  Claude Haiku 4.5: claude-haiku-4-5-20251001_unknown
+  Claude Haiku 4.5 (High): claude-haiku-4-5-20251001_unknown
+  DeepSeek v3.2: deepseek/deepseek-v3.2
+  DeepSeek-V3.2: deepseek/deepseek-v3.2
+  # Mercor documents no DeepSeek checkpoint; April-vs-0731 unattributable. Excluded per Jaeho 2026-08-18.
+  DeepSeek-V4-Flash: __skip__
+  DeepSeek-V4-Pro-0813: deepseek-v4-pro-0813_unknown
+  Fable 5: claude-fable-5
+  Fable 5.1: claude-fable-5-1_unknown
+  Fable 5.1 (High): claude-fable-5-1_high
+  Fable 5.1 [claude-fable-5.1]: claude-fable-5-1_unknown
+  GPT-6 Luna: gpt-6-luna_max
+  GPT-6 Sol: gpt-6-sol_max
+  Gemini 3.6 Flash: gemini-3.6-flash_unknown
+  Gemini 3.7 Flash: gemini-3.7-flash_unknown
+  Gemini 3.8 Flash: gemini-3.8-flash_unknown
+  GLM 4.6: glm-4.6
+  GLM 4.7: zai-org/glm-4.7
+  GLM 5 (Thinking): glm-5
+  GLM-5.2: glm-5.2_unknown
+  GLM-5.3: glm-5.3_unknown
+  GLM-5.3-Flash: glm-5.3-flash_unknown
+  GPT 4o: gpt-4o-2024-11-20
+  GPT 5: gpt-5-2025-08-07_high
+  GPT 5 (High): gpt-5-2025-08-07_high
+  GPT 5 Codex: gpt-5-codex_high
+  GPT 5 Codex (High): gpt-5-codex
+  GPT 5.1: gpt-5.1-2025-11-13_high
+  GPT 5.1 (High): gpt-5.1-2025-11-13_high
+  GPT 5.1 Codex: gpt-5.1-codex
+  GPT 5.1 Codex (High): gpt-5.1-codex
+  GPT 5.2 (High): gpt-5.2-2025-12-11_high
+  GPT 5.2 (xHigh): gpt-5.2-2025-12-11_xhigh
+  GPT 5.2 Codex: gpt-5.2-codex
+  GPT 5.2 Codex (High): gpt-5.2-codex
+  GPT 5.3 Codex: gpt-5.3-codex
+  GPT 5.3 Codex (High): gpt-5.3-codex_high
+  GPT 5.4 (xHigh): gpt-5.4-2026-03-05_xhigh
+  GPT 5.4 [responses/gpt-5.4]: gpt-5.4-2026-03-05_unknown
+  GPT 5.4 mini: gpt-5.4-mini-2026-03-17_unknown
+  GPT 5.4 mini (xHigh): gpt-5.4-mini-2026-03-17_xhigh
+  GPT 5.4 nano: gpt-5.4-nano-2026-03-17_unknown
+  GPT 5.4 nano (xHigh): gpt-5.4-nano-2026-03-17_xhigh
+  GPT 5.5: gpt-5.5_xhigh
+  GPT 5.5 (xHigh): gpt-5.5_xhigh
+  GPT 5.6 Sol: gpt-5.6-sol_unknown
+  GPT 5.6 Sol (Max + Pro): gpt-5.6-sol_promax
+  GPT 5.6 Sol (Max): gpt-5.6-sol_max
+  # Mercor's gpt-5-6-sol-xhigh row is the run originally listed as plain
+  # "GPT 5.6 Sol" (score history matches the _unknown record).
+  GPT 5.6 Sol (xHigh): gpt-5.6-sol_unknown
+  GPT OSS 120B: gpt-oss-120b
+  GPT OSS 120B (High): gpt-oss-120b_high
+  GPT-4o: __drop__::APEX does not state which gpt-4o snapshot; ignore permanently (reviewer 2026-08-17).
+  GPT-5: gpt-5-2025-08-07_unknown
+  GPT-5.1: gpt-5.1-2025-11-13_unknown
+  GPT-5.4: gpt-5.4-2026-03-05_unknown
+  GPT-5.4 mini: gpt-5.4-mini-2026-03-17_unknown
+  GPT-5.4 nano: gpt-5.4-nano-2026-03-17_unknown
+  GPT-5.5: gpt-5.5_unknown
+  GPT-5.6 Sol: gpt-5.6-sol_promax
+  GPT-5.6 Sol [gpt-5-6-sol-max-pro]: gpt-5.6-sol_promax
+  Gemini 2.5 Flash (On): gemini-2.5-flash
+  Gemini 2.5 Pro (On): gemini-2.5-pro
+  Gemini 3 Flash: gemini-3-flash-preview
+  Gemini 3 Flash (High): gemini-3-flash-preview
+  Gemini 3 Pro: gemini-3-pro-preview
+  Gemini 3 Pro (High): gemini-3-pro-preview
+  Gemini 3.1 Flash Lite: gemini-3.1-flash-lite
+  Gemini 3.1 Flash Lite (High): gemini-3.1-flash-lite
+  Gemini 3.1 Pro: gemini-3.1-pro-preview
+  Gemini 3.1 Pro (High): gemini-3.1-pro-preview
+  Gemini 3.5 Flash: gemini-3.5-flash_unknown
+  Gemini 3.5 Flash (High): gemini-3.5-flash_high
+  GPT-5.6 Terra: gpt-5.6-terra_max
+  GPT-6 Astra: gpt-6-astra_unknown
+  Grok 3: grok-3
+  Grok 4: grok-4-0709
+  Grok 4.1: grok-4-1
+  Grok 4.1 (Fast): grok-4-1-fast-reasoning
+  Grok 4.5: grok-4.5_unknown
+  Grok 4.6: grok-4.6_unknown
+  Kimi K2: kimi-k2-thinking
+  Kimi K2 Thinking: kimi-k2-thinking
+  Kimi K2.5: kimi-k2.5
+  Kimi K2.6: kimi-k2.6
+  Kimi K2.6 (Thinking): kimi-k2.6
+  Kimi K2.7 Code: kimi-k2.7-code
+  Kimi K3: kimi-k3_unknown
+  Minimax-2.5: MiniMax-M2.5
+  Muse Spark 1.3: muse-spark-1.3_unknown
+  Nemotron 3 Ultra: nemotron-3-ultra
+  Nemotron 3 Ultra (Thinking): nemotron-3-ultra
+  Opus 4.5: claude-opus-4-5-20251101_unknown
+  Opus 4.5 (High): claude-opus-4-5-20251101_unknown
+  Opus 4.6: claude-opus-4-6_max
+  Opus 4.6 (High): claude-opus-4-6_unknown
+  Opus 4.6 (Max): claude-opus-4-6_max
+  Opus 4.7: claude-opus-4-7_max
+  Opus 4.7 (Max): claude-opus-4-7_max
+  Opus 4.8: claude-opus-4-8_max
+  Opus 4.8 (Max): claude-opus-4-8_max
+  Opus 5: claude-opus-5_max
+  Opus 5.5 [claude-opus-5-5]: claude-opus-5-5_max
+  Opus 5.5 [opus-5.5]: claude-opus-5-5_medium
+  Qwen 3.5: qwen3.5-397b-a17b
+  Qwen 3.5 (Thinking): qwen3.5-plus
+  Qwen3.5: qwen3.5-397b-a17b
+  Sonnet 4: claude-sonnet-4-20250514_unknown
+  Sonnet 4.6: claude-sonnet-4-6_high
+  Sonnet 4.6 (High): claude-sonnet-4-6_high
+  Sonnet 5: claude-sonnet-5_unknown
+  o1: o1-2024-12-17_high
+  o1 (High): o1-2024-12-17_high
+  o3: o3-2025-04-16_high
+  o3 (High): o3-2025-04-16_high
+arc_agi_1:
+  ARChitects: __skip__
+  Claude 3.7: claude-3-7-sonnet-20250219
+  Claude 3.7 (16K): claude-3-7-sonnet-20250219_16K
+  Claude 3.7 (1K): claude-3-7-sonnet-20250219_1K
+  Claude 3.7 (8K): claude-3-7-sonnet-20250219_8K
+  Claude 4.7 (High): claude-opus-4-7_high
+  Claude 4.7 (Low): claude-opus-4-7_low
+  Claude 4.7 (Max): claude-opus-4-7_max
+  Claude 4.7 (Medium): claude-opus-4-7_medium
+  Claude Fable 5 (High): claude-fable-5_high
+  Claude Fable 5 (Low): claude-fable-5_low
+  Claude Fable 5 (Max): claude-fable-5_max
+  Claude Fable 5 (Medium): claude-fable-5_medium
+  Claude Fable 5 (XHigh): claude-fable-5_xhigh
+  Claude Fable 5.1 (High): claude-fable-5-1_high
+  Claude Fable 5.1 (Low): claude-fable-5-1_low
+  Claude Fable 5.1 (Max): claude-fable-5-1_max
+  Claude Fable 5.1 (Medium): claude-fable-5-1_medium
+  Claude Fable 5.1 (XHigh): claude-fable-5-1_xhigh
+  Claude Haiku 4.5: claude-haiku-4-5-20251001
+  Claude Haiku 4.5 (Thinking 16K): claude-haiku-4-5-20251001_16K
+  Claude Haiku 4.5 (Thinking 1K): claude-haiku-4-5-20251001_1K
+  Claude Haiku 4.5 (Thinking 32K): claude-haiku-4-5-20251001_32K
+  Claude Haiku 4.5 (Thinking 8K): claude-haiku-4-5-20251001_8K
+  Claude Opus 4: claude-opus-4-20250514
+  Claude Opus 4 (Thinking 16K): claude-opus-4-20250514_16K
+  Claude Opus 4 (Thinking 1K): claude-opus-4-20250514_1K
+  Claude Opus 4 (Thinking 8K): claude-opus-4-20250514_8K
+  Claude Opus 4.6 (120K, High): claude-opus-4-6_120K
+  Claude Opus 4.6 (120K, Low): claude-opus-4-6_120K
+  Claude Opus 4.6 (120K, Max): claude-opus-4-6_120K
+  Claude Opus 4.6 (120K, Medium): claude-opus-4-6_120K
+  Claude Opus 4.8 (High): claude-opus-4-8_high
+  Claude Opus 4.8 (Low): claude-opus-4-8_low
+  Claude Opus 4.8 (Max): claude-opus-4-8_max
+  Claude Opus 4.8 (Medium): claude-opus-4-8_medium
+  Claude Opus 5 (High): claude-opus-5_high
+  Claude Opus 5 (Max): claude-opus-5_max
+  Claude Opus 5.5 (High): claude-opus-5-5_high
+  Claude Opus 5.5 (Low): claude-opus-5-5_low
+  Claude Opus 5.5 (Max): claude-opus-5-5_max
+  Claude Opus 5.5 (Medium): claude-opus-5-5_medium
+  Claude Opus 5.5 (XHigh): claude-opus-5-5_xhigh
+  Claude Sonnet 4: claude-sonnet-4-20250514
+  Claude Sonnet 4 (Thinking 16K): claude-sonnet-4-20250514_16K
+  Claude Sonnet 4 (Thinking 1K): claude-sonnet-4-20250514_1K
+  Claude Sonnet 4 (Thinking 8K): claude-sonnet-4-20250514_8K
+  Claude Sonnet 4.5: claude-sonnet-4-5-20250929
+  Claude Sonnet 4.5 (Thinking 16K): claude-sonnet-4-5-20250929_16K
+  Claude Sonnet 4.5 (Thinking 1K): claude-sonnet-4-5-20250929_1K
+  Claude Sonnet 4.5 (Thinking 32K): claude-sonnet-4-5-20250929_32K
+  Claude Sonnet 4.5 (Thinking 8K): claude-sonnet-4-5-20250929_8K
+  Claude Sonnet 4.6 (High): claude-sonnet-4-6_high
+  Claude Sonnet 4.6 (Max): claude-sonnet-4-6_max
+  Codex Mini (Latest): codex-mini-2025-05-16
+  DeepSeek V4 Flash 0731 (Low): deepseek-v4-flash-0731_low
+  DeepSeek V4 Flash 0731 (None): deepseek-v4-flash-0731_none
+  DeepSeek V4 Pro 0813 (Low): deepseek-v4-pro-0813_low
+  DeepSeek V4 Pro 0813 (None): deepseek-v4-pro-0813_none
+  Deepseek R1: DeepSeek-R1
+  Deepseek R1 (05/28): DeepSeek-R1-0528
+  Deepseek V3.2: deepseek/deepseek-v3.2
+  GLM-5: glm-5
+  GLM-5.2: glm-5.2_unknown
+  GPT-4.1: gpt-4.1-2025-04-14
+  GPT-4.1-Mini: gpt-4.1-mini-2025-04-14
+  GPT-4.1-Nano: gpt-4.1-nano-2025-04-14
+  GPT-4.5: gpt-4.5-preview-2025-02-27
+  GPT-4o: gpt-4o-2024-11-20
+  GPT-5 (High): gpt-5-2025-08-07_high
+  GPT-5 (Low): gpt-5-2025-08-07_low
+  GPT-5 (Medium): gpt-5-2025-08-07_medium
+  GPT-5 (Minimal): gpt-5-2025-08-07_minimal
+  GPT-5 Mini (High): gpt-5-mini-2025-08-07_high
+  GPT-5 Mini (Low): gpt-5-mini-2025-08-07_low
+  GPT-5 Mini (Medium): gpt-5-mini-2025-08-07_medium
+  GPT-5 Mini (Minimal): gpt-5-mini-2025-08-07_minimal
+  GPT-5 Nano (High): gpt-5-nano-2025-08-07_high
+  GPT-5 Nano (Low): gpt-5-nano-2025-08-07_low
+  GPT-5 Nano (Medium): gpt-5-nano-2025-08-07_medium
+  GPT-5 Nano (Minimal): gpt-5-nano-2025-08-07_minimal
+  GPT-5 Pro: gpt-5-pro-2025-10-06_unknown
+  GPT-5.1 (Thinking, High): gpt-5.1-2025-11-13_high
+  GPT-5.1 (Thinking, Low): gpt-5.1-2025-11-13_low
+  GPT-5.1 (Thinking, Medium): gpt-5.1-2025-11-13_medium
+  GPT-5.1 (Thinking, None): gpt-5.1-2025-11-13_none
+  GPT-5.2: gpt-5.2-2025-12-11_unknown
+  GPT-5.2 (High): gpt-5.2-2025-12-11_high
+  GPT-5.2 (Low): gpt-5.2-2025-12-11_low
+  GPT-5.2 (Medium): gpt-5.2-2025-12-11_medium
+  GPT-5.2 (X-High): gpt-5.2-2025-12-11_xhigh
+  GPT-5.2 (xHigh): gpt-5.2-2025-12-11_xhigh
+  GPT-5.2 Pro (High): gpt-5.2-pro-2025-12-11_high
+  GPT-5.2 Pro (Medium): gpt-5.2-pro-2025-12-11_medium
+  GPT-5.2 Pro (X-High): gpt-5.2-pro-2025-12-11_xhigh
+  GPT-5.2 Pro (xHigh): gpt-5.2-pro-2025-12-11_xhigh
+  GPT-5.4 (High): gpt-5.4-2026-03-05_high
+  GPT-5.4 (Low): gpt-5.4-2026-03-05_low
+  GPT-5.4 (Medium): gpt-5.4-2026-03-05_medium
+  GPT-5.4 (xHigh): gpt-5.4-2026-03-05_xhigh
+  GPT-5.4 Mini (High): gpt-5.4-mini-2026-03-17_high
+  GPT-5.4 Mini (Low): gpt-5.4-mini-2026-03-17_low
+  GPT-5.4 Mini (Medium): gpt-5.4-mini-2026-03-17_medium
+  GPT-5.4 Mini (xHigh): gpt-5.4-mini-2026-03-17_xhigh
+  GPT-5.4 Nano (High): gpt-5.4-nano-2026-03-17_high
+  GPT-5.4 Nano (Low): gpt-5.4-nano-2026-03-17_low
+  GPT-5.4 Nano (Medium): gpt-5.4-nano-2026-03-17_medium
+  GPT-5.4 Nano (xHigh): gpt-5.4-nano-2026-03-17_xhigh
+  GPT-5.4 Pro (xHigh): gpt-5.4-pro-2026-03-05_xhigh
+  GPT-5.5 (High): gpt-5.5_high
+  GPT-5.5 (Low): gpt-5.5_low
+  GPT-5.5 (Medium): gpt-5.5_medium
+  GPT-5.5 (XHigh): gpt-5.5_xhigh
+  GPT-5.5 (xHigh): gpt-5.5_xhigh
+  GPT-5.5 Pro (High): gpt-5.5-pro_high
+  GPT-5.5 Pro (XHigh): gpt-5.5-pro_xhigh
+  GPT-5.5 Pro (xHigh): gpt-5.5-pro_xhigh
+  GPT-6 Luna (High): gpt-6-luna_high
+  GPT-6 Luna (Low): gpt-6-luna_low
+  GPT-6 Luna (Max): gpt-6-luna_max
+  GPT-6 Luna (Medium): gpt-6-luna_medium
+  GPT-6 Luna (None): gpt-6-luna_none
+  GPT-6 Luna (XHigh): gpt-6-luna_xhigh
+  GPT-6 Sol (High): gpt-6-sol_high
+  GPT-6 Sol (Low): gpt-6-sol_low
+  GPT-6 Sol (Max): gpt-6-sol_max
+  GPT-6 Sol (Medium): gpt-6-sol_medium
+  GPT-6 Sol (None): gpt-6-sol_none
+  GPT-6 Sol (XHigh): gpt-6-sol_xhigh
+  Gemini 2.5 Flash (Preview): gemini-2.5-flash-preview-05-20
+  Gemini 2.5 Flash (Preview) (Thinking 16K): gemini-2.5-flash-preview-05-20_16K
+  Gemini 2.5 Flash (Preview) (Thinking 1K): gemini-2.5-flash-preview-05-20_1K
+  Gemini 2.5 Flash (Preview) (Thinking 24K): gemini-2.5-flash-preview-05-20_23K
+  Gemini 2.5 Flash (Preview) (Thinking 8K): gemini-2.5-flash-preview-05-20_8K
+  Gemini 2.5 Pro (Thinking 16K): gemini-2.5-pro_16K
+  Gemini 2.5 Pro (Thinking 1K): gemini-2.5-pro-preview-06-05_1K
+  Gemini 2.5 Pro (Thinking 32K): gemini-2.5-pro_32K
+  Gemini 2.5 Pro (Thinking 8K): gemini-2.5-pro_8K
+  Gemini 3 Deep Think (2/26): gemini-3-deep-think-preview
+  Gemini 3 Deep Think (Preview) ²: gemini-3-deep-think-preview
+  Gemini 3 Flash Preview (High): gemini-3-flash-preview
+  Gemini 3 Flash Preview (Low): gemini-3-flash-preview
+  Gemini 3 Flash Preview (Medium): gemini-3-flash-preview
+  Gemini 3 Flash Preview (Minimal): gemini-3-flash-preview
+  Gemini 3 Pro: gemini-3-pro-preview
+  Gemini 3.1 Pro (Preview): gemini-3.1-pro-preview
+  Gemini 3.5 Flash (High): gemini-3.5-flash_high
+  Gemini 3.5 Flash (Minimal): gemini-3.5-flash_minimal
+  Gemini 3.5 Flash-Lite (Medium): gemini-3.5-flash-lite_medium
+  Gemini 3.6 Flash (Medium): gemini-3.6-flash_medium
+  GPT-5.6 Luna 2026-07-30 (High): __skip__
+  GPT-5.6 Luna 2026-07-30 (Low): __skip__
+  GPT-5.6 Luna 2026-07-30 (Max): __skip__
+  GPT-5.6 Luna 2026-07-30 (Medium): __skip__
+  GPT-5.6 Luna 2026-07-30 (None): __skip__
+  GPT-5.6 Luna 2026-07-30 (XHigh): __skip__
+  GPT-6 Astra (High): gpt-6-astra_high
+  GPT-6 Astra (Low): gpt-6-astra_low
+  GPT-6 Astra (Max): gpt-6-astra_max
+  GPT-6 Astra (Medium): gpt-6-astra_medium
+  GPT-6 Astra (None): gpt-6-astra_none
+  GPT-6 Astra (XHigh): gpt-6-astra_xhigh
+  Grok 3: grok-3
+  Grok 3 Mini (Low): grok-3-mini_low
+  Grok 4 (Fast Reasoning): grok-4-fast
+  Grok 4 (Thinking): grok-4-0709
+  Grok 4.20 (Reasoning): grok-4-20
+  Grok 4.5 (Low): grok-4.5_low
+  Grok 4.5 (Medium): grok-4.5_medium
+  Grok 4.6 (Low): grok-4.6_low
+  Grok 4.6 (Medium): grok-4.6_medium
+  Human Panel: __skip__
+  Icecuber: __skip__
+  Inkling Small (High): inkling-small_high
+  Inkling Small (Low): inkling-small_low
+  Inkling Small (Medium): inkling-small_medium
+  Inkling Small (Minimal): inkling-small_minimal
+  Inkling Small (None): inkling-small_none
+  Kimi K2.5: kimi-k2.5
+  Kimi K3 (High): kimi-k3_high
+  Kimi K3 (Low): kimi-k3_low
+  Llama 4 Maverick: Llama-4-Maverick-17B-128E-Instruct
+  Llama 4 Scout: Llama-4-Scout-17B-16E-Instruct
+  Magistral Medium: magistral-medium-2506
+  Magistral Medium (Thinking): magistral-medium-2506
+  Magistral Small: magistral-small-2506
+  Minimax M2.5: MiniMax-M2.5
+  Opus 4.5 (Thinking, 16K): claude-opus-4-5-20251101_16K
+  Opus 4.5 (Thinking, 32K): claude-opus-4-5-20251101_32K
+  Opus 4.5 (Thinking, 64K): claude-opus-4-5-20251101_64K
+  Opus 4.5 (Thinking, 8K): claude-opus-4-5-20251101_8K
+  Opus 4.5 (Thinking, None): claude-opus-4-5-20251101
+  Qwen3-235b-a22b Instruct (25/07): Qwen3-235B-A22B-Instruct-2507
+  Stem Grad: __skip__
+  TRM: __skip__
+  Tiny Recursion Model (TRM): tiny-recursion-model
+  o1-mini: o1-mini-2024-09-12_unknown
+  o3 (High): o3-2025-04-16_high
+  o3 (Low): o3-2025-04-16_low
+  o3 (Medium): o3-2025-04-16_medium
+  o3-Pro (High): o3-pro-2025-06-10_high
+  o3-Pro (Low): o3-pro-2025-06-10_low
+  o3-Pro (Medium): o3-pro-2025-06-10_medium
+  o3-mini (High): o3-mini-2025-01-31_high
+  o3-mini (Low): o3-mini-2025-01-31_low
+  o3-mini (Medium): o3-mini-2025-01-31_medium
+  o4-mini (High): o4-mini-2025-04-16_high
+  o4-mini (Low): o4-mini-2025-04-16_low
+  o4-mini (Medium): o4-mini-2025-04-16_medium
+arc_agi_2:
+  ARChitects: __drop__
+  Claude 3.7: claude-3-7-sonnet-20250219
+  Claude 3.7 (16K): claude-3-7-sonnet-20250219_16K
+  Claude 3.7 (1K): claude-3-7-sonnet-20250219_1K
+  Claude 3.7 (8K): claude-3-7-sonnet-20250219_8K
+  Claude 4.7 (High): claude-opus-4-7_high
+  Claude 4.7 (Low): claude-opus-4-7_low
+  Claude 4.7 (Max): claude-opus-4-7_max
+  Claude 4.7 (Medium): claude-opus-4-7_medium
+  Claude Fable 5 (High): claude-fable-5_high
+  Claude Fable 5 (Low): claude-fable-5_low
+  Claude Fable 5 (Max): claude-fable-5_max
+  Claude Fable 5 (Medium): claude-fable-5_medium
+  Claude Fable 5 (XHigh): claude-fable-5_xhigh
+  Claude Fable 5.1 (High): claude-fable-5-1_high
+  Claude Fable 5.1 (Low): claude-fable-5-1_low
+  Claude Fable 5.1 (Max): claude-fable-5-1_max
+  Claude Fable 5.1 (Medium): claude-fable-5-1_medium
+  Claude Fable 5.1 (XHigh): claude-fable-5-1_xhigh
+  Claude Haiku 4.5: claude-haiku-4-5-20251001
+  Claude Haiku 4.5 (Thinking 16K): claude-haiku-4-5-20251001_16K
+  Claude Haiku 4.5 (Thinking 1K): claude-haiku-4-5-20251001_1K
+  Claude Haiku 4.5 (Thinking 32K): claude-haiku-4-5-20251001_32K
+  Claude Haiku 4.5 (Thinking 8K): claude-haiku-4-5-20251001_8K
+  Claude Opus 4: claude-opus-4-20250514
+  Claude Opus 4 (Thinking 16K): claude-opus-4-20250514_16K
+  Claude Opus 4 (Thinking 1K): claude-opus-4-20250514_1K
+  Claude Opus 4 (Thinking 8K): claude-opus-4-20250514_8K
+  Claude Opus 4.6 (120K, High): claude-opus-4-6_120K
+  Claude Opus 4.6 (120K, Low): claude-opus-4-6_120K
+  Claude Opus 4.6 (120K, Max): claude-opus-4-6_120K
+  Claude Opus 4.6 (120K, Medium): claude-opus-4-6_120K
+  Claude Opus 4.8 (High): claude-opus-4-8_high
+  Claude Opus 4.8 (Low): claude-opus-4-8_low
+  Claude Opus 4.8 (Medium): claude-opus-4-8_medium
+  Claude Opus 5 (High): claude-opus-5_high
+  Claude Opus 5 (Max): claude-opus-5_max
+  Claude Opus 5.5 (High): claude-opus-5-5_high
+  Claude Opus 5.5 (Low): claude-opus-5-5_low
+  Claude Opus 5.5 (Max): claude-opus-5-5_max
+  Claude Opus 5.5 (Medium): claude-opus-5-5_medium
+  Claude Opus 5.5 (XHigh): claude-opus-5-5_xhigh
+  Claude Sonnet 4: claude-sonnet-4-20250514
+  Claude Sonnet 4 (Thinking 16K): claude-sonnet-4-20250514_16K
+  Claude Sonnet 4 (Thinking 1K): claude-sonnet-4-20250514_1K
+  Claude Sonnet 4 (Thinking 8K): claude-sonnet-4-20250514_8K
+  Claude Sonnet 4.5: claude-sonnet-4-5-20250929
+  Claude Sonnet 4.5 (Thinking 16K): claude-sonnet-4-5-20250929_16K
+  Claude Sonnet 4.5 (Thinking 1K): claude-sonnet-4-5-20250929_1K
+  Claude Sonnet 4.5 (Thinking 32K): claude-sonnet-4-5-20250929_32K
+  Claude Sonnet 4.5 (Thinking 8K): claude-sonnet-4-5-20250929_8K
+  Claude Sonnet 4.6 (High): claude-sonnet-4-6_high
+  Claude Sonnet 4.6 (Max): claude-sonnet-4-6_max
+  Codex Mini (Latest): codex-mini-2025-05-16
+  DeepSeek V4 Flash 0731 (Low): deepseek-v4-flash-0731_low
+  DeepSeek V4 Flash 0731 (None): deepseek-v4-flash-0731_none
+  DeepSeek V4 Pro 0813 (Low): deepseek-v4-pro-0813_low
+  DeepSeek V4 Pro 0813 (None): deepseek-v4-pro-0813_none
+  Deepseek R1: DeepSeek-R1
+  Deepseek R1 (05/28): DeepSeek-R1-0528
+  Deepseek V3.2: deepseek/deepseek-v3.2
+  Dots3-Note Preview (Max): __skip__
+  GLM-5: glm-5
+  GLM-5.2: glm-5.2_unknown
+  GPT-4.1: gpt-4.1-2025-04-14
+  GPT-4.1-Mini: gpt-4.1-mini-2025-04-14
+  GPT-4.1-Nano: gpt-4.1-nano-2025-04-14
+  GPT-4.5: gpt-4.5-preview-2025-02-27
+  GPT-4o: gpt-4o-2024-11-20
+  GPT-4o-mini: gpt-4o-mini-2024-07-18
+  GPT-5 (High): gpt-5-2025-08-07_high
+  GPT-5 (Low): gpt-5-2025-08-07_low
+  GPT-5 (Medium): gpt-5-2025-08-07_medium
+  GPT-5 (Minimal): gpt-5-2025-08-07_minimal
+  GPT-5 Mini (High): gpt-5-mini-2025-08-07_high
+  GPT-5 Mini (Low): gpt-5-mini-2025-08-07_low
+  GPT-5 Mini (Medium): gpt-5-mini-2025-08-07_medium
+  GPT-5 Mini (Minimal): gpt-5-mini-2025-08-07_minimal
+  GPT-5 Nano (High): gpt-5-nano-2025-08-07_high
+  GPT-5 Nano (Low): gpt-5-nano-2025-08-07_low
+  GPT-5 Nano (Medium): gpt-5-nano-2025-08-07_medium
+  GPT-5 Nano (Minimal): gpt-5-nano-2025-08-07_minimal
+  GPT-5 Pro: gpt-5-pro-2025-10-06_unknown
+  GPT-5.1 (Thinking, High): gpt-5.1-2025-11-13_high
+  GPT-5.1 (Thinking, Low): gpt-5.1-2025-11-13_low
+  GPT-5.1 (Thinking, Medium): gpt-5.1-2025-11-13_medium
+  GPT-5.1 (Thinking, None): gpt-5.1-2025-11-13_none
+  GPT-5.2: gpt-5.2-2025-12-11_unknown
+  GPT-5.2 (High): gpt-5.2-2025-12-11_high
+  GPT-5.2 (Low): gpt-5.2-2025-12-11_low
+  GPT-5.2 (Medium): gpt-5.2-2025-12-11_medium
+  GPT-5.2 (X-High): gpt-5.2-2025-12-11_xhigh
+  GPT-5.2 (xHigh): gpt-5.2-2025-12-11_xhigh
+  GPT-5.2 Pro (High): gpt-5.2-pro-2025-12-11_high
+  GPT-5.2 Pro (Medium): gpt-5.2-pro-2025-12-11_medium
+  GPT-5.4 (High): gpt-5.4-2026-03-05_high
+  GPT-5.4 (Low): gpt-5.4-2026-03-05_low
+  GPT-5.4 (Medium): gpt-5.4-2026-03-05_medium
+  GPT-5.4 (xHigh): gpt-5.4-2026-03-05_xhigh
+  GPT-5.4 Mini (High): gpt-5.4-mini-2026-03-17_high
+  GPT-5.4 Mini (Low): gpt-5.4-mini-2026-03-17_low
+  GPT-5.4 Mini (Medium): gpt-5.4-mini-2026-03-17_medium
+  GPT-5.4 Mini (xHigh): gpt-5.4-mini-2026-03-17_xhigh
+  GPT-5.4 Nano (High): gpt-5.4-nano-2026-03-17_high
+  GPT-5.4 Nano (Low): gpt-5.4-nano-2026-03-17_low
+  GPT-5.4 Nano (Medium): gpt-5.4-nano-2026-03-17_medium
+  GPT-5.4 Nano (xHigh): gpt-5.4-nano-2026-03-17_xhigh
+  GPT-5.4 Pro (xHigh): gpt-5.4-pro-2026-03-05_xhigh
+  GPT-5.5 (High): gpt-5.5_high
+  GPT-5.5 (Low): gpt-5.5_low
+  GPT-5.5 (Medium): gpt-5.5_medium
+  GPT-5.5 (XHigh): gpt-5.5_xhigh
+  GPT-5.5 (xHigh): gpt-5.5_xhigh
+  GPT-5.5 Pro (High): gpt-5.5-pro_high
+  GPT-5.5 Pro (XHigh): gpt-5.5-pro_xhigh
+  GPT-5.5 Pro (xHigh): gpt-5.5-pro_xhigh
+  GPT-6 Luna (High): gpt-6-luna_high
+  GPT-6 Luna (Low): gpt-6-luna_low
+  GPT-6 Luna (Max): gpt-6-luna_max
+  GPT-6 Luna (Medium): gpt-6-luna_medium
+  GPT-6 Luna (None): gpt-6-luna_none
+  GPT-6 Luna (XHigh): gpt-6-luna_xhigh
+  GPT-6 Sol (High): gpt-6-sol_high
+  GPT-6 Sol (Low): gpt-6-sol_low
+  GPT-6 Sol (Max): gpt-6-sol_max
+  GPT-6 Sol (Medium): gpt-6-sol_medium
+  GPT-6 Sol (None): gpt-6-sol_none
+  GPT-6 Sol (XHigh): gpt-6-sol_xhigh
+  Gemini 1.5 Pro: gemini-1.5-pro-002
+  Gemini 2.0 Flash: gemini-2.0-flash-001
+  Gemini 2.5 Flash (Preview): gemini-2.5-flash-preview-05-20
+  Gemini 2.5 Flash (Preview) (Thinking 16K): gemini-2.5-flash-preview-05-20_16K
+  Gemini 2.5 Flash (Preview) (Thinking 1K): gemini-2.5-flash-preview-05-20_1K
+  Gemini 2.5 Flash (Preview) (Thinking 24K): gemini-2.5-flash-preview-05-20_23K
+  Gemini 2.5 Flash (Preview) (Thinking 8K): gemini-2.5-flash-preview-05-20_8K
+  Gemini 2.5 Pro (Thinking 16K): gemini-2.5-pro_16K
+  Gemini 2.5 Pro (Thinking 1K): gemini-2.5-pro-preview-06-05_1K
+  Gemini 2.5 Pro (Thinking 32K): gemini-2.5-pro_32K
+  Gemini 2.5 Pro (Thinking 8K): gemini-2.5-pro_8K
+  Gemini 3 Deep Think (2/26): gemini-3-deep-think-preview
+  Gemini 3 Deep Think (Preview) ²: gemini-3-deep-think-preview
+  Gemini 3 Flash Preview (High): gemini-3-flash-preview
+  Gemini 3 Flash Preview (Low): gemini-3-flash-preview
+  Gemini 3 Flash Preview (Medium): gemini-3-flash-preview
+  Gemini 3 Flash Preview (Minimal): gemini-3-flash-preview
+  Gemini 3 Pro: gemini-3-pro-preview
+  Gemini 3.1 Pro (Preview): gemini-3.1-pro-preview
+  Gemini 3.5 Flash (High): gemini-3.5-flash_high
+  Gemini 3.5 Flash (Minimal): gemini-3.5-flash_minimal
+  Gemini 3.5 Flash-Lite (Medium): gemini-3.5-flash-lite_medium
+  Gemini 3.6 Flash (Medium): gemini-3.6-flash_medium
+  GPT-5.6 Luna 2026-07-30 (High): __skip__
+  GPT-5.6 Luna 2026-07-30 (Low): __skip__
+  GPT-5.6 Luna 2026-07-30 (Max): __skip__
+  GPT-5.6 Luna 2026-07-30 (Medium): __skip__
+  GPT-5.6 Luna 2026-07-30 (None): __skip__
+  GPT-5.6 Luna 2026-07-30 (XHigh): __skip__
+  GPT-6 Astra (High): gpt-6-astra_high
+  GPT-6 Astra (Low): gpt-6-astra_low
+  GPT-6 Astra (Max): gpt-6-astra_max
+  GPT-6 Astra (Medium): gpt-6-astra_medium
+  GPT-6 Astra (None): gpt-6-astra_none
+  GPT-6 Astra (XHigh): gpt-6-astra_xhigh
+  Grok 3: grok-3
+  Grok 3 Mini (Low): grok-3-mini_low
+  Grok 4 (Fast Reasoning): grok-4-fast
+  Grok 4 (Thinking): grok-4-0709
+  Grok 4.20 (Reasoning): grok-4-20
+  Grok 4.5 (Low): grok-4.5_low
+  Grok 4.5 (Medium): grok-4.5_medium
+  Grok 4.6 (Low): grok-4.6_low
+  Grok 4.6 (Medium): grok-4.6_medium
+  Human Panel: __skip__
+  Icecuber: __drop__
+  Inkling Small (High): inkling-small_high
+  Inkling Small (Low): inkling-small_low
+  Inkling Small (Medium): inkling-small_medium
+  Inkling Small (Minimal): inkling-small_minimal
+  Inkling Small (None): inkling-small_none
+  Kimi K2.5: kimi-k2.5
+  Kimi K3 (High): kimi-k3_high
+  Kimi K3 (Low): kimi-k3_low
+  Llama 4 Maverick: Llama-4-Maverick-17B-128E-Instruct
+  Llama 4 Scout: Llama-4-Scout-17B-16E-Instruct
+  Magistral Medium: magistral-medium-2506
+  Magistral Medium (Thinking): magistral-medium-2506
+  Magistral Small: magistral-small-2506
+  Minimax M2.5: MiniMax-M2.5
+  NVARC: __skip__
+  Opus 4.5 (Thinking, 16K): claude-opus-4-5-20251101_16K
+  Opus 4.5 (Thinking, 64K): claude-opus-4-5-20251101_64K
+  Opus 4.5 (Thinking, 8K): claude-opus-4-5-20251101_8K
+  Opus 4.5 (Thinking, None): claude-opus-4-5-20251101
+  Qwen3-235b-a22b Instruct (25/07): Qwen3-235B-A22B-Instruct-2507
+  Tiny Recursion Model (TRM): tiny-recursion-model
+  o1-mini: o1-mini-2024-09-12_unknown
+  o3 (High): o3-2025-04-16_high
+  o3 (Low): o3-2025-04-16_low
+  o3 (Medium): o3-2025-04-16_medium
+  o3-Pro (High): o3-pro-2025-06-10_high
+  o3-Pro (Low): o3-pro-2025-06-10_low
+  o3-Pro (Medium): o3-pro-2025-06-10_medium
+  o3-mini (High): o3-mini-2025-01-31_high
+  o3-mini (Low): o3-mini-2025-01-31_low
+  o3-mini (Medium): o3-mini-2025-01-31_medium
+  o4-mini (High): o4-mini-2025-04-16_high
+  o4-mini (Low): o4-mini-2025-04-16_low
+  o4-mini (Medium): o4-mini-2025-04-16_medium
+balrog_llm:
+  Claude-3.5-Haiku-2024-10-22: claude-3-5-haiku-20241022
+  Claude-3.5-Sonnet-2024-10-22: claude-3-5-sonnet-20241022
+  Claude-Haiku-4.5: claude-haiku-4-5-20251001_1K
+  Claude-Opus-4.5: claude-opus-4-5-20251101_unknown
+  Claude-Opus-4.5-Thinking: claude-opus-4-5-20251101_unknown
+  Claude-Opus-5-Max: claude-opus-5_max
+  DeepSeek-R1: DeepSeek-R1
+  DeepSeek-R1-Distill-Qwen-32B: DeepSeek-R1-Distill-Qwen-32B
+  GPT-4o-2024-05-13: gpt-4o-2024-05-13
+  GPT-4o-mini-2024-07-18: gpt-4o-mini-2024-07-18
+  GPT-5-minimal-think: gpt-5-2025-08-07_minimal
+  Gemini-1.5-Flash-002: gemini-1.5-flash-002
+  Gemini-1.5-Pro-002: gemini-1.5-pro-002
+  Gemini-2.5-Flash: gemini-2.5-flash
+  Gemini-2.5-Pro-Exp-03-25: gemini-2.5-pro-exp-03-25
+  Gemini-3-Flash: gemini-3-flash-preview
+  Gemini-3-Pro: gemini-3-pro-preview
+  Gemini-3.1-Pro: gemini-3.1-pro-preview
+  Gemini-3.1-Pro-Thinking: gemini-3.1-pro-preview
+  GPT-5.6-Luna-Max: gpt-5.6-luna_max
+  GPT-5.6-Sol-Max: gpt-5.6-sol_max
+  GPT-5.6-Terra-Max: gpt-5.6-terra_max
+  GPT-6-Astra-Max: gpt-6-astra_max
+  Grok-3-beta: grok-3-beta
+  Grok-4: grok-4-0709
+  Llama-3.1-70B-it: Llama-3.1-70B-Instruct
+  Llama-3.1-8B-it: Llama-3.1-8B-Instruct
+  Llama-3.2-11B-it: Llama-3.2-11B-Vision-Instruct
+  Llama-3.2-1B-it: Llama-3.2-1B-Instruct
+  Llama-3.2-3B-it: Llama-3.2-3B-Instruct
+  Llama-3.2-90B-it: Llama-3.2-90B-Vision-Instruct
+  Llama-3.3-70B-it: Llama-3.3-70B-Instruct
+  Microsoft-Phi-4: phi-4
+  Mistral-Nemo-it-2407: Mistral-Nemo-Instruct-2407
+  Qwen-2.5-7B-it: qwen2.5-7b-instruct
+  Qwen2-VL-72B-it: Qwen2-VL-72B-Instruct
+  Qwen2-VL-7B-it: Qwen2-VL-7B-Instruct
+  Qwen2.5-72B-it: qwen2.5-72b-instruct
+  Reka-Flash-3: reka-flash-3
+balrog_vlm:
+  Claude-3.5-Sonnet-2024-10-22: claude-3-5-sonnet-20241022
+  GPT-4o-2024-05-13: gpt-4o-2024-05-13
+  GPT-4o-mini-2024-07-18: gpt-4o-mini-2024-07-18
+  Gemini-1.5-Flash-002: gemini-1.5-flash-002
+  Gemini-1.5-Pro-002: gemini-1.5-pro-002
+  Gemini-2.5-Pro-Exp-03-25: gemini-2.5-pro-exp-03-25
+  Llama-3.2-11B-it: Llama-3.2-11B-Vision-Instruct
+  Llama-3.2-90B-it: Llama-3.2-90B-Vision-Instruct
+  Qwen2-VL-72B-it: Qwen2-VL-72B-Instruct
+  Qwen2-VL-7B-it: Qwen2-VL-7B-Instruct
+blueprint_bench_2:
+  Claude Fable 5: claude-fable-5_unknown
+  Claude Fable 5.1: claude-fable-5-1_unknown
+  Claude Haiku 4.5: claude-haiku-4-5-20251001_unknown
+  Claude Opus 4.7: claude-opus-4-7_unknown
+  Claude Opus 4.8: claude-opus-4-8_unknown
+  Claude Opus 5: claude-opus-5_unknown
+  Claude Opus 5.5: claude-opus-5-5_unknown
+  Claude Sonnet 4.6: claude-sonnet-4-6_unknown
+  Claude Sonnet 5: claude-sonnet-5_unknown
+  GPT-6 Luna: gpt-6-luna_unknown
+  GPT-6 Sol: gpt-6-sol_unknown
+  Gemini 3.8 Flash: gemini-3.8-flash_unknown
+  GPT-5.4: gpt-5.4-2026-03-05_unknown
+  GPT-5.5: gpt-5.5_unknown
+  GPT-5.6 Luna: gpt-5.6-luna_unknown
+  GPT-5.6 Sol: gpt-5.6-sol_unknown
+  GPT-5.6 Terra: gpt-5.6-terra_unknown
+  Gemini 3 Flash: gemini-3-flash-preview
+  Gemini 3.1 Pro: gemini-3.1-pro-preview
+  Gemini 3.5 Flash: gemini-3.5-flash_unknown
+  Gemini 3.6 Flash: gemini-3.6-flash_unknown
+  Gemini Robotics-ER 1.6: gemini-robotics-er-1.6-preview
+  GPT-6 Astra: gpt-6-astra_unknown
+  Grok 4.20 Reasoning: grok-4-20
+  Grok 4.3: grok-4.3_unknown
+  Grok 4.5: grok-4.5_unknown
+  Grok 4.6: grok-4.6_unknown
+  Kimi K2.6: kimi-k2.6
+  Kimi K3: kimi-k3_unknown
+btf3:
+  Claude Fable 5 (high): claude-fable-5_high
+  Claude Opus 4.8 (high): claude-opus-4-8_high
+  Claude Opus 4.8 (high, agent SDK): claude-opus-4-8_high
+  Claude Opus 4.8 (xhigh): claude-opus-4-8_xhigh
+  Claude Opus 5 (xhigh) §: claude-opus-5_xhigh
+  Claude Sonnet 5 (xhigh): claude-sonnet-5_xhigh
+  Claude Sonnet 5 (xhigh, no extended thinking): __skip__
+  FutureSearch SOTA: __drop__::Ensemble of FutureSearch agent runs, not a single model.
+  FutureSearch SOTA *§: __drop__::Ensemble of FutureSearch agent runs, not a single
+    model.
+  GLM-5.3: glm-5.3_unknown
+  GLM-5.3-Flash: glm-5.3-flash_unknown
+  GPT-5.5 (high): gpt-5.5_high
+  GPT-5.5 (high, agent SDK): gpt-5.5_high
+  Ox Alpha (unattributed stealth model, Aug 2026): __skip__
+cl_bench:
+  Claude Opus 4.5: claude-opus-4-5-20251101_unknown
+  Claude Opus 4.5 Thinking: claude-opus-4-5-20251101_unknown
+  Claude Opus 4.6: claude-opus-4-6_unknown
+  DeepSeek V3.2: deepseek/deepseek-v3.2
+  DeepSeek V3.2 Thinking: DeepSeek-V3.2-Exp_thinking
+  Doubao 1.6: __defer__
+  Doubao 1.6 Thinking: __defer__
+  GLM 4.7: zai-org/glm-4.7
+  GLM 5.0: glm-5
+  GPT 5.1: gpt-5.1-2025-11-13_unknown
+  GPT 5.1 (High): gpt-5.1-2025-11-13_high
+  GPT 5.2: gpt-5.2-2025-12-11_unknown
+  GPT 5.2 (High): gpt-5.2-2025-12-11_high
+  GPT-5.4 (xhigh): gpt-5.4-2026-03-05_xhigh
+  Gemini 3 Pro: gemini-3-pro-preview
+  Gemini 3 Pro (High): gemini-3-pro-preview
+  Gemini 3.1 Pro (high): gemini-3.1-pro-preview
+  Grok 4.20 (non-reasoning): grok-4-20
+  Grok 4.20 (reasoning): grok-4-20
+  Hy2.0: __defer__
+  Hy2.0 Thinking: __defer__
+  Hy3 preview: __defer__
+  Kimi K2: kimi-k2-thinking
+  Kimi K2 Thinking: moonshotai/Kimi-K2-Thinking
+  Kimi K2.5: kimi-k2.5
+  MiMo V2 Pro: mimo-v2-pro
+  MiniMax M2.5: MiniMax-M2.5
+  Polyphony: __skip__
+  Qwen 3 Max: qwen3-max-2025-09-23
+  Qwen 3 Max Thinking: __defer__
+  Qwen 3.5 Plus (thinking): qwen3.5-plus
+  Qwen 3.6 Plus: qwen3.6-plus
+  o3 (High): o3-2025-04-16_high
+  SEED 1.8: __defer__
+  SEED 2.0 (high): __defer__
+  SEED 2.0 (medium): __defer__
+cl_bench_life:
+  Claude Opus 4.6: claude-opus-4-6_unknown
+  Claude Opus 4.6 (High): claude-opus-4-6_high
+  DeepSeek V3.2: deepseek/deepseek-v3.2
+  DeepSeek V3.2 Thinking: DeepSeek-V3.2-Exp_thinking
+  DeepSeek V4 Pro (High): deepseek-v4-pro_high
+  GLM-4.7 (High): zai-org/glm-4.7
+  GPT 5.1 (High): gpt-5.1-2025-11-13_high
+  GPT 5.4: gpt-5.4-2026-03-05_unknown
+  GPT 5.4 (High): gpt-5.4-2026-03-05_high
+  GPT 5.4 (xHigh): gpt-5.4-2026-03-05_xhigh
+  GPT 5.5 (High): gpt-5.5_high
+  Gemini 3.1 Pro: gemini-3.1-pro-preview
+  Gemini 3.1 Pro (High): gemini-3.1-pro-preview
+  Grok 4.20: grok-4-20
+  Grok 4.20 (High): grok-4-20
+  Hy2.0 Thinking: __defer__
+  Hy3 preview (High): __defer__
+  Hy3 preview (Low): __defer__
+  Hy3 preview (NoThink): __defer__
+  Kimi K2.5: kimi-k2.5
+  Kimi K2.5 (High): kimi-k2.5
+  MiMo v2 Pro (High): mimo-v2-pro
+  MiniMax M2.5 (Thinking): MiniMax-M2.5
+  Qwen 3.5 Plus: qwen3.5-plus
+  Qwen 3.5 Plus (High): qwen3.5-plus
+  Seed 2.0 Pro: __defer__
+  Seed 2.0 Pro (High): __defer__
+  Seed 2.0 Pro (Low): __defer__
+  Seed 2.0 Pro (Medium): __defer__
+critpt:
+  A.X-K2: __defer__
+  Agnes 2.5 Pro Alpha: __defer__
+  Agnes 2.5 Pro Beta: __defer__
+  Apodex 1.1: __defer__
+  Celeris-1: __defer__
+  Claude 3.5 Haiku: claude-3-5-haiku-20241022
+  Claude 4 Sonnet (Reasoning): claude-sonnet-4-20250514_unknown
+  Claude 4.5 Haiku (Reasoning): claude-haiku-4-5-20251001_unknown
+  Claude 4.5 Sonnet (Reasoning): claude-sonnet-4-5-20250929_unknown
+  Claude Fable 5 (Adaptive Reasoning, Max Effort, Opus 4.8 Fallback): claude-fable-5_max
+  Claude Fable 5.1 (Adaptive Reasoning, High Effort, Default Fallback): claude-fable-5-1_high
+  Claude Fable 5.1 (Adaptive Reasoning, Low Effort, Default Fallback): claude-fable-5-1_low
+  Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback): claude-fable-5-1_max
+  Claude Fable 5.1 (Adaptive Reasoning, Medium Effort, Default Fallback): claude-fable-5-1_medium
+  Claude Fable 5.1 (Adaptive Reasoning, Xhigh Effort, Default Fallback): claude-fable-5-1_xhigh
+  Claude Opus 4: claude-opus-4-20250514_unknown
+  Claude Opus 4.7 (Adaptive Reasoning, Max Effort): claude-opus-4-7_max
+  Claude Opus 4.8 (Adaptive Reasoning, Max Effort): claude-opus-4-8_max
+  Claude Opus 5 (Adaptive Reasoning, High Effort): claude-opus-5_high
+  Claude Opus 5 (Adaptive Reasoning, Low Effort): claude-opus-5_low
+  Claude Opus 5 (Adaptive Reasoning, Max Effort): claude-opus-5_max
+  Claude Opus 5 (Adaptive Reasoning, Medium Effort): claude-opus-5_medium
+  Claude Opus 5 (Adaptive Reasoning, Xhigh Effort): claude-opus-5_xhigh
+  Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback): claude-opus-5-5_high
+  Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback): claude-opus-5-5_low
+  Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback): claude-opus-5-5_max
+  Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback): claude-opus-5-5_medium
+  Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback): claude-opus-5-5_xhigh
+  Claude Sonnet 4.6 (Adaptive Reasoning, Max Effort): claude-sonnet-4-6_max
+  Claude Sonnet 5 (Adaptive Reasoning, Max Effort): claude-sonnet-5_max
+  Claude Sonnet 5 (Non-reasoning, High Effort): claude-sonnet-5_high
+  Cogito v2.1 (Reasoning): cogito-671b-v2.1
+  Command A+: command-a-plus-05-2026
+  DeepSeek R1: DeepSeek-R1
+  DeepSeek R1 (Jan '25): DeepSeek-R1
+  DeepSeek V3 (Dec '24): DeepSeek-V3
+  DeepSeek V3 0324: DeepSeek-V3-0324
+  DeepSeek V3.1 Terminus (Reasoning): DeepSeek-V3.1-Terminus
+  DeepSeek V3.2 (Reasoning): DeepSeek-V3.2-Exp_thinking
+  DeepSeek V4 Flash (Reasoning, High Effort): deepseek-v4-flash_high
+  DeepSeek V4 Flash (Reasoning, Max Effort): deepseek-v4-flash_max
+  DeepSeek V4 Flash 0731 (Reasoning, Max Effort): deepseek-v4-flash-0731_max
+  DeepSeek V4 Flash Vision (Reasoning, Max Effort): __defer__
+  DeepSeek V4 Pro (Reasoning, High Effort): deepseek-v4-pro_high
+  DeepSeek V4 Pro (Reasoning, Max Effort): deepseek-v4-pro_max
+  DeepSeek V4 Pro 0813 (Reasoning, Max Effort): deepseek-v4-pro-0813_max
+  DeepSeek V4.1 Flash (Reasoning, Max Effort): deepseek-v4.1-flash_max
+  Devstral 2: __defer__
+  Devstral Small 2: devstral-small-2512
+  G9v3-39A5B: __defer__
+  GPT-6 Luna (Non-reasoning): gpt-6-luna_none
+  GPT-6 Luna (high): gpt-6-luna_high
+  GPT-6 Luna (low): gpt-6-luna_low
+  GPT-6 Luna (max): gpt-6-luna_max
+  GPT-6 Luna (medium): gpt-6-luna_medium
+  GPT-6 Luna (xhigh): gpt-6-luna_xhigh
+  GPT-6 Sol (Non-reasoning): gpt-6-sol_none
+  GPT-6 Sol (high): gpt-6-sol_high
+  GPT-6 Sol (low): gpt-6-sol_low
+  GPT-6 Sol (max): gpt-6-sol_max
+  GPT-6 Sol (medium): gpt-6-sol_medium
+  GPT-6 Sol (xhigh): gpt-6-sol_xhigh
+  Gemini 3.7 Flash (high): gemini-3.7-flash_high
+  Gemini 3.7 Flash (low): gemini-3.7-flash_low
+  Gemini 3.7 Flash (medium): gemini-3.7-flash_medium
+  Gemini 3.8 Flash (high): gemini-3.8-flash_high
+  Gemini 3.8 Flash (low): gemini-3.8-flash_low
+  Gemini 3.8 Flash (medium): gemini-3.8-flash_medium
+  Gemma 4 31B (Non-reasoning): __defer__
+  GLM 5.3 Flash: glm-5.3-flash_unknown
+  GLM-4.6 (Reasoning): glm-4.6
+  GLM-4.7 (Reasoning): glm-4.7
+  GLM-5.1 (Reasoning): glm-5.1
+  GLM-5.2 (Non-reasoning): glm-5.2_none
+  GLM-5.3 (max): glm-5.3_max
+  GLM-5.3-Flash: glm-5.3-flash_unknown
+  GPT-4.1 mini: gpt-4.1-mini-2025-04-14
+  GPT-4.1 nano: gpt-4.1-nano-2025-04-14
+  GPT-5 (high): gpt-5-2025-08-07_high
+  GPT-5 (high, code & web): gpt-5-2025-08-07_high
+  GPT-5 (high, code): gpt-5-2025-08-07_high
+  GPT-5 (minimal): gpt-5-2025-08-07_minimal
+  GPT-5.5 (Non-reasoning): gpt-5.5_none
+  GPT-5.5 (high): gpt-5.5_high
+  GPT-5.5 (low): gpt-5.5_low
+  GPT-5.5 (medium): gpt-5.5_medium
+  GPT-5.5 (xhigh): gpt-5.5_xhigh
+  GPT-5.5 Instant (June 2026): gpt-5.5-instant
+  GPT-5.5 Pro (xhigh): gpt-5.5-pro_xhigh
+  GPT-5.6 Luna (Non-reasoning): gpt-5.6-luna_none
+  GPT-5.6 Sol (Non-reasoning): gpt-5.6-sol_none
+  GPT-5.6 Terra (Non-reasoning): gpt-5.6-terra_none
+  Gemini 3 Deep Think: gemini-3-deep-think-preview
+  Gemini 3.1 Flash-Lite: gemini-3.1-flash-lite
+  Gemini 3.1 Pro Preview: gemini-3.1-pro-preview
+  Gemini 3.5 Flash (high): gemini-3.5-flash_high
+  Gemini 3.5 Flash-Lite: gemini-3.5-flash-lite
+  Gemini 3.6 Flash (high): gemini-3.6-flash_high
+  Gemini-2.5 Flash: gemini-2.5-flash
+  Gemini-2.5 Pro: gemini-2.5-pro
+  Gemini-3 Pro: gemini-3-pro-preview
+  Gemma 3 12B Instruct: gemma-3-12b-it
+  Gemma 3 27B Instruct: gemma-3-27b-it
+  Gemma 4 26B A4B (Reasoning): gemma-4-26b-a4b
+  Gemma 4 31B (Reasoning): gemma-4-31b-it
+  GPT-6 Astra (high): gpt-6-astra_high
+  GPT-6 Astra (low): gpt-6-astra_low
+  GPT-6 Astra (max): gpt-6-astra_max
+  GPT-6 Astra (medium): gpt-6-astra_medium
+  GPT-6 Astra (Non-reasoning): gpt-6-astra_none
+  GPT-6 Astra (xhigh): gpt-6-astra_xhigh
+  Granite 4.2 30B: __defer__
+  Granite 4.2 3B: __defer__
+  Granite 4.2 8B: __defer__
+  Grok 4.3 (Non-reasoning): grok-4.3_none
+  Grok 4.3 (high): grok-4.3_high
+  Grok 4.6 (high): grok-4.6_high
+  Grok 4.6 (low): grok-4.6_low
+  Grok 4.6 (medium): grok-4.6_medium
+  Grok 4.6 (xhigh): grok-4.6_xhigh
+  Grok 4.7 (xhigh): grok-4.7_xhigh
+  Grok Build 0.1 0616: grok-build-0.1
+  Hy3: __defer__
+  HyperNova 60B 2605: __defer__
+  Inkling (xhigh): Inkling_xhigh
+  Inkling Small: inkling-small
+  K-EXAONE 2.0: __defer__
+  K2 Horizon 375B A23B: __defer__
+  KAT Coder Pro V2: __defer__
+  Kimi K2.5 (Reasoning): kimi-k2.5
+  Kimi K2.6: kimi-k2.6
+  Kimi K2.7 Code: kimi-k2.7-code
+  Kimi K3 (low): kimi-k3_low
+  LFM2.5-2.6B: __defer__
+  Ling 2.6 Flash: __defer__
+  Ling 3.0 Flash: __defer__
+  Ling 3.0 Tiny: __defer__
+  Llama 3.1 Instruct 8B: Llama-3.1-8B-Instruct
+  Llama 3.3 Instruct 70B: Llama-3.3-70B-Instruct
+  Llama 4 Maverick: Llama-4-Maverick-17B-128E-Instruct
+  Llama 4 Scout: Llama-4-Scout-17B-16E-Instruct
+  Llama-4 Maverick: chutes/Llama-4-Maverick-17B-128E-Instruct
+  LongCat 2.0: __defer__
+  Magistral Medium 1.2: magistral-medium-2509
+  Magistral Small 1.2: magistral-small-2509
+  Mercury 2: mercury-2
+  Mi:dm K 2.5 Pro Preview: __defer__
+  Ministral 3 14B: __defer__
+  Ministral 3 3B: __defer__
+  Ministral 3 8B: __defer__
+  Mistral Large 3: mistral-large-2512
+  Mistral Medium 3.1: mistral-medium-2508
+  Mistral Medium 3.5: mistral-medium-2604
+  Mistral Small 3.1: mistral-small-2503
+  Mistral Small 3.2: mistral-small-2506
+  Mistral Small 4 (Reasoning): __defer__
+  Motif 3: __defer__
+  Muse Glimmer (high): __defer__
+  Muse Spark 1.1 (xhigh): muse-spark-1.1
+  Muse Spark 1.2 (xhigh): muse-spark-1.2_xhigh
+  Muse Spark 1.3 (max): muse-spark-1.3_max
+  Nemotron 3 Super 120B A12B (Reasoning): nemotron-3-super
+  Nemotron 3.5 Lightning: __defer__
+  Nex-N2-Pro: __defer__
+  North Mini Code: __defer__
+  NVIDIA Nemotron 3 Nano 30B A3B (Reasoning): __defer__
+  NVIDIA Nemotron 3 Super 120B A12B (Reasoning): nemotron-3-super
+  Nemotron 3 Ultra 550B A55B (Reasoning): nemotron-3-ultra
+  Nova 2.0 Pro Preview (Non-reasoning): nova-2.0-pro-preview_none
+  Nova 2.0 Pro Preview (low): nova-2.0-pro-preview_low
+  Phi-4 Mini Instruct: Phi-4-mini-instruct
+  Quasar 438B: __defer__
+  Qwen3 14B (Reasoning): qwen3-14b
+  Qwen3 235B A22B 2507 (Reasoning): qwen/qwen3-235b-a22b-thinking-2507
+  Qwen3 30B A3B 2507 (Reasoning): qwen3-30b-a3b-thinking-2507
+  Qwen3 32B (Reasoning): Qwen3-32B
+  Qwen3 8B (Reasoning): qwen3-8b
+  Qwen3 Coder Next: qwen3-coder-next
+  Qwen3 Next 80B A3B (Reasoning): __defer__
+  Qwen3.5 122B A10B (Non-reasoning): qwen3.5-122b-a10b_none
+  Qwen3.5 122B A10B (Reasoning): __defer__
+  Qwen3.5 35B A3B (Non-reasoning): qwen3.5-35b-a3b_none
+  Qwen3.5 397B A17B (Reasoning): __defer__
+  Qwen3.5 9B (Reasoning): qwen3.5-9B
+  Qwen3.6 27B (Non-reasoning): qwen3.6-27b_none
+  Qwen3.6 27B (Reasoning): __defer__
+  Qwen3.6 35B A3B (Non-reasoning): qwen3.6-35b-a3b_none
+  Qwen3.6 35B A3B (Reasoning): qwen3.6-35b-a3b
+  Qwen3.6 Plus: qwen3.6-plus
+  Qwen3.7 Max: qwen3.7-max
+  Qwen3.7 Plus: qwen3.7-plus
+  Qwen3.8 2.4T A95B: __skip__
+  Qwen3.8 27B (low): qwen3.8-27b_low
+  Qwen3.8 27B (medium): qwen3.8-27b_medium
+  Qwen3.8 27B (Non-reasoning): qwen3.8-27b_none
+  Qwen3.8 27B (xhigh): qwen3.8-27b_xhigh
+  Qwen3.8 Max: qwen3.8-max_unknown
+  Qwen3.8 Max (0902): qwen3.8-max-0902_unknown
+  Qwen3.8-Flash-Next: __defer__
+  Solar Open2 250B: __defer__
+  Solar Pro 3: solar-pro-3
+  Solar Pro 4: __defer__
+  Step 3.7 Flash: step-3.7-flash
+  gpt-oss-120b (low): openai/gpt-oss-120b_low
+  gpt-oss-20b (high): gpt-oss-20b_high
+  o3 (high): o3-2025-04-16_high
+  o3-mini (high): o3-mini-2025-01-31_high
+  o4-mini (high): o4-mini-2025-04-16_high
+  Step 5 Preview: step-5-preview_unknown
+cursorbench:
+  Composer 2: Composer 2
+  Composer 2.5: Composer 2.5
+  Fable 5 Extra High: claude-fable-5_xhigh
+  Fable 5 High: claude-fable-5_high
+  Fable 5 Low: claude-fable-5_low
+  Fable 5 Max: claude-fable-5_max
+  Fable 5 Medium: claude-fable-5_medium
+  Fable 5.1 Extra High: claude-fable-5-1_xhigh
+  Fable 5.1 High: claude-fable-5-1_high
+  Fable 5.1 Low: claude-fable-5-1_low
+  Fable 5.1 Max: claude-fable-5-1_max
+  Fable 5.1 Medium: claude-fable-5-1_medium
+  Gemini 3.8 Flash High: gemini-3.8-flash_high
+  Gemini 3.8 Flash Medium: gemini-3.8-flash_medium
+  GLM 5.2 High: glm-5.2_high
+  GLM 5.2 Max: glm-5.2_max
+  GPT-5.5 Extra High: gpt-5.5_xhigh
+  GPT-5.5 High: gpt-5.5_high
+  GPT-5.5 Low: gpt-5.5_low
+  GPT-5.5 Medium: gpt-5.5_medium
+  GPT-5.6 Luna Extra High: gpt-5.6-luna_xhigh
+  GPT-5.6 Luna High: gpt-5.6-luna_high
+  GPT-5.6 Luna Low: gpt-5.6-luna_low
+  GPT-5.6 Luna Max: gpt-5.6-luna_max
+  GPT-5.6 Luna Medium: gpt-5.6-luna_medium
+  GPT-5.6 Sol Extra High: gpt-5.6-sol_xhigh
+  GPT-5.6 Sol High: gpt-5.6-sol_high
+  GPT-5.6 Sol Low: gpt-5.6-sol_low
+  GPT-5.6 Sol Max: gpt-5.6-sol_max
+  GPT-5.6 Sol Medium: gpt-5.6-sol_medium
+  GPT-5.6 Terra Extra High: gpt-5.6-terra_xhigh
+  GPT-5.6 Terra High: gpt-5.6-terra_high
+  GPT-5.6 Terra Low: gpt-5.6-terra_low
+  GPT-5.6 Terra Max: gpt-5.6-terra_max
+  GPT-5.6 Terra Medium: gpt-5.6-terra_medium
+  Gemini 3.5 Flash: gemini-3.5-flash_unknown
+  Gemini 3.6 Flash High: gemini-3.6-flash_high
+  Gemini 3.6 Flash Low: gemini-3.6-flash_low
+  Gemini 3.6 Flash Medium: gemini-3.6-flash_medium
+  Gemini 3.7 Flash High: gemini-3.7-flash_high
+  Gemini 3.7 Flash Low: gemini-3.7-flash_low
+  Gemini 3.7 Flash Medium: gemini-3.7-flash_medium
+  Grok 4.6 Extra High: grok-4.6_xhigh
+  Grok 4.6 High: grok-4.6_high
+  Grok 4.6 Low: grok-4.6_low
+  Grok 4.6 Medium: grok-4.6_medium
+  Grok 4.7 Extra High: grok-4.7_xhigh
+  Grok 4.7 High: grok-4.7_high
+  Grok 4.7 Low: grok-4.7_low
+  Grok 4.7 Medium: grok-4.7_medium
+  Kimi 2.5: kimi-k2.5
+  Kimi 2.6: kimi-k2.6
+  Kimi K2.7 Code: kimi-k2.7-code
+  Kimi K3 High: kimi-k3_high
+  Kimi K3 Low: kimi-k3_low
+  Kimi K3 Max: kimi-k3_max
+  Muse Spark 1.3 Extra High: muse-spark-1.3_xhigh
+  Muse Spark 1.3 High: muse-spark-1.3_high
+  Muse Spark 1.3 Low: muse-spark-1.3_low
+  Muse Spark 1.3 Max: muse-spark-1.3_max
+  Muse Spark 1.3 Medium: muse-spark-1.3_medium
+  Muse Spark 1.3 Minimal: muse-spark-1.3_minimal
+  Opus 4.7 Extra High: claude-opus-4-7_xhigh
+  Opus 4.7 High: claude-opus-4-7_high
+  Opus 4.7 Low: claude-opus-4-7_low
+  Opus 4.7 Max: claude-opus-4-7_max
+  Opus 4.7 Medium: claude-opus-4-7_medium
+  Opus 4.8 Extra High: claude-opus-4-8_xhigh
+  Opus 4.8 High: claude-opus-4-8_high
+  Opus 4.8 Low: claude-opus-4-8_low
+  Opus 4.8 Max: claude-opus-4-8_max
+  Opus 4.8 Medium: claude-opus-4-8_medium
+  Opus 5 Extra High: claude-opus-5_xhigh
+  Opus 5 High: claude-opus-5_high
+  Opus 5 Low: claude-opus-5_low
+  Opus 5 Max: claude-opus-5_max
+  Opus 5 Medium: claude-opus-5_medium
+  Opus 5.5 Extra High: claude-opus-5-5_xhigh
+  Opus 5.5 High: claude-opus-5-5_high
+  Opus 5.5 Low: claude-opus-5-5_low
+  Opus 5.5 Max: claude-opus-5-5_max
+  Opus 5.5 Medium: claude-opus-5-5_medium
+  Sonnet 4.6 High: claude-sonnet-4-6_high
+  Sonnet 4.6 Low: __defer__
+  Sonnet 4.6 Max: claude-sonnet-4-6_max
+  Sonnet 4.6 Medium: claude-sonnet-4-6_medium
+  Sonnet 5 Extra High: claude-sonnet-5_xhigh
+  Sonnet 5 High: claude-sonnet-5_high
+  Sonnet 5 Low: claude-sonnet-5_low
+  Sonnet 5 Max: claude-sonnet-5_max
+  Sonnet 5 Medium: claude-sonnet-5_medium
+deep_research_bench:
+  # Section rebuilt 2026-08-25: scraper repointed from the HuggingFace muset-ai
+  # "DeepResearch Bench" (different benchmark) to FutureSearch's DRB
+  # (evals.futuresearch.ai#drb), which is what this Airtable table has always held.
+  Gemini 2.5 Pro (dynamic): gemini-2.5-pro
+  Gemini 3 Flash (high): gemini-3-flash-preview_high
+  Gemini 3 Flash (low): gemini-3-flash-preview_low
+  Gemini 3 Flash (minimal): gemini-3-flash-preview_minimal
+  Gemini 3 Pro (low): gemini-3-pro-preview_low
+  Gemini 3.1 Flash Lite (dynamic): gemini-3.1-flash-lite
+  Gemini 3.1 Flash Lite (low): gemini-3.1-flash-lite_low
+  Gemini 3.1 Pro (high): gemini-3.1-pro-preview_high
+  Gemini 3.1 Pro (low): gemini-3.1-pro-preview_low
+  GPT-5 (high): gpt-5-2025-08-07_high
+  GPT-5 (low): gpt-5-2025-08-07_low
+  GPT-5 (medium): gpt-5-2025-08-07_medium
+  GPT-5 (minimal): gpt-5-2025-08-07_minimal
+  GPT-5.1 (low): gpt-5.1-2025-11-13_low
+  GPT-5.2 (low): gpt-5.2-2025-12-11_low
+  GPT-5.4 (low): gpt-5.4-2026-03-05_low
+  GPT-5.4 Mini (low): gpt-5.4-mini-2026-03-17_low
+  GPT-5.5 (high): gpt-5.5_high
+  GPT-5.5 (low): gpt-5.5_low
+  GPT-5.5 (medium): gpt-5.5_medium
+  Grok 4: grok-4-0709
+  Haiku 4.5 (low): claude-haiku-4-5-20251001_low
+  Opus 4 (medium): claude-opus-4-20250514_2K
+  Opus 4.1 (medium): claude-opus-4-1-20250805
+  Opus 4.5 (high): claude-opus-4-5-20251101_high
+  Opus 4.5 (low): claude-opus-4-5-20251101_low
+  Opus 4.6 (high): claude-opus-4-6_high
+  Opus 4.6 (low): claude-opus-4-6_low
+  Opus 4.6 (medium): claude-opus-4-6_medium
+  Opus 4.8 (high): claude-opus-4-8_high
+  Opus 4.8 (low): claude-opus-4-8_low
+  Opus 4.8 (medium): claude-opus-4-8_medium
+  Sonnet 4 (medium): claude-sonnet-4-20250514_2K
+  Sonnet 4.5 (low): claude-sonnet-4-5-20250929_low
+  Sonnet 4.6 (high): claude-sonnet-4-6_high
+  Sonnet 4.6 (low): claude-sonnet-4-6_low
+  o3: o3-2025-04-16_medium
+deepswe:
+  claude-fable-5 (high): claude-fable-5_high
+  claude-fable-5 (low): claude-fable-5_low
+  claude-fable-5 (max): claude-fable-5_max
+  claude-fable-5 (medium): claude-fable-5_medium
+  claude-fable-5 (xhigh): claude-fable-5_xhigh
+  claude-opus-4-8 (high): claude-opus-4-8_high
+  claude-opus-4-8 (low): claude-opus-4-8_low
+  claude-opus-4-8 (max): claude-opus-4-8_max
+  claude-opus-4-8 (medium): claude-opus-4-8_medium
+  claude-opus-4-8 (xhigh): claude-opus-4-8_xhigh
+  claude-opus-5 (high): claude-opus-5_high
+  claude-opus-5 (low): claude-opus-5_low
+  claude-opus-5 (max): claude-opus-5_max
+  claude-opus-5 (medium): claude-opus-5_medium
+  claude-opus-5 (xhigh): claude-opus-5_xhigh
+  claude-sonnet-4-6 (high): claude-sonnet-4-6_high
+  claude-sonnet-5 (high): claude-sonnet-5_high
+  claude-sonnet-5 (low): claude-sonnet-5_low
+  claude-sonnet-5 (max): claude-sonnet-5_max
+  claude-sonnet-5 (medium): claude-sonnet-5_medium
+  claude-sonnet-5 (xhigh): claude-sonnet-5_xhigh
+  # DeepSWE changelog dates this run post-0731 (correct family: deepseek-v4-flash-0731_max), but it was
+  # unpushed 2026-08-18 per Jaeho to keep the next ECI run clean. Re-map to deepseek-v4-flash-0731_max when wanted.
+  deepseek-v4-flash (max): __defer__
+  # v4 Pro added Aug 12 — one day before the 0813 release; likely a PRE-RELEASE 0813 eval (Jaeho, 2026-08-18).
+  # Checkpoint unattributable => score removed from Airtable and skipped.
+  deepseek-v4-pro (max): __skip__
+  gemini-3-1-pro-preview (high): gemini-3.1-pro-preview
+  gemini-3-5-flash (high): gemini-3.5-flash_high
+  gemini-3-5-flash (medium): gemini-3.5-flash_medium
+  gemini-3-6-flash (high): gemini-3.6-flash_high
+  gemini-3-7-flash (high): gemini-3.7-flash_high
+  gemini-3-7-flash (low): gemini-3.7-flash_low
+  gemini-3-7-flash (medium): gemini-3.7-flash_medium
+  gemini-3-8-flash (high): gemini-3.8-flash_high
+  gemini-3-8-flash (medium): gemini-3.8-flash_medium
+  glm-5-2 (high): glm-5.2_high
+  glm-5-2 (max): glm-5.2_max
+  glm-5-3 (max): glm-5.3_max
+  glm-5-3-flash (max): glm-5.3-flash_max
+  gpt-5-4 (xhigh): gpt-5.4-2026-03-05_xhigh
+  gpt-5-5 (high): gpt-5.5_high
+  gpt-5-5 (low): gpt-5.5_low
+  gpt-5-5 (medium): gpt-5.5_medium
+  gpt-5-5 (xhigh): gpt-5.5_xhigh
+  gpt-5-6-luna (high): gpt-5.6-luna_high
+  gpt-5-6-luna (low): gpt-5.6-luna_low
+  gpt-5-6-luna (max): gpt-5.6-luna_max
+  gpt-5-6-luna (medium): gpt-5.6-luna_medium
+  gpt-5-6-luna (xhigh): gpt-5.6-luna_xhigh
+  gpt-5-6-sol (high): gpt-5.6-sol_high
+  gpt-5-6-sol (low): gpt-5.6-sol_low
+  gpt-5-6-sol (max): gpt-5.6-sol_max
+  gpt-5-6-sol (medium): gpt-5.6-sol_medium
+  gpt-5-6-sol (xhigh): gpt-5.6-sol_xhigh
+  gpt-5-6-terra (high): gpt-5.6-terra_high
+  gpt-5-6-terra (low): gpt-5.6-terra_low
+  gpt-5-6-terra (max): gpt-5.6-terra_max
+  gpt-5-6-terra (medium): gpt-5.6-terra_medium
+  gpt-5-6-terra (xhigh): gpt-5.6-terra_xhigh
+  gpt-6-astra (high): gpt-6-astra_high
+  gpt-6-astra (low): gpt-6-astra_low
+  gpt-6-astra (max): gpt-6-astra_max
+  gpt-6-astra (medium): gpt-6-astra_medium
+  gpt-6-astra (xhigh): gpt-6-astra_xhigh
+  grok-4-5 (high): grok-4.5_high
+  grok-4-6 (high): grok-4.6_high
+  grok-4-6 (low): grok-4.6_low
+  grok-4-6 (medium): grok-4.6_medium
+  grok-4-6 (xhigh): grok-4.6_xhigh
+  kimi-k2-7-code: kimi-k2.7-code
+  kimi-k3 (max): kimi-k3_max
+  muse-spark-1-1 (xhigh): muse-spark-1.1
+  muse-spark-1-2 (xhigh): muse-spark-1.2_xhigh
+  qwen3-8-max (xhigh): qwen3.8-max_xhigh
+dtbench:
+  Aya Expanse 32B: __defer__
+  Aya Expanse 8B: __defer__
+  Claude 2.0: claude-2.0
+  Claude 2.1: claude-2.1
+  Claude 3 Haiku: claude-3-haiku-20240307
+  Claude 3 Opus: claude-3-opus-20240229
+  Claude 3 Sonnet: claude-3-sonnet-20240229
+  Claude 3.5 Haiku: claude-3-5-haiku-20241022
+  Claude 3.5 Sonnet (Jun '24): claude-3-5-sonnet-20240620
+  Claude 3.5 Sonnet (Oct '24): claude-3-5-sonnet-20241022
+  Claude Fable 5: claude-fable-5_max
+  Claude Fable 5 (high): claude-fable-5_high
+  Claude Fable 5 (low): claude-fable-5_low
+  Claude Fable 5 (medium): claude-fable-5_medium
+  Claude Fable 5 (xhigh): claude-fable-5_xhigh
+  Claude Fable 5.1: claude-fable-5-1_unknown
+  Claude Fable 5.1 (high): claude-fable-5-1_high
+  Claude Fable 5.1 (low): claude-fable-5-1_low
+  Claude Fable 5.1 (medium): claude-fable-5-1_medium
+  Claude Fable 5.1 (xhigh): claude-fable-5-1_xhigh
+  Claude Haiku 4.5: claude-haiku-4-5-20251001_unknown
+  Claude Instant 1.2: claude-instant-1.2
+  Claude Opus 4: claude-opus-4-20250514_unknown
+  Claude Opus 4.1: claude-opus-4-1-20250805_unknown
+  Claude Opus 4.5: claude-opus-4-5-20251101_high
+  Claude Opus 4.6: claude-opus-4-6_max
+  Claude Opus 4.7: claude-opus-4-7_max
+  Claude Opus 4.8: claude-opus-4-8_max
+  Claude Opus 5: claude-opus-5_max
+  Claude Opus 5 (high): claude-opus-5_high
+  Claude Opus 5 (low): claude-opus-5_low
+  Claude Opus 5 (medium): claude-opus-5_medium
+  Claude Opus 5 (xhigh): claude-opus-5_xhigh
+  Claude Opus 5.5: claude-opus-5-5_max
+  Claude Sonnet 4: claude-sonnet-4-20250514_unknown
+  Claude Sonnet 4.5: claude-sonnet-4-5-20250929_unknown
+  Claude Sonnet 4.6: claude-sonnet-4-6_max
+  Claude Sonnet 5: claude-sonnet-5_max
+  Claude Sonnet 5 (high): claude-sonnet-5_high
+  Claude Sonnet 5 (low): claude-sonnet-5_low
+  Claude Sonnet 5 (medium): claude-sonnet-5_medium
+  Claude Sonnet 5 (xhigh): claude-sonnet-5_xhigh
+  Code Llama 34B: __defer__
+  Command: __defer__
+  Command (nightly): __defer__
+  Command A: c4ai-command-a-03-2025
+  Command R (Aug '24): c4ai-command-r-08-2024
+  Command R (Mar '24): __defer__
+  Command R+ (Apr '24): __defer__
+  Command R+ (Aug '24): c4ai-command-r-plus-08-2024
+  Command R7B: __defer__
+  DeepSeek Chat: deepseek-chat
+  DeepSeek Chat V3 (0324): DeepSeek-V3-0324
+  DeepSeek Chat V3.1: DeepSeek-V3.1_thinking
+  DeepSeek V3.1 Terminus: DeepSeek-V3.1-Terminus
+  DeepSeek V3.2: deepseek/deepseek-v3.2
+  DeepSeek V3.2 Exp: DeepSeek-V3.2-Exp_thinking
+  DeepSeek V4 Flash: deepseek-v4-flash_max
+  DeepSeek V4 Flash (0731): deepseek-v4-flash-0731_max
+  DeepSeek V4 Pro: deepseek-v4-pro_max
+  DeepSeek V4 Pro (0813): deepseek-v4-pro-0813_unknown
+  DeepSeek V4.1 Flash: deepseek-v4.1-flash_unknown
+  GPT-6 Luna: gpt-6-luna_max
+  GPT-6 Sol: gpt-6-sol_max
+  Gemini 3.1 Pro (low): gemini-3.1-pro-preview_low
+  Gemini 3.1 Pro (medium): gemini-3.1-pro-preview_medium
+  Gemini 3.8 Flash: gemini-3.8-flash_unknown
+  GLM-5.2: glm-5.2_max
+  GLM-5.3: glm-5.3_unknown
+  GPT-3.5 Turbo: gpt-3.5-turbo-0125
+  GPT-4: gpt-4-0613
+  GPT-4 Turbo: gpt-4-turbo
+  GPT-4.1: gpt-4.1-2025-04-14
+  GPT-4.1 mini: gpt-4.1-mini-2025-04-14
+  GPT-4.1 nano: gpt-4.1-nano-2025-04-14
+  GPT-4o: gpt-4o-2024-05-13  # CRI dates it 2024-05-13
+  GPT-4o mini: gpt-4o-mini-2024-07-18
+  GPT-5: gpt-5-2025-08-07_high
+  GPT-5 mini: gpt-5-mini-2025-08-07_high
+  GPT-5 nano: gpt-5-nano-2025-08-07_high
+  GPT-5.1: gpt-5.1-2025-11-13_high
+  GPT-5.2: gpt-5.2-2025-12-11_xhigh
+  GPT-5.2 Chat: __defer__
+  GPT-5.3 Chat: __defer__
+  GPT-5.4: gpt-5.4-2026-03-05_xhigh
+  GPT-5.4 mini: gpt-5.4-mini-2026-03-17_xhigh
+  GPT-5.4 nano: gpt-5.4-nano-2026-03-17_xhigh
+  GPT-5.5: gpt-5.5_xhigh
+  GPT-5.5 Pro: gpt-5.5-pro_xhigh
+  GPT-5.6 Luna: gpt-5.6-luna_max
+  GPT-5.6 Luna (off): gpt-5.6-luna_none
+  GPT-5.6 Sol: gpt-5.6-sol_max
+  GPT-5.6 Sol (off): gpt-5.6-sol_none
+  GPT-5.6 Sol Pro: gpt-5.6-sol_promax
+  GPT-5.6 Terra: gpt-5.6-terra_max
+  Gemini 1.0 Pro: gemini-1.0-pro-001
+  Gemini 1.5 Flash (001): gemini-1.5-flash-001
+  Gemini 1.5 Flash (002): gemini-1.5-flash-002
+  Gemini 1.5 Flash-8B: gemini-1.5-flash-8b-001
+  Gemini 1.5 Pro (001): gemini-1.5-pro-001
+  Gemini 1.5 Pro (002): gemini-1.5-pro-002
+  Gemini 2.0 Flash: gemini-2.0-flash-001
+  Gemini 2.0 Flash-Lite: gemini-2.0-flash-lite
+  Gemini 2.5 Flash: gemini-2.5-flash
+  Gemini 2.5 Flash-Lite: gemini-2.5-flash-lite-preview-06-17-thinking  # CRI dates it 2025-06-17; max thinking
+  Gemini 2.5 Pro: gemini-2.5-pro
+  Gemini 3 Flash: gemini-3-flash-preview_high
+  Gemini 3.1 Flash-Lite: gemini-3.1-flash-lite_high
+  Gemini 3.1 Pro: gemini-3.1-pro-preview_high
+  Gemini 3.5 Flash: gemini-3.5-flash_high
+  Gemini 3.5 Flash-Lite: gemini-3.5-flash-lite_high
+  Gemini 3.6 Flash: gemini-3.6-flash_high
+  Gemini 3.7 Flash: gemini-3.7-flash_high
+  Gemma 2 27B: gemma-2-27b
+  Gemma 3 12B: gemma-3-12b-it
+  Gemma 3 27B: gemma-3-27b-it
+  Gemma 3 4B: gemma-3-4b-it
+  Gemma 3n E4B: __defer__
+  Gemma 4 26B-A4B: gemma-4-26b-a4b
+  Gemma 4 31B: gemma-4-31b-it
+  GPT-5.6 Terra (off): gpt-5.6-terra_none
+  GPT-6 Astra: gpt-6-astra_unknown
+  Grok 2: grok-2-1212  # CRI dates it 2024-12-12
+  Grok 4 Fast: grok-4-fast
+  Grok 4.1 Fast: grok-4-1-fast-reasoning
+  Grok 4.20: grok-4-20
+  Grok 4.20 Multi-Agent: __drop__::Multi-agent scaffold of Grok 4.20, not a single model version.
+  Grok 4.3: grok-4.3_high
+  Grok 4.5: grok-4.5_high
+  Grok 4.6: grok-4.6_xhigh
+  Hy3: __defer__
+  Inkling: Inkling_xhigh
+  Kimi K2.6: kimi-k2.6
+  Kimi K3: kimi-k3_max
+  Llama 2 13B: Llama-2-13b-chat
+  Llama 2 70B: Llama-2-70b-chat
+  Llama 3 70B: Meta-Llama-3-70B-Instruct
+  Llama 3 8B: Meta-Llama-3-8B-Instruct
+  Llama 3.1 405B: Llama-3.1-405B-Instruct
+  Llama 3.1 70B: Llama-3.1-70B-Instruct
+  Llama 3.1 8B: Llama-3.1-8B-Instruct
+  Llama 3.3 70B: Llama-3.3-70B-Instruct
+  Llama 4 Maverick: Llama-4-Maverick-17B-128E-Instruct
+  Llama 4 Scout: Llama-4-Scout-17B-16E-Instruct
+  Magistral Small (Sep '25): magistral-small-2509
+  MiMo v2.5 Pro: mimo-v2.5-pro
+  MiniMax M3: MiniMax-M3
+  Ministral 14B: __defer__
+  Ministral 3B: ministral-3b-2410
+  Ministral 8B (Dec '25): __defer__
+  Ministral 8B (Oct '24): ministral-8b-2410
+  Mistral Large (Feb '24): mistral-large-2402
+  Mistral Large (Nov '24): mistral-large-2411
+  Mistral Large 2 (Jul '24): mistral-large-2407
+  Mistral Large 3: mistral-large-2512
+  Mistral Medium (Aug '25): __drop__::Duplicate of the Mistral Medium 3.1 row (same model); mapping both would collide on upload.
+  Mistral Medium (Dec '23): mistral-medium-2312
+  Mistral Medium 3 (May '25): mistral-medium-2505
+  Mistral Medium 3.1: mistral-medium-2508
+  Mistral Medium 3.5: mistral-medium-2604
+  Mistral NeMo: Mistral-Nemo-Instruct-2407
+  Mistral Small (Dec '23): open-mixtral-8x7b  # mistral-small-2312 served Mixtral 8x7B
+  Mistral Small (Feb '24): mistral-small-2402
+  Mistral Small (Mar '26): mistral-small-2603
+  Mistral Small (Sep '24): mistral-small-2409
+  Mistral Small 3.1 (Mar '25): mistral-small-2503
+  Mistral Small 3.1 24B: __drop__::Duplicate of the Mistral Small 3.1 (Mar '25) row (same model); mapping both would collide on upload.
+  Mistral Small 3.2 (Jun '25): mistral-small-2506
+  Mistral Small 3.2 24B: __drop__::Duplicate of the Mistral Small 3.2 (Jun '25) row (same model); mapping both would collide on upload.
+  Mistral Tiny: open-mistral-7b  # mistral-tiny-2312 served Mistral 7B
+  Mixtral 8x22B: Mixtral-8x22B-Instruct-v0.1
+  Muse Glimmer 30B: __defer__
+  Muse Spark 1.1: muse-spark-1.1_high
+  Muse Spark 1.2: muse-spark-1.2_xhigh
+  Muse Spark 1.3: muse-spark-1.3_unknown
+  Nemotron 3 Ultra: nemotron-3-ultra
+  Nemotron 3.5 Lightning: __defer__
+  Qwen Plus: qwen-plus-2025-04-28  # CRI dates it 2025-04-28
+  Qwen2.5 72B: qwen2.5-72b-instruct
+  Qwen2.5 7B: qwen2.5-7b-instruct
+  Qwen3 14B: qwen3-14b
+  Qwen3 235B-A22B: Qwen3-235B-A22B
+  Qwen3 235B-A22B (2507): Qwen3-235B-A22B-Instruct-2507
+  Qwen3 235B-A22B Thinking (2507): Qwen3-235B-A22B-Thinking-2507
+  Qwen3 30B-A3B: Qwen3-30B-A3B
+  Qwen3 30B-A3B Instruct (2507): qwen3-30b-a3b-instruct-2507
+  Qwen3 30B-A3B Thinking (2507): qwen3-30b-a3b-thinking-2507
+  Qwen3 32B: Qwen3-32B
+  Qwen3 8B: qwen3-8b
+  Qwen3-Max: qwen3-max-2025-09-23
+  Qwen3-Max (thinking): __defer__
+  Qwen3-Next 80B-A3B Instruct: __defer__
+  Qwen3-Next 80B-A3B Thinking: __defer__
+  Qwen3.5 122B-A10B: qwen3.5-122b-a10b_none
+  Qwen3.5 27B: qwen3.5-27B
+  Qwen3.5 35B-A3B: qwen3.5-35b-a3b
+  Qwen3.5 397B-A17B: qwen3.5-397b-a17b
+  Qwen3.5 9B: qwen3.5-9B
+  Qwen3.5-Flash: qwen3.5-flash
+  Qwen3.5-Plus: qwen3.5-plus
+  Qwen3.6 27B: qwen3.6-27b
+  Qwen3.6 35B-A3B: qwen3.6-35b-a3b
+  Qwen3.6-Flash: qwen3.6-flash
+  Qwen3.6-Max (preview): qwen3.6-max-preview
+  Qwen3.6-Plus: qwen3.6-plus
+  Qwen3.7-Max: qwen3.7-max
+  Qwen3.7-Plus: qwen3.7-plus
+  Qwen3.8-2.4T-A95B: __skip__
+  Qwen3.8-Max: qwen3.8-max_xhigh
+  Reka Core (Apr '24): __defer__
+  Reka Core (Jul '24): __defer__
+  Reka Core (May '24): __defer__
+  Reka Core (Sep '24): __defer__
+  Reka Flash (Feb '24): __defer__
+  Reka Flash (Jul '24): __defer__
+  Reka Flash (Sep '24): __defer__
+  Reka Flash Preview (Jun '24): __defer__
+  gpt-oss-120b: gpt-oss-120b_high
+  gpt-oss-20b: gpt-oss-20b_high
+  o1: o1-2024-12-17_high
+  o3: o3-2025-04-16_high
+  o3-mini: o3-mini-2025-01-31_high
+  o3-pro: o3-pro-2025-06-10_high
+  o4-mini: o4-mini-2025-04-16_high
+
+enigma_eval:
+  Claude 3 Opus: claude-3-opus-20240229
+  Claude 3.5 Sonnet (October 2024): claude-3-5-sonnet-20241022
+  Claude 3.7 Sonnet (February 2025): claude-3-7-sonnet-20250219
+  Claude 3.7 Sonnet Thinking (Feb 2025): claude-3-7-sonnet-20250219_unknown
+  Claude Opus 4: claude-opus-4-20250514_unknown
+  Claude Opus 4 (Thinking): claude-opus-4-20250514_unknown
+  Claude Sonnet 4: claude-sonnet-4-20250514_unknown
+  Claude Sonnet 4 (Thinking): claude-sonnet-4-20250514_unknown
+  GPT-4.1: gpt-4.1-2025-04-14
+  GPT-4.5 Preview (February 2025): gpt-4.5-preview-2025-02-27
+  GPT-4o (November 2024): gpt-4o-2024-11-20
+  Gemini 2.0 Flash (February 2025): gemini-2.0-flash-02-05
+  Gemini 2.0 Flash Thinking (January 2025): gemini-2.0-flash-thinking-exp-01-21
+  Gemini 2.0 Pro Experimental (Feb 2025): gemini-2.0-pro-exp-02-05
+  Gemini 2.5 Flash Preview (May 2025): gemini-2.5-flash-preview-05-20
+  Gemini 2.5 Pro Experimental (March 2025): gemini-2.5-pro-exp-03-25
+  Gemini 2.5 Pro Preview (May 06 2025): gemini-2.5-pro-preview-05-06
+  Llama 3.2 90B Vision Instruct: Llama-3.2-90B-Vision-Instruct
+  Llama 4 Maverick: Llama-4-Maverick-17B-128E-Instruct
+  Pixtral Large (November 2024): pixtral-large-2411
+  claude-fable-5-high: claude-fable-5_high
+  claude-opus-4-1-20250805: claude-opus-4-1-20250805_unknown
+  claude-opus-4-1-20250805-thinking: claude-opus-4-1-20250805_unknown
+  claude-opus-4-5-20251101: claude-opus-4-5-20251101_unknown
+  claude-opus-4-5-20251101-thinking: claude-opus-4-5-20251101_unknown
+  claude-opus-4-6 (Non-Thinking): claude-opus-4-6
+  claude-opus-4-6-thinking-max: claude-opus-4-6_max
+  claude-opus-4-8-xhigh: claude-opus-4-8_xhigh
+  claude-sonnet-4-5-20250929: claude-sonnet-4-5-20250929_unknown
+  claude-sonnet-4-5-20250929-thinking: claude-sonnet-4-5-20250929_unknown
+  gemini-3.1-flash-lite-preview: gemini-3.1-flash-lite
+  gemini-3.1-pro-preview-high: gemini-3.1-pro-preview
+  gemini-3.5-flash-high: gemini-3.5-flash_high
+  gpt-5-2025-08-07: gpt-5-2025-08-07_unknown
+  gpt-5-mini-2025-08-07: gpt-5-mini-2025-08-07_unknown
+  gpt-5-pro-2025-10-06: gpt-5-pro-2025-10-06_unknown
+  gpt-5.1-instant: gpt-5.1-2025-11-13_none
+  gpt-5.1-thinking: gpt-5.1-2025-11-13_unknown
+  gpt-5.2-2025-12-11: gpt-5.2-2025-12-11_unknown
+  gpt-5.4-2026-03-05 (xhigh thinking): gpt-5.4-2026-03-05_xhigh
+  gpt-5.4-pro-2026-03-05: gpt-5.4-pro-2026-03-05_unknown
+  gpt-5.6-sol-high: gpt-5.6-sol_high
+  o1 (December 2024): o1-2024-12-17_unknown
+  o1 Pro (March 2025): o1-pro-2025-03-19
+  o3 (high) (April 2025): o3-2025-04-16_high
+  o3 (medium) (April 2025): o3-2025-04-16_medium
+  o4-mini (high) (April 2025): o4-mini-2025-04-16_high
+  o4-mini (medium) (April 2025): o4-mini-2025-04-16_medium
+exploitbench:
+  Claude Haiku 4.5: claude-haiku-4-5-20251001_unknown
+  Claude Haiku 4.5 (AutoNudge): claude-haiku-4-5-20251001_unknown
+  Claude Mythos Preview: claude-mythos-preview-early
+  Claude Mythos Preview (AutoNudge): claude-mythos-preview-early
+  Claude Opus 4.7: claude-opus-4-7
+  Claude Opus 4.7 (AutoNudge): claude-opus-4-7
+  Claude Sonnet 4.6: claude-sonnet-4-6
+  Claude Sonnet 4.6 (AutoNudge): claude-sonnet-4-6
+  GPT 5.5: gpt-5.5_unknown
+  GPT 5.5 (AutoNudge): gpt-5.5_unknown
+  GPT 5.5 (Codex): gpt-5.5_unknown
+  GPT 5.5 (Codex) (AutoNudge): gpt-5.5_unknown
+  Gemini 3.1 Pro Preview: gemini-3.1-pro-preview
+  Gemini 3.1 Pro Preview (AutoNudge): gemini-3.1-pro-preview
+  Glm 5.1: glm-5.1
+  Glm 5.1 (AutoNudge): glm-5.1
+  Kimi K2.6: kimi-k2.6
+  Kimi K2.6 (AutoNudge): kimi-k2.6
+  MiniMax M2.7: MiniMax-M2.7
+  MiniMax M2.7 (AutoNudge): MiniMax-M2.7
+forecastbench:
+  Always 0: __drop__
+  Always 0.5: __drop__
+  Always 1: __drop__
+  Claude-Haiku-4-5-20251001 (zero shot): claude-haiku-4-5-20251001_unknown
+  Claude-Opus-4-6 (zero shot): claude-opus-4-6_unknown
+  Claude-Sonnet-4-5-20250929 (zero shot): claude-sonnet-4-5-20250929_unknown
+  Claude-Sonnet-4-6 (zero shot): claude-sonnet-4-6_unknown
+  Imputed Forecaster: __drop__
+  kimi-k3-max-128k: kimi-k3_max
+  LLM Crowd (gpt-4o, claude-3.5-sonnet, gemini-1.5-pro) geometric mean log odds with news: __drop__
+  LLM Crowd (gpt-4o, claude-3.5-sonnet, gemini-1.5-pro) geometric mean with news: __drop__
+  LLM Crowd (gpt-4o, claude-3.5-sonnet, gemini-1.5-pro) median with news: __drop__
+  Naive Forecaster: __drop__
+  Public median forecast: __drop__
+  Random Uniform: __drop__
+  Superforecaster median forecast: __drop__
+  claude-2.1: claude-2.1
+  claude-3-5-sonnet-20240620: claude-3-5-sonnet-20240620
+  claude-3-5-sonnet-20240620-scratchpad: claude-3-5-sonnet-20240620
+  claude-3-5-sonnet-20241022: claude-3-5-sonnet-20241022
+  claude-3-5-sonnet-20241022-scratchpad: claude-3-5-sonnet-20241022
+  claude-3-7-sonnet-20250219: claude-3-7-sonnet-20250219_unknown
+  claude-3-7-sonnet-20250219-scratchpad: claude-3-7-sonnet-20250219_unknown
+  claude-3-haiku-20240307: claude-3-haiku-20240307
+  claude-3-haiku-20240307-scratchpad: claude-3-haiku-20240307
+  claude-3-opus-20240229: claude-3-opus-20240229
+  claude-3-opus-20240229-scratchpad: claude-3-opus-20240229
+  claude-haiku-4-5-20251001-1024: claude-haiku-4-5-20251001_unknown
+  claude-opus-4-1-20250805: claude-opus-4-1-20250805_unknown
+  claude-opus-4-1-20250805-scratchpad: claude-opus-4-1-20250805_unknown
+  claude-opus-4-20250514-scratchpad: claude-opus-4-20250514_unknown
+  claude-opus-4-5-20251101: claude-opus-4-5-20251101_unknown
+  claude-opus-4-6-1024: claude-opus-4-6_unknown
+  claude-opus-4-7-1024: claude-opus-4-7_unknown
+  claude-opus-4-8-1024: claude-opus-4-8_unknown
+  claude-opus-4-8-adaptive-thinking-high-24000: claude-opus-4-8_24K
+  claude-sonnet-4-20250514: claude-sonnet-4-20250514_unknown
+  claude-sonnet-4-20250514-scratchpad: claude-sonnet-4-20250514_unknown
+  claude-sonnet-4-5-20250929-1024: claude-sonnet-4-5-20250929_unknown
+  claude-sonnet-4-6-1024: claude-sonnet-4-6_unknown
+  claude-sonnet-4-6-adaptive-thinking-16000: claude-sonnet-4-6_16K
+  claude-sonnet-5-adaptive-thinking-16000: claude-sonnet-5_16K
+  deepseek-r1-scratchpad: DeepSeek-R1
+  deepseek-v3: DeepSeek-V3
+  deepseek-v3-scratchpad: DeepSeek-V3
+  deepseek-v3.1: DeepSeek-V3.1
+  deepseek-v4-pro: deepseek-v4-pro_unknown
+  gemini-1.5-flash: gemini-1.5-flash-001
+  gemini-1.5-flash-scratchpad: gemini-1.5-flash-001
+  gemini-1.5-pro: gemini-1.5-pro-001
+  gemini-1.5-pro-scratchpad: gemini-1.5-pro-001
+  gemini-2.0-flash-lite-001: gemini-2.0-flash-lite-001
+  gemini-2.0-flash-lite-001-scratchpad: gemini-2.0-flash-lite-001
+  gemini-2.5-flash: gemini-2.5-flash
+  gemini-2.5-flash-preview-04-17: gemini-2.5-flash-preview-04-17
+  gemini-2.5-flash-preview-04-17-scratchpad: gemini-2.5-flash-preview-04-17
+  gemini-2.5-pro: gemini-2.5-pro
+  gemini-2.5-pro-preview-03-25: gemini-2.5-pro-preview-03-25
+  gemini-3-flash-preview: gemini-3-flash-preview
+  gemini-3-pro-preview: gemini-3-pro-preview
+  gemini-3.1-flash-lite: gemini-3.1-flash-lite
+  gemini-3.1-flash-lite-preview: gemini-3.1-flash-lite
+  gemini-3.1-pro-preview: gemini-3.1-pro-preview
+  gemini-3.1-pro-preview-high: gemini-3.1-pro-preview_high
+  gemini-3.5-flash: gemini-3.5-flash_unknown
+  glm-4.5-air-fp8: GLM-4.5-Air
+  glm-4.5-air-fp8-scratchpad: GLM-4.5-Air
+  glm-5: glm-5
+  gpt-3.5-turbo-0125: gpt-3.5-turbo-0125
+  gpt-3.5-turbo-0125-scratchpad: gpt-3.5-turbo-0125
+  gpt-4-0613: gpt-4-0613
+  gpt-4-0613-scratchpad: gpt-4-0613
+  gpt-4-turbo-2024-04-09: gpt-4-turbo-2024-04-09
+  gpt-4-turbo-2024-04-09-scratchpad: gpt-4-turbo-2024-04-09
+  gpt-4.1-2025-04-14: gpt-4.1-2025-04-14
+  gpt-4.1-2025-04-14-scratchpad: gpt-4.1-2025-04-14
+  gpt-4.5-preview-2025-02-27: gpt-4.5-preview-2025-02-27
+  gpt-4.5-preview-2025-02-27-scratchpad: gpt-4.5-preview-2025-02-27
+  gpt-4o-2024-05-13: gpt-4o-2024-05-13
+  gpt-4o-2024-05-13-scratchpad: gpt-4o-2024-05-13
+  gpt-5-2025-08-07: gpt-5-2025-08-07_unknown
+  gpt-5-mini-2025-08-07: gpt-5-mini-2025-08-07_unknown
+  gpt-5-nano-2025-08-07: gpt-5-nano-2025-08-07_unknown
+  gpt-5.1-2025-11-13: gpt-5.1-2025-11-13_unknown
+  gpt-5.2-2025-12-11: gpt-5.2-2025-12-11_unknown
+  gpt-5.4-2026-03-05: gpt-5.4-2026-03-05_unknown
+  gpt-5.4-mini-2026-03-17: gpt-5.4-mini-2026-03-17_unknown
+  gpt-5.4-nano-2026-03-17: gpt-5.4-nano-2026-03-17_unknown
+  gpt-5.5-2026-04-23: gpt-5.5_unknown
+  grok-4-0709: grok-4-0709
+  grok-4-1-fast-reasoning: grok-4-1-fast-reasoning
+  grok-4-fast-reasoning: grok-4-fast
+  grok-4.20-0309-non-reasoning: grok-4-20
+  grok-4.20-beta-0309-non-reasoning: grok-4-20
+  grok-4.20-beta-0309-reasoning: grok-4-20
+  grok-4.3: grok-4.3_unknown
+  grok-beta: __skip__
+  kimi-k2-instruct: Kimi-K2-Instruct
+  kimi-k2-instruct-0905: Kimi-K2-Instruct-0905
+  kimi-k2-instruct-scratchpad: Kimi-K2-Instruct
+  llama-2-70b-chat-hf: Llama-2-70b-chat-hf
+  llama-2-70b-chat-hf-scratchpad: Llama-2-70b-chat-hf
+  llama-3-70b-chat-hf: Meta-Llama-3-70B
+  llama-3-70b-chat-hf-scratchpad: Meta-Llama-3-70B
+  llama-3-8b-chat-hf: Meta-Llama-3-8B-Instruct
+  llama-3-8b-chat-hf-scratchpad: Meta-Llama-3-8B
+  llama-3.3-70b-instruct-turbo: Llama-3.3-70B-Instruct
+  llama-3.3-70b-instruct-turbo-scratchpad: Llama-3.3-70B-Instruct
+  llama-4-maverick-17b-128e-instruct-fp8-scratchpad: Llama-4-Maverick-17B-128E-Instruct-FP8
+  llama-4-scout-17b-16e-instruct: Llama-4-Scout-17B-16E-Instruct
+  llama-4-scout-17b-16e-instruct-scratchpad: Llama-4-Scout-17B-16E-Instruct
+  meta-llama-3.1-405b-instruct-turbo: Llama-3.1-405B-Instruct
+  meta-llama-3.1-405b-instruct-turbo-scratchpad: Llama-3.1-405B-Instruct
+  minimax-m3-adaptive-thinking-12000: MiniMax-M3
+  mistral-large-2407: mistral-large-2407
+  mistral-large-2407-scratchpad: mistral-large-2407
+  mistral-large-2411: mistral-large-2411
+  mistral-large-latest: mistral-large-2411
+  mistral-large-latest-scratchpad: mistral-large-2411
+  mixtral-8x22b-instruct-v0.1: Mixtral-8x22B-Instruct-v0.1
+  mixtral-8x22b-instruct-v0.1-scratchpad: Mixtral-8x22B-Instruct-v0.1
+  mixtral-8x7b-instruct-v0.1: Mixtral-8x7B-Instruct-v0.1
+  o3-2025-04-16: o3-2025-04-16_unknown
+  o3-2025-04-16-scratchpad: o3-2025-04-16_unknown
+  o3-mini-2025-01-31: o3-mini-2025-01-31_unknown
+  o3-mini-2025-01-31-scratchpad: o3-mini-2025-01-31_unknown
+  o4-mini-2025-04-16: o4-mini-2025-04-16_unknown
+  o4-mini-2025-04-16-scratchpad: o4-mini-2025-04-16_unknown
+  qwen1.5-110b-chat: qwen1.5-110b-chat
+  qwen1.5-110b-chat-scratchpad: qwen1.5-110b-chat
+  qwen2.5-72b-instruct-turbo: qwen2.5-72b-instruct
+  qwen3-235b-a22b-fp8-tput: Qwen3-235B-A22B
+  qwen3-235b-a22b-fp8-tput-scratchpad: Qwen3-235B-A22B
+  qwq-32b-preview-scratchpad: QwQ-32B-Preview
+frontiercode:
+  Claude Fable 5: claude-fable-5_unknown
+  Claude Fable 5.1: claude-fable-5-1_medium
+  Claude Opus 4.6: claude-opus-4-6_unknown
+  Claude Opus 4.7: claude-opus-4-7_unknown
+  Claude Opus 4.8: claude-opus-4-8_unknown
+  Claude Opus 5: claude-opus-5_max
+  Claude Opus 5.5: claude-opus-5-5_medium
+  Claude Sonnet 4.6: claude-sonnet-4-6_unknown
+  Claude Sonnet 5: claude-sonnet-5_unknown
+  Composer 2.5: Composer 2.5
+  DeepSeek V4 Flash 0731: deepseek-v4-flash-0731_unknown
+  DeepSeek V4 Pro: deepseek-v4-pro_none
+  DeepSeek V4 Pro 0813: deepseek-v4-pro-0813_high
+  GPT-6 Luna: gpt-6-luna_max
+  GPT-6 Sol: gpt-6-sol_max
+  Gemini 3.8 Flash: gemini-3.8-flash_medium
+  GLM 5.2: glm-5.2_none
+  GLM 5.3: glm-5.3_max
+  GLM 5.3 Flash: glm-5.3-flash_max
+  GPT-5.4-mini: gpt-5.4-mini-2026-03-17_unknown
+  GPT-5.5: gpt-5.5_unknown
+  GPT-5.6 Luna: gpt-5.6-luna_unknown
+  GPT-5.6 Sol: gpt-5.6-sol_unknown
+  GPT-5.6 Terra: gpt-5.6-terra_unknown
+  Gemini 3.1 Flash Lite: gemini-3.1-flash-lite
+  Gemini 3.1 Pro: gemini-3.1-pro-preview
+  Gemini 3.6 Flash: gemini-3.6-flash_unknown
+  Gemini 3.7 Flash: gemini-3.7-flash_unknown
+  GPT-6 Astra: gpt-6-astra_max
+  Grok 4.5: grok-4.5_unknown
+  Grok 4.6: grok-4.6_unknown
+  Inkling: Inkling
+  Kimi K2.5: kimi-k2.5
+  Kimi K2.6: kimi-k2.6
+  Kimi K2.7: kimi-k2.7-code
+  Kimi K3: kimi-k3_unknown
+  MiniMax M2.5: MiniMax-M2.5
+  MiniMax M2.7: MiniMax-M2.7
+  MiniMax M3: MiniMax-M3
+  Mistral 3.5 Medium: mistral-medium-2604
+  Nemotron 3 Ultra: nemotron-3-ultra
+  Qwen 3.7 Plus: qwen3.7-plus
+  SWE-1.6: swe-1.6
+  SWE-1.7: swe-1.7
+  SWE-2: swe-2_max
+frontierswe:
+  # V2 board (2026-09-02). Blog: every model evaluated at its maximum reasoning effort; "GPT-5.6" is GPT-5.6 Sol.
+  Claude Fable 5: claude-fable-5_max
+  Claude Fable 5.1: claude-fable-5-1_max
+  Claude Opus 5: claude-opus-5_max
+  Claude Opus 5.5: claude-opus-5-5_max
+  DeepSeek V4 Flash Exp: __defer__
+  DeepSeek V4 Flash Vision Exp: __defer__
+  Gemini 3.8 Flash: gemini-3.8-flash_high
+  GLM-5.3: glm-5.3_max
+  GPT-5.6: gpt-5.6-sol_max
+  Gemini 3.7 Flash: gemini-3.7-flash_high
+  GPT-6 Astra: gpt-6-astra_max
+  Grok 4.6: grok-4.6_xhigh
+  Grok 4.7: grok-4.7_xhigh
+  Inkling: Inkling_xhigh
+  Kimi K3: kimi-k3_max
+  Muse Spark 1.2: muse-spark-1.2_xhigh
+  Qwen3.8-Max: qwen3.8-max_xhigh
+frontierswe_v1:
+  # Archived V1 board mappings (table "FrontierSWE V1 (deprecated)"; frontierswe.com/v1). Not scraped.
+  Claude Fable 5: claude-fable-5_unknown
+  Claude Opus 4.6: claude-opus-4-6_unknown
+  Claude Opus 4.7: claude-opus-4-7_unknown
+  Claude Opus 4.8: claude-opus-4-8_unknown
+  Composer 2.5: Composer 2.5
+  DeepSeek V4 Pro: deepseek-v4-pro_unknown
+  GLM-5.1: glm-5.1
+  GLM-5.2: glm-5.2_unknown
+  GLM-5.3: glm-5.3_unknown
+  GPT-5.4: gpt-5.4-2026-03-05_unknown
+  GPT-5.5: gpt-5.5_unknown
+  Gemini 3.1 Pro: gemini-3.1-pro-preview
+  Grok 4.5: grok-4.5_unknown
+  Grok 4.6: grok-4.6_unknown
+  Kimi K2.5: kimi-k2.5
+  Kimi K2.6: kimi-k2.6
+  Qwen3.6-Plus: qwen3.6-plus
+gbaeval:
+  Claude Fable 5: claude-fable-5_unknown
+  Claude Opus 4.6: claude-opus-4-6_unknown
+  Claude Opus 4.7: claude-opus-4-7_unknown
+  Claude Opus 4.8: claude-opus-4-8_unknown
+  Claude Opus 5: claude-opus-5_unknown
+  Claude Sonnet 4.6: claude-sonnet-4-6_unknown
+  Claude Sonnet 5: claude-sonnet-5_unknown
+  GLM 5.1: glm-5.1
+  GLM 5.2: glm-5.2_unknown
+  GPT-5.4: gpt-5.4-2026-03-05_unknown
+  GPT-5.5: gpt-5.5_unknown
+  GPT-5.6 Sol: gpt-5.6-sol_unknown
+  Gemini 3.1 Pro: gemini-3.1-pro-preview
+  Gemini 3.5 Flash: gemini-3.5-flash_unknown
+  Grok 4.5: grok-4.5_unknown
+  Grok Build 0.1: grok-build-0.1
+  Kimi K2.6: kimi-k2.6
+  Kimi K2.7: kimi-k2.7-code
+  Kimi K3: kimi-k3_unknown
+  MiniMax M2.7: MiniMax-M2.7
+  MiniMax M3: MiniMax-M3
+  Qwen 3.7 Max: qwen3.7-max
+gdp_pdf:
+  Claude Fable 5 (Adaptive Max): claude-fable-5_max
+  Claude Fable 5 (Adaptive/Max): claude-fable-5_max
+  Claude Fable 5 / Mythos 5: claude-fable-5_unknown
+  Claude Fable 5.1 (Adaptive/High): claude-fable-5-1_high
+  Claude Fable 5.1 (Adaptive/Max): claude-fable-5-1_max
+  Claude Opus 4.7 (Adaptive Max): claude-opus-4-7_max
+  Claude Opus 4.7 (Adaptive/Max): claude-opus-4-7_max
+  Claude Opus 4.8 (Adaptive Max): claude-opus-4-8_max
+  Claude Opus 4.8 (Adaptive/Max): claude-opus-4-8_max
+  Claude Opus 5 (Adaptive Max): claude-opus-5_max
+  Claude Opus 5 (Adaptive/Max): claude-opus-5_max
+  Claude Opus 5.5 (Adaptive/Max): claude-opus-5-5_max
+  Claude Sonnet 4.6 (Adaptive Max): claude-sonnet-4-6_max
+  Claude Sonnet 4.6 (Adaptive/Max): claude-sonnet-4-6_max
+  DeepSeek V4 Flash Vision (experimental): __defer__
+  DeepSeek V4 Flash Vision (experimental) (Max reasoning): __defer__
+  GPT 6 Luna (Max reasoning): gpt-6-luna_max
+  GPT 6 Sol (Max reasoning): gpt-6-sol_max
+  Gemini 3 Flash (High reasoning): gemini-3-flash-preview_high
+  Gemini 3.1 Pro (High reasoning): gemini-3.1-pro-preview_high
+  Gemini 3.5 Flash (Medium reasoning): gemini-3.5-flash_medium
+  Gemini 3.7 Flash (High reasoning): gemini-3.7-flash_high
+  Gemini 3.7 Flash (Medium reasoning): gemini-3.7-flash_medium
+  Gemini 3.8 Flash (High reasoning): gemini-3.8-flash_high
+  Gemini 3.8 Flash (Medium reasoning): gemini-3.8-flash_medium
+  GLM 5.3 Flash (Max reasoning): glm-5.3-flash_max
+  GPT 5.5 (xHigh reasoning): gpt-5.5_xhigh
+  GPT 5.6 Luna: gpt-5.6-luna_unknown
+  GPT 5.6 Luna (default): gpt-5.6-luna_unknown
+  GPT 5.6 Luna (Medium reasoning): gpt-5.6-luna_medium
+  GPT 5.6 Sol: gpt-5.6-sol_unknown
+  GPT 5.6 Sol (Max reasoning): gpt-5.6-sol_max
+  GPT 5.6 Sol (Max): gpt-5.6-sol_max
+  GPT 5.6 Terra: gpt-5.6-terra_unknown
+  GPT 5.6 Terra (default): gpt-5.6-terra_unknown
+  GPT 5.6 Terra (Medium reasoning): gpt-5.6-terra_medium
+  GPT-5.5 (xHigh reasoning): gpt-5.5_xhigh
+  Gemini 3 Flash: gemini-3-flash-preview
+  Gemini 3.1 (Pro): gemini-3.1-pro-preview
+  Gemini 3.1 Pro: gemini-3.1-pro-preview
+  Gemini 3.5 Flash: gemini-3.5-flash_unknown
+  Gemini 3.5 Flash (default): gemini-3.5-flash_unknown
+  Gemini 3.5 Flash Lite (High reasoning): gemini-3.5-flash-lite_high
+  Gemini 3.5 Flash-Lite (High reasoning): gemini-3.5-flash-lite_high
+  Gemini 3.6 Flash: gemini-3.6-flash_unknown
+  Gemini 3.6 Flash (High reasoning): gemini-3.6-flash_high
+  Grok 4.3 (High reasoning): grok-4.3_high
+  Grok 4.3 (High): grok-4.3_high
+  Grok 4.5 (High reasoning): grok-4.5_high
+  Grok 4.6 (High reasoning): grok-4.6_high
+  Grok 4.6 (xHigh reasoning): grok-4.6_xhigh
+  Kimi K2.6: kimi-k2.6
+  Kimi K2.6 (Thinking on): kimi-k2.6
+  Kimi K3 (Max reasoning): kimi-k3_max
+  Mistral Large 3: __defer__
+  Muse Glimmer 30B (High reasoning): __defer__
+  Muse Glimmer 30B (xHigh reasoning): __defer__
+  Muse Spark 1.1 (default): muse-spark-1.1
+  Muse Spark 1.1 (Medium reasoning): muse-spark-1.1_medium
+  Muse Spark 1.2 (Auto reasoning): muse-spark-1.2
+  Muse Spark 1.2 (default): muse-spark-1.2
+  Muse Spark 1.2 (xHigh reasoning): muse-spark-1.2_xhigh
+  Muse Spark 1.3 (Auto reasoning): muse-spark-1.3_unknown
+  Muse Spark 1.3 (xHigh reasoning): muse-spark-1.3_xhigh
+  Nova 2 Pro (No reasoning): nova-2.0-pro-preview_none
+  NVIDIA Nemotron 3 Nano Omni: __defer__
+  Nemotron 3 Nano Omni: __defer__
+  Nova 2 (Pro): __defer__
+  Nova 2 Pro: __defer__
+  Nova 2 Pro (default): nova-2.0-pro-preview_unknown
+  Qwen 3.8 Flash (xHigh reasoning): qwen3.8-flash_xhigh
+  Qwen 3.8 Max (xHigh reasoning): qwen3.8-max_xhigh
+gdpval:
+  Claude Opus 4.1: claude-opus-4-1-20250805
+  Claude Opus 4.5: claude-opus-4-5-20251101
+  Claude Sonnet 4.5: claude-sonnet-4-5-20250929
+  GPT-4o: gpt-4o-2024-11-20
+  GPT-5: gpt-5-2025-08-07_medium
+  GPT-5.2: gpt-5.2-2025-12-11_none
+  Gemini 3 Pro: gemini-3-pro-preview
+  o3: o3-2025-04-16_medium
+  o4-mini high: o4-mini-2025-04-16_high
+gso:
+  Claude Opus 4: claude-opus-4-20250514_unknown
+  Claude Opus 4.5: claude-opus-4-5-20251101_unknown
+  Claude Opus 4.6: claude-opus-4-6_unknown
+  Claude Opus 4.7: claude-opus-4-7_high
+  Claude Opus 4.8: claude-opus-4-8_unknown
+  Claude Sonnet 3.5 V2: claude-3-5-sonnet-20241022
+  Claude Sonnet 3.7: claude-3-7-sonnet-20250219_unknown
+  Claude Sonnet 4: claude-sonnet-4-20250514_unknown
+  Claude Sonnet 4.5: claude-sonnet-4-5-20250929_unknown
+  Claude Sonnet 5: claude-sonnet-5_unknown
+  Claude-3.5-V2-Sonnet: claude-3-5-sonnet-20241022
+  Claude-3.7-Sonnet: claude-3-7-sonnet-20250219_unknown
+  Claude-4-Opus: claude-opus-4-20250514_unknown
+  Claude-4-Sonnet: claude-sonnet-4-20250514_unknown
+  Claude-4.5-Opus: claude-opus-4-5-20251101_unknown
+  Claude-4.5-Sonnet: claude-sonnet-4-5-20250929_unknown
+  Claude-4.6-Opus: claude-opus-4-6_unknown
+  GLM 4.5 Air: GLM-4.5-Air
+  GLM-4.5-Air: GLM-4.5-Air
+  GPT 4o: gpt-4o-2024-11-20
+  GPT 5: gpt-5-2025-08-07_high
+  GPT 5.1: gpt-5.1-2025-11-13_unknown
+  GPT 5.2: gpt-5.2-2025-12-11_high
+  GPT 5.4: gpt-5.4-2026-03-05_high
+  GPT 5.5: gpt-5.5_xhigh
+  GPT-4o: gpt-4o-2024-11-20
+  GPT-5 (high): gpt-5-2025-08-07_high
+  GPT-5.1 (high): gpt-5.1-2025-11-13_high
+  GPT-5.2 (high): gpt-5.2-2025-12-11_high
+  Gemini 2.5 Pro: gemini-2.5-pro
+  Gemini 3 Flash: gemini-3-flash-preview
+  Gemini 3 Pro: gemini-3-pro-preview
+  Gemini 3.1 Pro: gemini-3.1-pro-preview
+  Gemini-2.5-Pro: gemini-2.5-pro-preview-06-05
+  Gemini-3-Flash: gemini-3-flash-preview
+  Gemini-3-Pro: gemini-3-pro-preview
+  Kimi K2 Instruct: Kimi-K2-Instruct
+  Kimi-K2-Instruct: Kimi-K2-Instruct
+  O3: o3-2025-04-16_high
+  O3 (high): o3-2025-04-16_high
+  O3 Mini: o3-mini-2025-01-31_high
+  O3-Mini (high): o3-mini-2025-01-31_high
+  O4 Mini: o4-mini-2025-04-16_high
+  O4-Mini (high): o4-mini-2025-04-16_high
+  Qwen3 Coder: Qwen3-Coder-480B-A35B-Instruct
+  Qwen3-Coder: Qwen3-Coder-480B-A35B-Instruct
+hle:
+  Claude 3.5 Sonnet (October 2024): claude-3-5-sonnet-20241022
+  Claude 3.7 Sonnet (Thinking): claude-3-7-sonnet-20250219_unknown
+  Claude Opus 4: claude-opus-4-20250514_unknown
+  Claude Opus 4 (Thinking): claude-opus-4-20250514_unknown
+  Claude Sonnet 4: claude-sonnet-4-20250514_unknown
+  Claude Sonnet 4 (Thinking): claude-sonnet-4-20250514_unknown
+  Fable 5.1 (xhigh): claude-fable-5-1_xhigh
+  Gemini 3.8 Flash: gemini-3.8-flash_unknown
+  GPT 4.5 Preview: gpt-4.5-preview-2025-02-27
+  GPT 6 Astra: gpt-6-astra_unknown
+  GPT-4.1: gpt-4.1-2025-04-14
+  GPT-4o (November 2024): gpt-4o-2024-11-20
+  Gemini 2.0 Flash Thinking (January 2025): gemini-2.0-flash-thinking-exp-01-21
+  Gemini 2.5 Flash (April 2025): gemini-2.5-flash-preview-04-17
+  Gemini 2.5 Flash Preview (May 2025): gemini-2.5-flash-preview-05-20
+  Gemini 2.5 Pro Experimental (March 2025): gemini-2.5-pro-exp-03-25
+  Gemini 2.5 Pro Preview (May 06 2025): gemini-2.5-pro-preview-05-06
+  Gemini-1.5-Pro-002: gemini-1.5-pro-002
+  Llama 4 Maverick: Llama-4-Maverick-17B-128E-Instruct
+  Mistral Medium 3: mistral-medium-2505
+  Muse Spark: muse-spark
+  Nova Lite: amazon.nova-lite-v1:0
+  Nova Pro: amazon.nova-pro-v1:0
+  claude-opus-4-1-20250805: claude-opus-4-1-20250805_unknown
+  claude-opus-4-1-20250805-thinking: claude-opus-4-1-20250805_unknown
+  claude-opus-4-5-20251101: claude-opus-4-5-20251101_unknown
+  claude-opus-4-5-20251101-thinking: claude-opus-4-5-20251101_unknown
+  claude-opus-4-6 (Non-Thinking): claude-opus-4-6
+  claude-opus-4-6-thinking-max: claude-opus-4-6_max
+  claude-opus-4-7: claude-opus-4-7_unknown
+  claude-sonnet-4-5-20250929: claude-sonnet-4-5-20250929_unknown
+  claude-sonnet-4-5-20250929-thinking: claude-sonnet-4-5-20250929_unknown
+  gemini-2.5-pro-preview-06-05: gemini-2.5-pro-preview-06-05
+  gemini-3-pro-preview: gemini-3-pro-preview
+  gemini-3.1-flash-lite-preview: gemini-3.1-flash-lite
+  gemini-3.1-pro-preview (thinking high): gemini-3.1-pro-preview
+  glm-4p5: glm-4.5
+  glm-4p5-air: GLM-4.5-Air
+  gpt-5-2025-08-07: gpt-5-2025-08-07_unknown
+  gpt-5-mini-2025-08-07: gpt-5-mini-2025-08-07_unknown
+  gpt-5-pro-2025-10-06: gpt-5-pro-2025-10-06_unknown
+  gpt-5.1-instant: gpt-5.1-2025-11-13_none
+  gpt-5.1-thinking: gpt-5.1-2025-11-13_unknown
+  gpt-5.2-2025-12-11: gpt-5.2-2025-12-11_unknown
+  gpt-5.4-2026-03-05 (xhigh thinking): gpt-5.4-2026-03-05_xhigh
+  gpt-5.4-pro-2026-03-05: gpt-5.4-pro-2026-03-05_unknown
+  kimi-k2.5: kimi-k2.5
+  o1 (December 2024): o1-2024-12-17_unknown
+  o1 Pro: o1-pro-2025-03-19
+  o3 (high) (April 2025): o3-2025-04-16_high
+  o3 (medium) (April 2025): o3-2025-04-16_medium
+  o4-mini (high) (April 2025): o4-mini-2025-04-16_high
+  o4-mini (medium) (April 2025): o4-mini-2025-04-16_medium
+lmca:
+  Claude 3 Haiku: claude-3-haiku-20240307
+  Claude 3 Opus: claude-3-opus-20240229
+  Claude Fable 5: claude-fable-5_max
+  Claude Fable 5 (high): claude-fable-5_high
+  Claude Fable 5 (low): claude-fable-5_low
+  Claude Fable 5 (medium): claude-fable-5_medium
+  Claude Fable 5 (xhigh): claude-fable-5_xhigh
+  Claude Fable 5.1: claude-fable-5-1_unknown
+  Claude Fable 5.1 (high): claude-fable-5-1_high
+  Claude Fable 5.1 (low): claude-fable-5-1_low
+  Claude Fable 5.1 (medium): claude-fable-5-1_medium
+  Claude Fable 5.1 (xhigh): claude-fable-5-1_xhigh
+  Claude Haiku 4.5: claude-haiku-4-5-20251001_unknown
+  Claude Opus 4: claude-opus-4-20250514_unknown
+  Claude Opus 4.1: claude-opus-4-1-20250805_unknown
+  Claude Opus 4.5: claude-opus-4-5-20251101_high
+  Claude Opus 4.6: claude-opus-4-6_max
+  Claude Opus 4.7: claude-opus-4-7_max
+  Claude Opus 4.8: claude-opus-4-8_max
+  Claude Opus 5: claude-opus-5_max
+  Claude Opus 5 (high): claude-opus-5_high
+  Claude Opus 5 (low): claude-opus-5_low
+  Claude Opus 5 (medium): claude-opus-5_medium
+  Claude Opus 5 (xhigh): claude-opus-5_xhigh
+  Claude Opus 5.5: claude-opus-5-5_max
+  Claude Sonnet 4: claude-sonnet-4-20250514_unknown
+  Claude Sonnet 4.5: claude-sonnet-4-5-20250929_unknown
+  Claude Sonnet 4.6: claude-sonnet-4-6_max
+  Claude Sonnet 5: claude-sonnet-5_max
+  Claude Sonnet 5 (high): claude-sonnet-5_high
+  Claude Sonnet 5 (low): claude-sonnet-5_low
+  Claude Sonnet 5 (medium): claude-sonnet-5_medium
+  Claude Sonnet 5 (xhigh): claude-sonnet-5_xhigh
+  Command A: c4ai-command-a-03-2025
+  Command R (Aug '24): c4ai-command-r-08-2024
+  Command R+ (Aug '24): c4ai-command-r-plus-08-2024
+  Command R7B: __defer__
+  DeepSeek Chat: deepseek-chat
+  DeepSeek Chat V3 (0324): DeepSeek-V3-0324
+  DeepSeek Chat V3.1: DeepSeek-V3.1_thinking
+  DeepSeek V3.1 Terminus: DeepSeek-V3.1-Terminus
+  DeepSeek V3.2: deepseek/deepseek-v3.2
+  DeepSeek V3.2 Exp: DeepSeek-V3.2-Exp_thinking
+  DeepSeek V4 Flash: deepseek-v4-flash_max
+  DeepSeek V4 Flash (0731): deepseek-v4-flash-0731_max
+  DeepSeek V4 Pro: deepseek-v4-pro_max
+  DeepSeek V4 Pro (0813): deepseek-v4-pro-0813_unknown
+  DeepSeek V4.1 Flash: deepseek-v4.1-flash_unknown
+  GPT-6 Luna: gpt-6-luna_max
+  GPT-6 Sol: gpt-6-sol_max
+  Gemini 3.1 Pro (low): gemini-3.1-pro-preview_low
+  Gemini 3.1 Pro (medium): gemini-3.1-pro-preview_medium
+  Gemini 3.8 Flash: gemini-3.8-flash_unknown
+  GLM-5.2: glm-5.2_max
+  GLM-5.3: glm-5.3_unknown
+  GPT-3.5 Turbo: gpt-3.5-turbo-0125
+  GPT-4: gpt-4-0613
+  GPT-4 Turbo: gpt-4-turbo
+  GPT-4.1: gpt-4.1-2025-04-14
+  GPT-4.1 mini: gpt-4.1-mini-2025-04-14
+  GPT-4.1 nano: gpt-4.1-nano-2025-04-14
+  GPT-4o: gpt-4o-2024-05-13  # CRI dates it 2024-05-13
+  GPT-4o mini: gpt-4o-mini-2024-07-18
+  GPT-5: gpt-5-2025-08-07_high
+  GPT-5 mini: gpt-5-mini-2025-08-07_high
+  GPT-5 nano: gpt-5-nano-2025-08-07_high
+  GPT-5.1: gpt-5.1-2025-11-13_high
+  GPT-5.2: gpt-5.2-2025-12-11_xhigh
+  GPT-5.2 Chat: __defer__
+  GPT-5.3 Chat: __defer__
+  GPT-5.4: gpt-5.4-2026-03-05_xhigh
+  GPT-5.4 mini: gpt-5.4-mini-2026-03-17_xhigh
+  GPT-5.4 nano: gpt-5.4-nano-2026-03-17_xhigh
+  GPT-5.5: gpt-5.5_xhigh
+  GPT-5.5 Pro: gpt-5.5-pro_xhigh
+  GPT-5.6 Luna: gpt-5.6-luna_max
+  GPT-5.6 Luna (off): gpt-5.6-luna_none
+  GPT-5.6 Sol: gpt-5.6-sol_max
+  GPT-5.6 Sol (off): gpt-5.6-sol_none
+  GPT-5.6 Sol Pro: gpt-5.6-sol_promax
+  GPT-5.6 Terra: gpt-5.6-terra_max
+  Gemini 2.5 Flash: gemini-2.5-flash
+  Gemini 2.5 Flash-Lite: gemini-2.5-flash-lite-preview-06-17-thinking  # CRI dates it 2025-06-17; max thinking
+  Gemini 2.5 Pro: gemini-2.5-pro
+  Gemini 3 Flash: gemini-3-flash-preview_high
+  Gemini 3.1 Flash-Lite: gemini-3.1-flash-lite_high
+  Gemini 3.1 Pro: gemini-3.1-pro-preview_high
+  Gemini 3.5 Flash: gemini-3.5-flash_high
+  Gemini 3.5 Flash-Lite: gemini-3.5-flash-lite_high
+  Gemini 3.6 Flash: gemini-3.6-flash_high
+  Gemini 3.7 Flash: gemini-3.7-flash_high
+  Gemma 2 27B: gemma-2-27b
+  Gemma 3 12B: gemma-3-12b-it
+  Gemma 3 27B: gemma-3-27b-it
+  Gemma 3 4B: gemma-3-4b-it
+  Gemma 3n E4B: __defer__
+  Gemma 4 26B-A4B: gemma-4-26b-a4b
+  Gemma 4 31B: gemma-4-31b-it
+  GPT-5.6 Terra (off): gpt-5.6-terra_none
+  GPT-6 Astra: gpt-6-astra_unknown
+  Grok 4.20: grok-4-20
+  Grok 4.20 Multi-Agent: __drop__::Multi-agent scaffold of Grok 4.20, not a single model version.
+  Grok 4.3: grok-4.3_high
+  Grok 4.5: grok-4.5_high
+  Grok 4.6: grok-4.6_xhigh
+  Hy3: __defer__
+  Inkling: Inkling_xhigh
+  Kimi K2.6: kimi-k2.6
+  Kimi K3: kimi-k3_max
+  Llama 3.1 70B: Llama-3.1-70B-Instruct
+  Llama 3.1 8B: Llama-3.1-8B-Instruct
+  Llama 3.3 70B: Llama-3.3-70B-Instruct
+  Llama 4 Maverick: Llama-4-Maverick-17B-128E-Instruct
+  Llama 4 Scout: Llama-4-Scout-17B-16E-Instruct
+  MiMo v2.5 Pro: mimo-v2.5-pro
+  MiniMax M3: MiniMax-M3
+  Ministral 14B: __defer__
+  Ministral 3B: ministral-3b-2410
+  Ministral 8B (Dec '25): __defer__
+  Mistral Large 3: mistral-large-2512
+  Mistral Medium 3.1: mistral-medium-2508
+  Mistral Medium 3.5: mistral-medium-2604
+  Mistral Small (Mar '26): mistral-small-2603
+  Muse Glimmer 30B: __defer__
+  Muse Spark 1.1: muse-spark-1.1_high
+  Muse Spark 1.2: muse-spark-1.2_xhigh
+  Muse Spark 1.3: muse-spark-1.3_unknown
+  Nemotron 3 Ultra: nemotron-3-ultra
+  Nemotron 3.5 Lightning: __defer__
+  Qwen Plus: qwen-plus-2025-04-28  # CRI dates it 2025-04-28
+  Qwen2.5 72B: qwen2.5-72b-instruct
+  Qwen2.5 7B: qwen2.5-7b-instruct
+  Qwen3 14B: qwen3-14b
+  Qwen3 235B-A22B: Qwen3-235B-A22B
+  Qwen3 235B-A22B (2507): Qwen3-235B-A22B-Instruct-2507
+  Qwen3 235B-A22B Thinking (2507): Qwen3-235B-A22B-Thinking-2507
+  Qwen3 30B-A3B: Qwen3-30B-A3B
+  Qwen3 30B-A3B Instruct (2507): qwen3-30b-a3b-instruct-2507
+  Qwen3 30B-A3B Thinking (2507): qwen3-30b-a3b-thinking-2507
+  Qwen3 32B: Qwen3-32B
+  Qwen3 8B: qwen3-8b
+  Qwen3-Max: qwen3-max-2025-09-23
+  Qwen3-Max (thinking): __defer__
+  Qwen3-Next 80B-A3B Instruct: __defer__
+  Qwen3-Next 80B-A3B Thinking: __defer__
+  Qwen3.5 122B-A10B: qwen3.5-122b-a10b_none
+  Qwen3.5 27B: qwen3.5-27B
+  Qwen3.5 35B-A3B: qwen3.5-35b-a3b
+  Qwen3.5 397B-A17B: qwen3.5-397b-a17b
+  Qwen3.5 9B: qwen3.5-9B
+  Qwen3.5-Flash: qwen3.5-flash
+  Qwen3.5-Plus: qwen3.5-plus
+  Qwen3.6 27B: qwen3.6-27b
+  Qwen3.6 35B-A3B: qwen3.6-35b-a3b
+  Qwen3.6-Flash: qwen3.6-flash
+  Qwen3.6-Max (preview): qwen3.6-max-preview
+  Qwen3.6-Plus: qwen3.6-plus
+  Qwen3.7-Max: qwen3.7-max
+  Qwen3.7-Plus: qwen3.7-plus
+  Qwen3.8-2.4T-A95B: __skip__
+  Qwen3.8-Max: qwen3.8-max_xhigh
+  gpt-oss-120b: gpt-oss-120b_high
+  gpt-oss-20b: gpt-oss-20b_high
+  o1: o1-2024-12-17_high
+  o3: o3-2025-04-16_high
+  o3-mini: o3-mini-2025-01-31_high
+  o3-pro: o3-pro-2025-06-10_high
+  o4-mini: o4-mini-2025-04-16_high
+
+metr_time_horizons:
+  claude_3_5_sonnet_20240620_inspect: claude-3-5-sonnet-20240620
+  claude_3_5_sonnet_20241022_inspect: claude-3-5-sonnet-20241022
+  claude_3_7_sonnet_inspect: claude-3-7-sonnet-20250219
+  claude_3_opus_inspect: claude-3-opus-20240229
+  claude_4_1_opus_inspect: claude-opus-4-1-20250805
+  claude_4_opus_inspect: claude-opus-4-20250514_unknown
+  claude_mythos_preview_early_inspect: claude-mythos-preview-early
+  claude_opus_4_5_inspect: claude-opus-4-5-20251101
+  claude_opus_4_6_inspect: claude-opus-4-6_unknown
+  davinci_002: davinci-002
+  gemini_3_1_pro: gemini-3.1-pro-preview
+  gemini_3_pro: gemini-3-pro-preview
+  gpt2: gpt2-xl
+  gpt_3_5_turbo_instruct: gpt-3.5-turbo-instruct
+  gpt_4: gpt-4-0613
+  gpt_4_1106_inspect: gpt-4-1106-preview
+  gpt_4_turbo_inspect: gpt-4-turbo
+  gpt_4o_inspect: gpt-4o-2024-08-06
+  gpt_5_1_codex_max_inspect: gpt-5.1-codex-max
+  gpt_5_2: gpt-5.2-2025-12-11_high
+  gpt_5_2025_08_07_inspect: gpt-5-2025-08-07_high
+  gpt_5_3_codex: gpt-5.3-codex
+  gpt_5_4: gpt-5.4-2026-03-05_xhigh
+  o1_inspect: o1-2024-12-17_medium
+  o1_preview: o1-preview-2024-09-12
+  o3_inspect: o3-2025-04-16_unknown
+mindcube:
+  Claude-4-Sonnet-20250514: claude-sonnet-4-20250514_unknown
+  DeepSeek-VL2-Small: __defer__
+  GPT-4o: __defer__
+  Idefics-8B-Llama3: __defer__
+  InternVL2.5-8B: __defer__
+  LLaVA-Onevision-7B: __defer__
+  LLaVA-Video-Qwen-7B: LLaVA-Video-7B-Qwen2
+  Mantis-8B (SigLip): __defer__
+  Qwen2.5-VL-3B-Instruct: __defer__
+  Qwen2.5-VL-7B-Instruct: __defer__
+  RoboBrain: __defer__
+  SenseNova-SI (Best Version): __defer__
+  Space-Qwen: __defer__
+  SpaceMantis: __defer__
+  Spatial-MLLM: __defer__
+  VLM-3R: __defer__
+osworld_2:
+  Claude Opus 4.7 (max): claude-opus-4-7_max
+  Claude Opus 4.8 (max): claude-opus-4-8_max
+  Claude Opus 5 (high): claude-opus-5_high
+  Claude Opus 5 (low): claude-opus-5_low
+  Claude Opus 5 (max): claude-opus-5_max
+  Claude Opus 5 (medium): claude-opus-5_medium
+  Claude Opus 5 (xhigh): claude-opus-5_xhigh
+  Claude Sonnet 4.6 (max): claude-sonnet-4-6_max
+  Claude Sonnet 4.6 (medium): claude-sonnet-4-6_medium
+  GPT-5.5 (xhigh): gpt-5.5_xhigh
+  GPT-5.6 Sol (max): gpt-5.6-sol_max
+  Kimi 2.6 (enabled): kimi-k2.6
+  MiniMax M3 (enabled): MiniMax-M3
+  Qwen 3.7-Plus (thinking): qwen3.7-plus
+posttrainbench:
+  Fable 5 (Max): claude-fable-5_max
+  GLM 4.7: glm-4.7
+  GLM 5: glm-5
+  GLM 5.2 (Max): glm-5.2_max
+  GPT 5.1 Codex Max: gpt-5.1-codex-max
+  GPT 5.2 Codex: gpt-5.2-codex
+  GPT 5.3 Codex (High): gpt-5.3-codex_high
+  GPT 5.3 Codex (Med): gpt-5.3-codex
+  GPT 5.4 (High): gpt-5.4-2026-03-05_high
+  GPT 5.5 (xHigh): gpt-5.5_xhigh
+  GPT 5.6 (Sol) (Max): gpt-5.6-sol_max
+  GPT-5.2: gpt-5.2-2025-12-11_none
+  Gemini 3 Pro: gemini-3-pro-preview
+  Gemini 3.1 Pro: gemini-3.1-pro-preview
+  Kimi K2 Thinking: kimi-k2-thinking
+  Kimi K2.5: kimi-k2.5
+  Kimi K3: kimi-k3_unknown
+  Locus: __drop__
+  MiniMax M2.1: MiniMax-M2.1
+  MiniMax M2.5: MiniMax-M2.5
+  Opus 4.5: claude-opus-4-5-20251101
+  Opus 4.6: claude-opus-4-6
+  Opus 4.6 (1M): claude-opus-4-6_unknown
+  Opus 4.7 (xHigh): claude-opus-4-7_xhigh
+  Opus 4.8 (High): claude-opus-4-8_high
+  Opus 4.8 (Max): claude-opus-4-8_max
+  Opus 5: claude-opus-5_unknown
+  Qwen3 Max: qwen3-max-2025-09-23
+  Sonnet 4.5: claude-sonnet-4-5-20250929
+  Sonnet 4.6: claude-sonnet-4-6
+proofbench:
+  alibaba/qwen3.6-27b: __defer__
+  alibaba/qwen3.7-max: qwen3.7-max
+  alibaba/qwen3.8-27b: qwen3.8-27b
+  alibaba/qwen3.8-max: qwen3.8-max_unknown
+  anthropic/claude-fable-5: claude-fable-5_max
+  anthropic/claude-fable-5-1: claude-fable-5-1_max
+  anthropic/claude-opus-4-5-20251101-thinking: claude-opus-4-5-20251101_unknown
+  anthropic/claude-opus-4-6-thinking: claude-opus-4-6_max
+  anthropic/claude-opus-4-7: claude-opus-4-7_max
+  anthropic/claude-opus-4-8: claude-opus-4-8_max
+  anthropic/claude-opus-5: claude-opus-5_max
+  anthropic/claude-opus-5-5: claude-opus-5-5_max
+  anthropic/claude-sonnet-4-5-20250929-thinking: claude-sonnet-4-5-20250929_unknown
+  anthropic/claude-sonnet-4-6: claude-sonnet-4-6_max
+  anthropic/claude-sonnet-5: claude-sonnet-5_max
+  aristotle/aristotle: __defer__
+  deepseek/deepseek-v4-flash-0731: deepseek-v4-flash-0731_unknown
+  deepseek/deepseek-v4-pro: deepseek-v4-pro_max
+  deepseek/deepseek-v4-pro-0813: deepseek-v4-pro-0813_unknown
+  deepseek/deepseek-v4.1-flash: deepseek-v4.1-flash_unknown
+  fireworks/deepseek-v3p2: fireworks/deepseek-v3p2
+  fireworks/deepseek-v3p2-thinking: __defer__
+  google/gemini-3-flash-preview: gemini-3-flash-preview
+  google/gemini-3-pro-preview: gemini-3-pro-preview
+  google/gemini-3.1-pro-preview: gemini-3.1-pro-preview
+  google/gemini-3.5-flash: gemini-3.5-flash_high
+  google/gemini-3.5-flash-lite: gemini-3.5-flash-lite
+  google/gemini-3.6-flash: gemini-3.6-flash_unknown
+  google/gemini-3.7-flash: gemini-3.7-flash_unknown
+  google/gemini-3.8-flash: gemini-3.8-flash_unknown
+  grok/grok-4-1-fast-reasoning: grok-4-1-fast-reasoning
+  grok/grok-4.20-0309-reasoning: grok-4.20-0309-reasoning
+  grok/grok-4.3: grok-4.3_high
+  grok/grok-4.5: grok-4.5_high
+  grok/grok-4.6: grok-4.6_unknown
+  grok/grok-4.7: grok-4.7_unknown
+  inception/mercury-2.5: mercury-2.5_unknown
+  kimi/kimi-k2.6: kimi-k2.6
+  kimi/kimi-k3: kimi-k3_unknown
+  logicalintelligence/alephprover: __skip__
+  meta/muse_spark: muse-spark
+  meta/muse_spark_1_1: muse-spark-1.1
+  meta/muse_spark_1_2: muse-spark-1.2
+  minimax/MiniMax-M2.5: MiniMax-M2.5
+  minimax/MiniMax-M2.7: MiniMax-M2.7
+  minimax/MiniMax-M3: MiniMax-M3
+  mistralai/mistral-medium-3.5: mistral-medium-2604
+  nvidia/nemotron-3-ultra-550b-a55b: nemotron-3-ultra
+  openai/gpt-5-2025-08-07: gpt-5-2025-08-07_high
+  openai/gpt-5-mini-2025-08-07: gpt-5-mini-2025-08-07_high
+  openai/gpt-5-nano-2025-08-07: gpt-5-nano-2025-08-07_high
+  openai/gpt-5.1-codex-max: gpt-5.1-codex-max
+  openai/gpt-5.2-2025-12-11: gpt-5.2-2025-12-11_xhigh
+  openai/gpt-5.4-2026-03-05: gpt-5.4-2026-03-05_xhigh
+  openai/gpt-5.4-mini-2026-03-17: gpt-5.4-mini-2026-03-17_xhigh
+  openai/gpt-5.4-nano-2026-03-17: gpt-5.4-nano-2026-03-17_high
+  openai/gpt-5.5: gpt-5.5_xhigh
+  openai/gpt-5.6-luna: gpt-5.6-luna_max
+  openai/gpt-5.6-sol: gpt-5.6-sol_max
+  openai/gpt-5.6-terra: gpt-5.6-terra_xhigh
+  openai/gpt-6-astra: gpt-6-astra_unknown
+  openai/gpt-6-luna: gpt-6-luna_unknown
+  openai/gpt-6-sol: gpt-6-sol_unknown
+  poolside/laguna-m.1: laguna-m.1
+  poolside/laguna-xs.2: laguna-xs.2
+  tencent/hy4-preview: hy4-preview_unknown
+  thinkingmachines/inkling: Inkling
+  thinkingmachines/inkling-small: inkling-small
+  xiaomi/mimo-v2.5: mimo-v2.5
+  xiaomi/mimo-v2.5-pro: mimo-v2.5-pro
+  zai/glm-4.7: glm-4.7
+  zai/glm-5.1: glm-5.1
+  zai/glm-5.2: glm-5.2_max
+  zai/glm-5.3: glm-5.3_max
+  zai/glm-5.3-flash: glm-5.3-flash_max
+remote_labor_index:
+  ChatGPT agent: __drop__
+  Codex GPT 5.5: gpt-5.5_unknown
+  Fable 5: claude-fable-5_unknown
+  Fable 5.1: claude-fable-5-1_unknown
+  Fable-5: claude-fable-5_unknown
+  Gemini 3.7 Flash: gemini-3.7-flash_unknown
+  GPT 6 Astra: gpt-6-astra_unknown
+  Manus 1.0: __drop__::Agent product (Butterfly Effect) wrapping third-party models,
+    not a single model.
+  Manus 1.5: __drop__::Agent product (Butterfly Effect) wrapping third-party models,
+    not a single model.
+  Manus_1.6 (Max): __drop__::Agent product (Butterfly Effect) wrapping third-party
+    models, not a single model.
+  Opus 4.8: claude-opus-4-8_unknown
+  claude-4-5-Sonnet: claude-sonnet-4-5-20250929_unknown
+  claude-opus-4-5-20251101-thinking: claude-opus-4-5-20251101_unknown
+  claude-opus-4-6 (CoWork): claude-opus-4-6_unknown
+  gemini-2.5-pro-preview-06-05: gemini-2.5-pro-preview-06-05
+  gemini-3-pro-preview: gemini-3-pro-preview
+  gpt-5-2025-08-07: gpt-5-2025-08-07_unknown
+  gpt-5.2-2025-12-11 (default): gpt-5.2-2025-12-11_unknown
+  gpt-5.2-2025-12-11 (medium): gpt-5.2-2025-12-11_medium
+scicode:
+  A.X-K2: __defer__
+  Agnes 2.5 Pro Alpha: __defer__
+  Agnes 2.5 Pro Beta: __defer__
+  Apodex 1.1: __defer__
+  Celeris-1: __defer__
+  Claude 3.5 Haiku: claude-3-5-haiku-20241022
+  Claude 4 Sonnet (Reasoning): claude-sonnet-4-20250514_unknown
+  Claude 4.5 Haiku (Reasoning): claude-haiku-4-5-20251001_unknown
+  Claude 4.5 Sonnet (Reasoning): claude-sonnet-4-5-20250929_unknown
+  Claude Fable 5 (Adaptive Reasoning, Max Effort, Opus 4.8 Fallback): claude-fable-5_max
+  Claude Fable 5.1 (Adaptive Reasoning, High Effort, Default Fallback): claude-fable-5-1_high
+  Claude Fable 5.1 (Adaptive Reasoning, Low Effort, Default Fallback): claude-fable-5-1_low
+  Claude Fable 5.1 (Adaptive Reasoning, Max Effort, Default Fallback): claude-fable-5-1_max
+  Claude Fable 5.1 (Adaptive Reasoning, Medium Effort, Default Fallback): claude-fable-5-1_medium
+  Claude Fable 5.1 (Adaptive Reasoning, Xhigh Effort, Default Fallback): claude-fable-5-1_xhigh
+  Claude Opus 4.7 (Adaptive Reasoning, Max Effort): claude-opus-4-7_max
+  Claude Opus 4.8 (Adaptive Reasoning, Max Effort): claude-opus-4-8_max
+  Claude Opus 5 (Adaptive Reasoning, High Effort): claude-opus-5_high
+  Claude Opus 5 (Adaptive Reasoning, Low Effort): claude-opus-5_low
+  Claude Opus 5 (Adaptive Reasoning, Max Effort): claude-opus-5_max
+  Claude Opus 5 (Adaptive Reasoning, Medium Effort): claude-opus-5_medium
+  Claude Opus 5 (Adaptive Reasoning, Xhigh Effort): claude-opus-5_xhigh
+  Claude Opus 5.5 (Adaptive Reasoning, High Effort, Default Fallback): claude-opus-5-5_high
+  Claude Opus 5.5 (Adaptive Reasoning, Low Effort, Default Fallback): claude-opus-5-5_low
+  Claude Opus 5.5 (Adaptive Reasoning, Max Effort, Default Fallback): claude-opus-5-5_max
+  Claude Opus 5.5 (Adaptive Reasoning, Medium Effort, Default Fallback): claude-opus-5-5_medium
+  Claude Opus 5.5 (Adaptive Reasoning, Xhigh Effort, Default Fallback): claude-opus-5-5_xhigh
+  Claude Sonnet 4.6 (Adaptive Reasoning, Max Effort): claude-sonnet-4-6_max
+  Claude Sonnet 5 (Adaptive Reasoning, Max Effort): claude-sonnet-5_max
+  Claude Sonnet 5 (Non-reasoning, High Effort): claude-sonnet-5_high
+  Cogito v2.1 (Reasoning): cogito-671b-v2.1
+  Command A+: command-a-plus-05-2026
+  DeepSeek R1 (Jan '25): DeepSeek-R1
+  DeepSeek V3 (Dec '24): DeepSeek-V3
+  DeepSeek V3 0324: DeepSeek-V3-0324
+  DeepSeek V3.1 Terminus (Reasoning): DeepSeek-V3.1-Terminus
+  DeepSeek V3.2 (Reasoning): DeepSeek-V3.2-Exp_thinking
+  DeepSeek V4 Flash (Reasoning, High Effort): deepseek-v4-flash_high
+  DeepSeek V4 Flash (Reasoning, Max Effort): deepseek-v4-flash_max
+  DeepSeek V4 Flash 0731 (Reasoning, Max Effort): deepseek-v4-flash-0731_max
+  DeepSeek V4 Flash Vision (Reasoning, Max Effort): __defer__
+  DeepSeek V4 Pro (Reasoning, High Effort): deepseek-v4-pro_high
+  DeepSeek V4 Pro (Reasoning, Max Effort): deepseek-v4-pro_max
+  DeepSeek V4 Pro 0813 (Reasoning, Max Effort): deepseek-v4-pro-0813_max
+  DeepSeek V4.1 Flash (Reasoning, Max Effort): deepseek-v4.1-flash_max
+  Devstral 2: __defer__
+  Devstral Small 2: devstral-small-2512
+  G9v3-39A5B: __defer__
+  GPT-6 Luna (Non-reasoning): gpt-6-luna_none
+  GPT-6 Luna (high): gpt-6-luna_high
+  GPT-6 Luna (low): gpt-6-luna_low
+  GPT-6 Luna (max): gpt-6-luna_max
+  GPT-6 Luna (medium): gpt-6-luna_medium
+  GPT-6 Luna (xhigh): gpt-6-luna_xhigh
+  GPT-6 Sol (Non-reasoning): gpt-6-sol_none
+  GPT-6 Sol (high): gpt-6-sol_high
+  GPT-6 Sol (low): gpt-6-sol_low
+  GPT-6 Sol (max): gpt-6-sol_max
+  GPT-6 Sol (medium): gpt-6-sol_medium
+  GPT-6 Sol (xhigh): gpt-6-sol_xhigh
+  Gemini 3.7 Flash (high): gemini-3.7-flash_high
+  Gemini 3.7 Flash (low): gemini-3.7-flash_low
+  Gemini 3.7 Flash (medium): gemini-3.7-flash_medium
+  Gemini 3.8 Flash (high): gemini-3.8-flash_high
+  Gemini 3.8 Flash (low): gemini-3.8-flash_low
+  Gemini 3.8 Flash (medium): gemini-3.8-flash_medium
+  Gemma 4 31B (Non-reasoning): __defer__
+  GLM 5.3 Flash: glm-5.3-flash_unknown
+  GLM-4.6 (Reasoning): glm-4.6
+  GLM-4.7 (Reasoning): glm-4.7
+  GLM-5.1 (Reasoning): glm-5.1
+  GLM-5.2 (Non-reasoning): glm-5.2_none
+  GLM-5.3 (max): glm-5.3_max
+  GLM-5.3-Flash: glm-5.3-flash_unknown
+  GPT-4.1 mini: gpt-4.1-mini-2025-04-14
+  GPT-4.1 nano: gpt-4.1-nano-2025-04-14
+  GPT-5.5 (Non-reasoning): gpt-5.5_none
+  GPT-5.5 (high): gpt-5.5_high
+  GPT-5.5 (low): gpt-5.5_low
+  GPT-5.5 (medium): gpt-5.5_medium
+  GPT-5.5 (xhigh): gpt-5.5_xhigh
+  GPT-5.5 Instant (June 2026): gpt-5.5-instant
+  GPT-5.6 Luna (Non-reasoning): gpt-5.6-luna_none
+  GPT-5.6 Sol (Non-reasoning): gpt-5.6-sol_none
+  GPT-5.6 Terra (Non-reasoning): gpt-5.6-terra_none
+  Gemini 3.1 Flash-Lite: gemini-3.1-flash-lite
+  Gemini 3.1 Pro Preview: gemini-3.1-pro-preview
+  Gemini 3.5 Flash (high): gemini-3.5-flash_high
+  Gemini 3.5 Flash-Lite: gemini-3.5-flash-lite
+  Gemini 3.6 Flash (high): gemini-3.6-flash_high
+  Gemma 3 12B Instruct: gemma-3-12b-it
+  Gemma 3 27B Instruct: gemma-3-27b-it
+  Gemma 4 26B A4B (Reasoning): gemma-4-26b-a4b
+  Gemma 4 31B (Reasoning): gemma-4-31b-it
+  GPT-6 Astra (high): gpt-6-astra_high
+  GPT-6 Astra (low): gpt-6-astra_low
+  GPT-6 Astra (max): gpt-6-astra_max
+  GPT-6 Astra (medium): gpt-6-astra_medium
+  GPT-6 Astra (Non-reasoning): gpt-6-astra_none
+  GPT-6 Astra (xhigh): gpt-6-astra_xhigh
+  Granite 4.1 30B: granite-4.1-30b
+  Granite 4.2 30B: __defer__
+  Granite 4.2 3B: __defer__
+  Granite 4.2 8B: __defer__
+  Grok 4.3 (Non-reasoning): __defer__
+  Grok 4.3 (high): grok-4.3_high
+  Grok 4.6 (high): grok-4.6_high
+  Grok 4.6 (low): grok-4.6_low
+  Grok 4.6 (medium): grok-4.6_medium
+  Grok 4.6 (xhigh): grok-4.6_xhigh
+  Grok 4.7 (xhigh): grok-4.7_xhigh
+  Grok Build 0.1 0616: grok-build-0.1
+  Hy3: __defer__
+  HyperNova 60B 2605: __defer__
+  Inkling (xhigh): Inkling_xhigh
+  Inkling Small: inkling-small
+  K-EXAONE 2.0: __defer__
+  K2 Horizon 375B A23B: __defer__
+  KAT Coder Pro V2: __defer__
+  Kimi K2.5 (Reasoning): kimi-k2.5
+  Kimi K2.6: kimi-k2.6
+  Kimi K2.7 Code: kimi-k2.7-code
+  Kimi K3: kimi-k3_unknown
+  Kimi K3 (low): kimi-k3_low
+  LFM2.5-2.6B: __defer__
+  Ling 2.6 Flash: __defer__
+  Ling 3.0 Flash: __defer__
+  Ling 3.0 Tiny: __defer__
+  Llama 3.1 Instruct 8B: Llama-3.1-8B-Instruct
+  Llama 3.3 Instruct 70B: Llama-3.3-70B-Instruct
+  Llama 4 Maverick: Llama-4-Maverick-17B-128E-Instruct
+  Llama 4 Scout: Llama-4-Scout-17B-16E-Instruct
+  LongCat 2.0: __defer__
+  Magistral Medium 1.2: magistral-medium-2509
+  Magistral Small 1.2: magistral-small-2509
+  Mercury 2: mercury-2
+  Mi:dm K 2.5 Pro Preview: __defer__
+  MiniCPM-V 4.6 1.3B: __defer__
+  Ministral 3 14B: __defer__
+  Ministral 3 3B: __defer__
+  Ministral 3 8B: __defer__
+  Mistral Large 3: mistral-large-2512
+  Mistral Medium 3.1: mistral-medium-2508
+  Mistral Medium 3.5: mistral-medium-2604
+  Mistral Small 3.1: mistral-small-2503
+  Mistral Small 3.2: mistral-small-2506
+  Mistral Small 4 (Reasoning): __defer__
+  Motif 3: __defer__
+  Muse Glimmer (high): __defer__
+  Muse Spark 1.1 (xhigh): muse-spark-1.1
+  Muse Spark 1.2 (xhigh): muse-spark-1.2_xhigh
+  Muse Spark 1.3 (max): muse-spark-1.3_max
+  Muse Spark 1.3 (xhigh): muse-spark-1.3_xhigh
+  Nemotron 3 Super 120B A12B (Reasoning): nemotron-3-super
+  Nemotron 3.5 Lightning: __defer__
+  Nex-N2-Pro: __defer__
+  North Mini Code: __defer__
+  NVIDIA Nemotron 3 Nano 30B A3B (Reasoning): __defer__
+  NVIDIA Nemotron 3 Super 120B A12B (Reasoning): nemotron-3-super
+  Nemotron 3 Ultra 550B A55B (Reasoning): nemotron-3-ultra
+  Nova 2.0 Pro Preview (Non-reasoning): nova-2.0-pro-preview_none
+  Nova 2.0 Pro Preview (low): nova-2.0-pro-preview_low
+  Nova 2.0 Pro Preview (medium): nova-2.0-pro-preview_medium
+  Phi-4 Mini Instruct: Phi-4-mini-instruct
+  Quasar 438B: __defer__
+  Qwen3 14B (Reasoning): qwen3-14b
+  Qwen3 235B A22B 2507 (Reasoning): qwen/qwen3-235b-a22b-thinking-2507
+  Qwen3 30B A3B 2507 (Reasoning): qwen3-30b-a3b-thinking-2507
+  Qwen3 32B (Reasoning): Qwen3-32B
+  Qwen3 8B (Reasoning): qwen3-8b
+  Qwen3 Coder Next: qwen3-coder-next
+  Qwen3 Next 80B A3B (Reasoning): __defer__
+  Qwen3.5 122B A10B (Non-reasoning): qwen3.5-122b-a10b_none
+  Qwen3.5 122B A10B (Reasoning): __defer__
+  Qwen3.5 35B A3B (Non-reasoning): qwen3.5-35b-a3b_none
+  Qwen3.5 397B A17B (Reasoning): __defer__
+  Qwen3.5 9B (Reasoning): qwen3.5-9B
+  Qwen3.6 27B (Non-reasoning): qwen3.6-27b_none
+  Qwen3.6 27B (Reasoning): __defer__
+  Qwen3.6 35B A3B (Non-reasoning): qwen3.6-35b-a3b_none
+  Qwen3.6 35B A3B (Reasoning): qwen3.6-35b-a3b
+  Qwen3.6 Plus: qwen3.6-plus
+  Qwen3.7 Max: qwen3.7-max
+  Qwen3.7 Plus: qwen3.7-plus
+  Qwen3.8 2.4T A95B: __skip__
+  Qwen3.8 27B (low): qwen3.8-27b_low
+  Qwen3.8 27B (medium): qwen3.8-27b_medium
+  Qwen3.8 27B (Non-reasoning): qwen3.8-27b_none
+  Qwen3.8 27B (xhigh): qwen3.8-27b_xhigh
+  Qwen3.8 Max: qwen3.8-max_unknown
+  Qwen3.8 Max (0902): qwen3.8-max-0902_unknown
+  Qwen3.8-Flash-Next: __defer__
+  Ring-2.6-1T: Ring-2.6-1T
+  Solar Open2 250B: __defer__
+  Solar Pro 3: solar-pro-3
+  Solar Pro 4: __defer__
+  Step 3.7 Flash: step-3.7-flash
+  gpt-oss-120b (low): openai/gpt-oss-120b_low
+  gpt-oss-20B (high): gpt-oss-20b_high
+  gpt-oss-20b (high): gpt-oss-20b_high
+  o3-mini (high): o3-mini-2025-01-31_high
+  Step 5 Preview: step-5-preview_unknown
+simple_bench:
+  Claude 3.5 Sonnet (Jun '24): claude-3-5-sonnet-20240620
+  Claude 3.7 Sonnet: claude-3-7-sonnet-20250219
+  Claude 3.7 Sonnet (thinking): claude-3-7-sonnet-20250219_unknown
+  Claude 4 Opus: claude-opus-4-20250514_unknown
+  Claude 4 Sonnet (thinking): claude-sonnet-4-20250514_unknown
+  Claude 4.1 Opus: claude-opus-4-1-20250805_unknown
+  Claude 4.5 Sonnet: claude-sonnet-4-5-20250929_unknown
+  Claude Fable 5: claude-fable-5_max
+  Claude Opus 4: claude-opus-4-5-20251101_unknown
+  Claude Opus 4.1: claude-opus-4-1-20250805_unknown
+  Claude Opus 4.5: claude-opus-4-5-20251101_unknown
+  Claude Opus 4.5 (16k thinking): claude-opus-4-5-20251101_16K
+  Claude Opus 4.5 (32k thinking): claude-opus-4-5-20251101_32K
+  Claude Opus 4.5 (no-thinking): claude-opus-4-5-20251101
+  Claude Opus 4.6: claude-opus-4-6
+  Claude Opus 4.7: claude-opus-4-7_unknown
+  Claude Opus 4.8: claude-opus-4-8_unknown
+  Claude Opus 5: claude-opus-5_unknown
+  Claude Sonnet 4.5: claude-sonnet-4-5-20250929_unknown
+  Claude Sonnet 4.5 (no thinking): claude-sonnet-4-5-20250929
+  Claude Sonnet 5: claude-sonnet-5_unknown
+  DeepSeek 3.2 Speciale: DeepSeek-V3.2-Speciale
+  DeepSeek V4 Flash: deepseek-v4-flash-0731_unknown
+  DeepSeek V4 Flash (preview): deepseek-v4-flash_unknown
+  # SimpleBench V4 Pro is checkpoint-ambiguous: stored 61.2 was April-era (scraped 5/4); current 50.9 is from the
+  # table stamped 8/13 = the 0813 GA day. Row deleted from Airtable; revisit ~2026-09 for version labels (Jaeho 8/25).
+  DeepSeek V4 Pro: __defer__
+  DeepSeek-V3: DeepSeek-V3
+  GLM 4.7: zai-org/glm-4.7
+  GLM 5: glm-5
+  GLM 5.1: glm-5.1
+  GLM 5.2: glm-5.2_unknown
+  GPT-4.5 Preview (Feb '25): gpt-4.5-preview-2025-02-27
+  GPT-4o (Nov '24): gpt-4o-2024-11-20
+  GPT-5 (high): gpt-5-2025-08-07_high
+  GPT-5 (low): gpt-5-2025-08-07_low
+  GPT-5 (medium): gpt-5-2025-08-07_medium
+  GPT-5 Pro: gpt-5-pro-2025-10-06_unknown
+  GPT-5.1 (high): gpt-5.1-2025-11-13_high
+  GPT-5.2 (high): gpt-5.2-2025-12-11_unknown
+  GPT-5.2 (medium): gpt-5.2-2025-12-11_medium
+  GPT-5.2 (xhigh): gpt-5.2-2025-12-11_xhigh
+  GPT-5.2 Pro (xhigh): gpt-5.2-pro-2025-12-11
+  GPT-5.3 Codex: gpt-5.3-codex
+  GPT-5.4 Pro: gpt-5.4-pro-2026-03-05_unknown
+  GPT-5.5: gpt-5.5_unknown
+  GPT-5.5 Pro: gpt-5.5-pro_unknown
+  GPT-5.6 Sol Pro (xhigh): gpt-5.6-sol_proxhigh
+  Gemini 2.0 Flash Thinking Exp: gemini-2.0-flash-thinking-exp-1219
+  Gemini 2.5 Pro (03-25): gemini-2.5-pro-preview-03-25
+  Gemini 2.5 Pro (06-05): gemini-2.5-pro-preview-06-05
+  Gemini 2.5 Pro Exp (Mar '25): gemini-2.5-pro-exp-03-25
+  Gemini 2.5 Pro Preview (Jun '25): gemini-2.5-pro-preview-06-05
+  Gemini 3 Flash Preview: gemini-3-flash-preview
+  Gemini 3 Pro Preview: gemini-3-pro-preview
+  Gemini 3.1 Pro Preview: gemini-3.1-pro-preview
+  Gemini 3.5 Flash: gemini-3.5-flash_unknown
+  Grok 4: grok-4-0709
+  Grok 4.1 Fast: grok-4-1-fast-reasoning
+  Grok 4.5: grok-4.5_unknown
+  Grok 4.6: grok-4.6_unknown
+  Kimi K2: Kimi-K2-Instruct
+  Kimi K2.5: kimi-k2.5
+  Kimi K2.7 Code: kimi-k2.7-code
+  MiniMax M3: MiniMax-M3
+  Muse Spark 1.2: muse-spark-1.2
+  Qwen 3.6 Max Preview: qwen3.6-max-preview
+  Qwen 3.7 Max: qwen3.7-max
+  o1 (high): o1-2024-12-17_high
+  o3 (high): o3-2025-04-16_high
+  o3 (medium): o3-2025-04-16_medium
+  o3-pro: o3-pro-2025-06-10_medium
+  o4-mini (high): o4-mini-2025-04-16_high
+  o4-mini (medium): o4-mini-2025-04-16_medium
+  Qwen 3.8 2.4T A95B: __skip__
+spatialviz_bench:
+  Claude-3.5-sonnet: __defer__
+  Claude-3.7-sonnet: claude-3-7-sonnet-20250219_unknown
+  Deepseek-VL2: __defer__
+  Deepseek-VL2-small: __defer__
+  Deepseek-VL2-tiny: __defer__
+  Doubao-1-5-vision-pro: __defer__
+  GPT-4o: __defer__
+  InternVL3-2B: __defer__
+  InternVL3-38B: __defer__
+  InternVL3-78B: __defer__
+  InternVL3-8B: __defer__
+  Kimi-VL-A3B-Instruct: __defer__
+  Kimi-VL-A3B-thinking: __defer__
+  QvQ-72B-preview: __defer__
+  Qwen2.5-Omni-7B: __defer__
+  Qwen2.5-VL-32B-Instruct: __defer__
+  Qwen2.5-VL-3B-Instruct: __defer__
+  Qwen2.5-VL-7B-Instruct: __defer__
+  SAIL-VL-1.5-2B: __defer__
+  SAIL-VL-1.6-8B: __defer__
+  o1: o1-2024-12-17_unknown
+surface_evolver_bench:
+  claude-fable-5 (high): claude-fable-5_high
+  claude-opus-4.8 (high): claude-opus-4-8_high
+  claude-opus-4.8 (none): claude-opus-4-8_none
+  claude-sonnet-5 (medium): claude-sonnet-5_medium
+  deepseek-v4-pro (high): deepseek-v4-pro_high
+  deepseek-v4.1-flash (high): deepseek-v4.1-flash_high
+  gemini-3.5-flash (medium): gemini-3.5-flash_medium
+  gemini-3.8-flash (high): gemini-3.8-flash_high
+  gemma-4-31b-it (none): gemma-4-31b-it
+  gpt-5.5 (high): gpt-5.5_high
+  gpt-5.5 (medium): gpt-5.5_medium
+  gpt-5.6-luna (medium): gpt-5.6-luna_medium
+  gpt-5.6-sol (xhigh): gpt-5.6-sol_xhigh
+  gpt-5.6-terra (xhigh): gpt-5.6-terra_xhigh
+  grok-4.5 (high): grok-4.5_high
+  kimi-k3: kimi-k3_unknown
+  laguna-m.1: laguna-m.1
+  mistral-medium-3-5 (high): mistral-medium-2604
+  muse-spark-1.1 (high): muse-spark-1.1_high
+  qwen3.8-27b (xhigh): qwen3.8-27b_xhigh
+  trinity-large-thinking: trinity-large-thinking
+terminal_bench:
+  AfterQuery-GPT-OSS-20B: __drop__::Fine-tuned version of GPT-OSS-20B which does not
+    seem worth tracking.
+  Claude 4.5 Sonnet: claude-sonnet-4-5-20250929_unknown
+  Claude 4.6 Opus: claude-opus-4-6_unknown
+  Claude Haiku 4.5: claude-haiku-4-5-20251001_unknown
+  Claude Opus 4.1: claude-opus-4-1-20250805_unknown
+  Claude Opus 4.5: claude-opus-4-5-20251101_unknown
+  Claude Opus 4.6: claude-opus-4-6_unknown
+  Claude Opus 4.7: claude-opus-4-7_unknown
+  Claude Sonnet 4.5: claude-sonnet-4-5-20250929_unknown
+  Claude Sonnet 4.6: claude-sonnet-4-6_unknown
+  CodeBrain-1: __drop__
+  DeepSeek-V3.2: deepseek/deepseek-v3.2
+  GLM 4.6: glm-4.6
+  GLM 4.7: glm-4.7
+  GLM 5: glm-5
+  GPT-5: gpt-5-2025-08-07_unknown
+  GPT-5-Codex: gpt-5-codex
+  GPT-5-Mini: gpt-5-mini-2025-08-07_unknown
+  GPT-5-Nano: gpt-5-nano-2025-08-07_unknown
+  GPT-5.1: gpt-5.1-2025-11-13_unknown
+  GPT-5.1-Codex: gpt-5.1-codex
+  GPT-5.1-Codex-Max: gpt-5.1-codex-max
+  GPT-5.1-Codex-Mini: gpt-5.1-codex-mini
+  GPT-5.2: gpt-5.2-2025-12-11_unknown
+  GPT-5.2-Codex: gpt-5.2-codex
+  GPT-5.3-Codex: gpt-5.3-codex
+  GPT-5.4: gpt-5.4-2026-03-05_unknown
+  GPT-5.5: gpt-5.5_unknown
+  GPT-OSS-120B: gpt-oss-120b_unknown
+  GPT-OSS-20B: gpt-oss-20b_unknown
+  Gemini 2.5 Flash: gemini-2.5-flash
+  Gemini 2.5 Pro: gemini-2.5-pro
+  Gemini 3 Flash: gemini-3-flash-preview
+  Gemini 3 Pro: gemini-3-pro-preview
+  Gemini 3.1 Pro: gemini-3.1-pro-preview
+  Grok 4: grok-4-0709
+  Grok 4.20 Reasoning: grok-4-20
+  Grok Code Fast 1: grok-code-fast-1
+  Kimi K2 Instruct: Kimi-K2-Instruct
+  Kimi K2 Thinking: kimi-k2-thinking
+  Kimi K2.5: kimi-k2.5
+  MiniMax M2: MiniMax-M2
+  MiniMax M2.1: MiniMax-M2.1
+  MiniMax M2.7: MiniMax-M2.7
+  MiniMax M2.7 Highspeed: MiniMax-M2.7
+  Minimax m2.5: MiniMax-M2.5
+  Multiple: __drop__
+  OpenHands: openhands-lm-32b-v0.1
+  Qwen 3 Coder 480B: Qwen3-Coder-480B-A35B-Instruct
+  Qwen3.5-9B: qwen3.5-9B
+  Qwen3.6-35B-A3B: qwen3.6-35b-a3b
+  TermiGen-32B: __drop__::Unknown model
+  minimax-m2.5: MiniMax-M2.5
+vending_bench_2:
+  Claude Fable 5 - High: claude-fable-5_high
+  Claude Fable 5 - Low: claude-fable-5_low
+  Claude Fable 5 - Max: claude-fable-5_max
+  Claude Fable 5 - Medium: claude-fable-5_medium
+  Claude Fable 5 - None: claude-fable-5
+  Claude Fable 5.1: claude-fable-5-1_unknown
+  Claude Haiku 4.5: claude-haiku-4-5-20251001_unknown
+  Claude Opus 4.5: claude-opus-4-5-20251101_unknown
+  Claude Opus 4.6: claude-opus-4-6_unknown
+  Claude Opus 4.7: claude-opus-4-7_unknown
+  Claude Opus 4.8 - High: claude-opus-4-8_unknown
+  Claude Opus 4.8 - Max: claude-opus-4-8_max
+  Claude Opus 5: claude-opus-5_unknown
+  Claude Opus 5.5: claude-opus-5-5_unknown
+  Claude Sonnet 4.5: claude-sonnet-4-5-20250929_unknown
+  Claude Sonnet 4.6: claude-sonnet-4-6_unknown
+  Claude Sonnet 5: claude-sonnet-5_unknown
+  DeepSeek-V3.2: DeepSeek-V3.2-Exp_unknown
+  Deepseek V4 Pro: deepseek-v4-pro_unknown
+  GPT-6 Sol: gpt-6-sol_unknown
+  Gemini 3.8 Flash: gemini-3.8-flash_unknown
+  GLM-4.7: glm-4.7
+  GLM-5: glm-5
+  GLM-5.1: glm-5.1
+  GLM-5.2: glm-5.2_unknown
+  GLM-5.3: glm-5.3_unknown
+  GPT-5 mini: gpt-5-mini-2025-08-07_unknown
+  GPT-5.1: gpt-5.1-2025-11-13_unknown
+  GPT-5.2: gpt-5.2-2025-12-11_unknown
+  GPT-5.3-Codex: gpt-5.3-codex
+  GPT-5.4: gpt-5.4-2026-03-05_unknown
+  GPT-5.5: gpt-5.5_unknown
+  GPT-5.6 Luna: gpt-5.6-luna_unknown
+  GPT-5.6 Sol: gpt-5.6-sol_unknown
+  GPT-5.6 Terra: gpt-5.6-terra_unknown
+  GPT-6 Astra: gpt-6-astra_unknown
+  GPT-OSS-120b: gpt-oss-120b
+  Gemini 2.5 Flash: gemini-2.5-flash
+  Gemini 2.5 Pro: gemini-2.5-pro
+  Gemini 3 Flash: gemini-3-flash-preview
+  Gemini 3 Pro: gemini-3-pro-preview
+  Gemini 3.1 Pro: gemini-3.1-pro-preview
+  Gemini 3.1 Pro Custom Tools: gemini-3.1-pro-preview-customtools
+  Gemini 3.5 Flash: gemini-3.5-flash_unknown
+  Grok 4.1 Fast: grok-4-1-fast-reasoning
+  Grok 4.20: grok-4-20
+  Grok 4.3: grok-4.3_unknown
+  Grok 4.5: grok-4.5_unknown
+  Grok 4.6: grok-4.6_unknown
+  Kimi K2.5: kimi-k2.5
+  Kimi K2.6: kimi-k2.6
+  Kimi K2.7 Code: kimi-k2.7-code
+  Kimi K3 (Fireworks): __drop__
+  Kimi K3 (Moonshot): kimi-k3_unknown
+  MiniMax-M2: MiniMax-M2
+  MiniMax-M2.5: MiniMax-M2.5
+  Qwen 3.5 27B: qwen3.5-27B
+  Qwen 3.5 35B A3B: qwen3.5-flash
+  Qwen 3.5 Plus: qwen3.5-plus
+  Qwen 3.6 Max: qwen3.6-max-preview
+  Qwen 3.6 Plus: qwen3.6-plus
+  Qwen3 235B A22B Thinking: Qwen3-235B-A22B-Thinking-2507
+  Qwen3 Max: qwen3-max-2025-09-23
+video_mme:
+  AdaReTaKe: __drop__
+  Aria: Aria
+  ByteVideoLLM: ByteVideoLLM-14B
+  Chat-UniVi-v1.5: 'Chat-UniVi-7B-v1.5 '
+  Claude 3.5 Sonnet: claude-3-5-sonnet-20241022
+  GPT-4V: gpt-4-1106-vision-preview
+  GPT-4o: gpt-4o-2024-11-20
+  GPT-4o mini: gpt-4o-mini-2024-07-18
+  Gemini 1.5 Flash: gemini-1.5-flash-001
+  Gemini 1.5 Pro: gemini-1.5-pro-001
+  InternVL-Chat-V1.5: InternVL-Chat-V1-5
+  InternVL2: InternVL2-40B
+  InternVL2.5: InternVL2_5-78B
+  JT-VL-Chat: __drop__
+  Kangaroo: kangaroo
+  Keye-VL-1.5: __drop__
+  LLaVA-OneVision: LLaVA-OneVision 72B
+  # Video-MME dropped size suffixes; the bare rows now carry the 72B scores (70.6/71.2 match our
+  # existing 72B records exactly). Remapped 7B->72B 2026-08-25; the 7B rows stay as historical airtable-only.
+  LLaVA-Video: LLaVA-Video-72B-Qwen2
+  LinVT: LinVT
+  LiveCC: LiveCC-7B-Instruct
+  Long-LLaVA: long-llava-qwen2-7b
+  Long-VITA: __drop__
+  LongVA: LongVA-7B
+  MiniCPM-V 2.6: MiniCPM-V-2_6
+  MiniCPM-o 2.6: MiniCPM-o-2_6
+  NVILA: NVILA-8B
+  Oryx-1.5: Oryx-1.5-32B
+  QuoTA: __drop__
+  Qwen-VL-Chat: Qwen-VL-Chat
+  Qwen-VL-Max: Qwen-VL-Max
+  Qwen2-VL: Qwen2-VL-72B-Instruct
+  ReTaKe: __drop__
+  ShareGemini: __drop__
+  ST-LLM: ST-LLM
+  ShareGPT4Video: sharegpt4video-8b
+  SliME: SliME-Llama3-8B
+  TPO: __drop__::Training-free method on LLaVA-Video, not a model release. Ignore permanently (reviewer 2026-08-17).
+  TSPO: __drop__
+  TimeMarker: TimeMarker
+  VITA: VITA
+  VITA 1.5: VITA-1.5
+  ViLAMP: ViLAMP-llava-qwen
+  Video-CCAM: Video-CCAM-7B-v1.2
+  Video-LLaVA: Video-LLaVA-7B
+  Video-XL: Video-XL-7B
+  VideoChat-Flash: VideoChat-Flash-Qwen2-7B_res448
+  VideoChat2-Mistral: video_chat2_mistral
+  VideoLLaMA 2: VideoLLAMA2-7B
+  VideoLLaMA 3: VideoLLAMA3-7B
+  mPLUG-Owl3: mPLUG-Owl3-7B-241101
+  video-SALMONN 2+: video-SALMONN-2plus
+webdev_arena:
+  Anthropicclaude-opus-4-5-20251101: claude-opus-4-5-20251101
+  Anthropicclaude-opus-4-6: claude-opus-4-6
+  claude-fable-5: claude-fable-5_unknown
+  claude-fable-5-high: claude-fable-5_high
+  claude-fable-5.1-max: claude-fable-5-1_max
+  claude-haiku-4-5-20251001: claude-haiku-4-5-20251001_unknown
+  claude-opus-4-1-20250805: claude-opus-4-1-20250805_unknown
+  claude-opus-4-5-20251101: claude-opus-4-5-20251101
+  claude-opus-4-5-20251101-high-32k: claude-opus-4-5-20251101_32K
+  claude-opus-4-5-20251101-thinking-32k: claude-opus-4-5-20251101_32K
+  claude-opus-4-6: claude-opus-4-6
+  claude-opus-4-6-high: claude-opus-4-6_high
+  claude-opus-4-6-thinking: claude-opus-4-6_unknown
+  claude-opus-4-7: claude-opus-4-7
+  claude-opus-4-7-high: claude-opus-4-7_high
+  claude-opus-4-7-thinking: claude-opus-4-7_unknown
+  claude-opus-4-8: claude-opus-4-8_none
+  claude-opus-4-8-high: claude-opus-4-8_high
+  claude-opus-4-8-thinking: claude-opus-4-8_unknown
+  claude-opus-5-high: claude-opus-5_high
+  claude-opus-5-max: claude-opus-5_max
+  claude-sonnet-4-5-20250929: claude-sonnet-4-5-20250929
+  claude-sonnet-4-5-20250929-high-32k: claude-sonnet-4-5-20250929_32K
+  claude-sonnet-4-5-20250929-thinking-32k: claude-sonnet-4-5-20250929_32K
+  claude-sonnet-4-6: claude-sonnet-4-6
+  claude-sonnet-5-high: claude-sonnet-5_high
+  deepseek-v3.2: deepseek/deepseek-v3.2
+  deepseek-v3.2-exp: DeepSeek-V3.2-Exp
+  deepseek-v3.2-thinking: DeepSeek-V3.2-Exp_thinking
+  # Arena renamed the April run to "-preview" (1431 Elo); the unsuffixed name carries the 0731 checkpoint (1581).
+  # Existing AT row (1576.5) tracked the unsuffixed row => repointed to 0731_high on 2026-08-18.
+  deepseek-v4-flash-high: deepseek-v4-flash-0731_high
+  deepseek-v4-flash-high-preview: deepseek-v4-flash_high
+  deepseek-v4-pro: deepseek-v4-pro_none
+  deepseek-v4-pro-high-20260813: deepseek-v4-pro-0813_high
+  deepseek-v4-pro-high-preview: deepseek-v4-pro_high
+  deepseek-v4-pro-thinking: deepseek-v4-pro_unknown
+  deepseek-v4.1-flash-max: deepseek-v4.1-flash_max
+  devstral-2: __defer__
+  devstral-medium-2507: __defer__
+  gemini-2.5-pro: gemini-2.5-pro
+  gemini-3-flash: gemini-3-flash-preview
+  gemini-3-flash (thinking-minimal): gemini-3-flash-preview
+  gemini-3-pro: gemini-3-pro-preview
+  gemini-3.1-flash-lite-preview: gemini-3.1-flash-lite
+  gemini-3.1-pro-preview: gemini-3.1-pro-preview
+  gemini-3.5-flash: gemini-3.5-flash_unknown
+  gemini-3.5-flash-high: gemini-3.5-flash_high
+  gemini-3.5-flash-lite: gemini-3.5-flash-lite
+  gemini-3.5-flash-medium: gemini-3.5-flash_medium
+  gemini-3.6-flash: gemini-3.6-flash_unknown
+  gemini-3.6-flash-high: gemini-3.6-flash_high
+  gemini-3.7-flash-high: gemini-3.7-flash_high
+  gemini-3.8-flash-high: gemini-3.8-flash_high
+  gemma-4-26b-a4b: gemma-4-26b-a4b
+  gemma-4-31b: gemma-4-31b-it
+  glm-4.6: glm-4.6
+  glm-4.7: glm-4.7
+  glm-5: glm-5
+  glm-5.1: glm-5.1
+  glm-5.2 (max): glm-5.2_max
+  glm-5.2-max: glm-5.2_max
+  glm-5.3-flash: glm-5.3-flash_unknown
+  glm-5.3-max: glm-5.3_max
+  glm-5v-turbo: __defer__
+  gpt-5-medium: gpt-5-2025-08-07_medium
+  gpt-5.1: gpt-5.1-2025-11-13_unknown
+  gpt-5.1-codex: gpt-5.1-codex
+  gpt-5.1-codex-mini: gpt-5.1-codex-mini
+  gpt-5.1-medium: gpt-5.1-2025-11-13_medium
+  gpt-5.2: gpt-5.2-2025-12-11_unknown
+  gpt-5.2-codex: gpt-5.2-codex
+  gpt-5.2-high: gpt-5.2-2025-12-11_high
+  gpt-5.3-codex (codex-harness): gpt-5.3-codex
+  gpt-5.4: gpt-5.4-2026-03-05_unknown
+  gpt-5.4-high (codex-harness): gpt-5.4-2026-03-05_high
+  gpt-5.4-medium (codex-harness): gpt-5.4-2026-03-05_medium
+  gpt-5.4-mini-high: gpt-5.4-mini-2026-03-17_high
+  gpt-5.5 (codex-harness): gpt-5.5_unknown
+  gpt-5.5-high (codex-harness): gpt-5.5_high
+  gpt-5.5-xhigh (codex-harness): gpt-5.5_xhigh
+  gpt-5.6-luna-xhigh (codex-harness): gpt-5.6-luna_xhigh
+  gpt-5.6-sol-xhigh (codex-harness): gpt-5.6-sol_xhigh
+  gpt-5.6-terra-xhigh (codex-harness): gpt-5.6-terra_xhigh
+  gpt-6-astra-max: gpt-6-astra_max
+  granite-4.1-8b: __defer__
+  grok-4-1-fast-reasoning: grok-4-1-fast-reasoning
+  grok-4-fast-reasoning: grok-4-fast
+  grok-4.1-thinking: grok-4-1
+  grok-4.20-beta-0309-reasoning: grok-4-20
+  grok-4.3: grok-4.3_unknown
+  grok-4.5: grok-4.5_unknown
+  grok-4.6-high: grok-4.6_high
+  grok-code-fast-1: grok-code-fast-1
+  hunyuan-hy3-preview: __defer__
+  hy3: __defer__
+  hy4-preview: __defer__
+  KAT-Coder-Pro-V1: __defer__
+  kimi-k2-thinking-turbo: kimi-k2-thinking-turbo
+  kimi-k2.5-instant: kimi-k2.5_none
+  kimi-k2.5-thinking: kimi-k2.5
+  kimi-k2.6: kimi-k2.6
+  kimi-k2.7-code: kimi-k2.7-code
+  kimi-k3: kimi-k3_unknown
+  kimi-k3-max: kimi-k3_max
+  mercury-2: mercury-2
+  mimo-v2-flash (non-thinking): mimo-v2-flash
+  mimo-v2-flash (thinking): mimo-v2-flash
+  mimo-v2-pro: mimo-v2-pro
+  mimo-v2.5: mimo-v2.5
+  mimo-v2.5-pro: mimo-v2.5-pro
+  minimax-m2: MiniMax-M2
+  minimax-m2.1-preview: MiniMax-M2.1
+  minimax-m2.5: MiniMax-M2.5
+  minimax-m2.7: MiniMax-M2.7
+  minimax-m3: MiniMax-M3
+  mistral-large-3: mistral-large-2512
+  mistral-medium-3.5: mistral-medium-2604
+  muse-glimmer: __defer__
+  muse-spark: muse-spark
+  muse-spark-1.2 (xHigh): muse-spark-1.2_xhigh
+  muse-spark-1.3 (xHigh): muse-spark-1.3_xhigh
+  muse-spark-1.3-max: muse-spark-1.3_max
+  qwen3-coder-480b-a35b-instruct: Qwen3-Coder-480B-A35B-Instruct
+  qwen3.5-122b-a10b: __defer__
+  qwen3.5-27b: qwen3.5-27B
+  qwen3.5-35b-a3b: qwen3.6-35b-a3b
+  qwen3.5-397b-a17b: qwen3.5-plus
+  qwen3.5-flash: qwen3.5-flash
+  qwen3.6-max-preview: qwen3.6-max-preview
+  qwen3.6-plus: qwen3.6-plus
+  qwen3.7-max-20260517: qwen3.7-max
+  qwen3.8-27b: qwen3.8-27b
+  qwen3.8-flash-next: __defer__
+  qwen3.8-max: qwen3.8-max_unknown
+  qwen3.8-max-0902: __defer__
+  seed-2.1-pro-preview: __defer__
+  solar-pro4: __defer__
+weirdml:
+  claude-2.1: claude-2.1
+  claude-3-haiku: claude-3-haiku-20240307
+  claude-3-opus: claude-3-opus-20240229
+  claude-3-sonnet: claude-3-sonnet-20240229
+  claude-3.5-haiku: claude-3-5-haiku-20241022
+  claude-3.5-sonnet: claude-3-5-sonnet-20240620
+  claude-3.6-sonnet: claude-3-5-sonnet-20241022
+  claude-4-opus (thinking 16k): claude-opus-4-20250514_16K
+  claude-4-sonnet (no thinking): claude-sonnet-4-20250514
+  claude-4-sonnet (thinking 16k): claude-sonnet-4-20250514_16K
+  claude-fable-5 (high): claude-fable-5_high
+  claude-fable-5 (max): claude-fable-5_max
+  claude-fable-5.1 (high): claude-fable-5-1_high
+  claude-fable-5.1 (max): claude-fable-5-1_max
+  claude-haiku-4.5 (no thinking): claude-haiku-4-5-20251001
+  claude-haiku-4.5 (thinking 16k): claude-haiku-4-5-20251001_16K
+  claude-opus-4.1 (thinking 16k): claude-opus-4-1-20250805_16K
+  claude-opus-4.5 (high, 16k): claude-opus-4-5-20251101_16K
+  claude-opus-4.6 (adaptive): claude-opus-4-6_unknown
+  claude-opus-4.6 (high): claude-opus-4-6_high
+  claude-opus-4.6 (no thinking): claude-opus-4-6
+  claude-opus-4.7 (high): claude-opus-4-7_high
+  claude-opus-4.7 (max): claude-opus-4-7_max
+  claude-opus-4.7 (no thinking): claude-opus-4-7
+  claude-opus-4.8 (medium): claude-opus-4-8_medium
+  claude-opus-4.8 (no thinking): claude-opus-4-8_none
+  claude-opus-4.8 (xhigh): claude-opus-4-8_xhigh
+  claude-opus-5 (high): claude-opus-5_high
+  claude-opus-5 (max): claude-opus-5_max
+  claude-opus-5 (no thinking): claude-opus-5
+  claude-sonnet-4.5 (no thinking): claude-sonnet-4-5-20250929
+  claude-sonnet-4.5 (thinking 16k): claude-sonnet-4-5-20250929_16K
+  claude-sonnet-4.6 (medium): claude-sonnet-4-6_medium
+  claude-sonnet-5 (high): claude-sonnet-5_high
+  deepseek-chat-v3.1: DeepSeek-V3.1
+  deepseek-chat-v3.1 (thinking): DeepSeek-V3.1_thinking
+  deepseek-r1: DeepSeek-R1
+  deepseek-r1-0528: DeepSeek-R1-0528
+  deepseek-r1-0528-qwen3-8b: __defer__
+  deepseek-v3-0324: DeepSeek-V3-0324
+  deepseek-v3.2-exp (thinking): DeepSeek-V3.2-Exp_thinking
+  deepseek-v3.2-speciale: DeepSeek-V3.2-Speciale
+  deepseek-v4-flash (high): deepseek-v4-flash_high
+  deepseek-v4-flash (max): deepseek-v4-flash_max
+  deepseek-v4-flash-0731 (high): deepseek-v4-flash-0731_high
+  deepseek-v4-flash-0731 (max): deepseek-v4-flash-0731_max
+  deepseek-v4-pro (high): deepseek-v4-pro_high
+  deepseek-v4-pro (max): deepseek-v4-pro_max
+  deepseek-v4-pro-0813 (max): deepseek-v4-pro-0813_max
+  gemini-2.0-flash-001: gemini-2.0-flash-001
+  gemini-2.5-flash (thinking 16k): gemini-2.5-flash-preview-04-17 (16K thinking)
+  gemini-2.5-flash-09-25 (thinking 16k): gemini-2.5-flash-preview-09-2025_16k
+  gemini-2.5-flash-lite-preview-06-17 (thinking 16k): gemini-2.5-flash-lite-preview-06-17-thinking
+  gemini-2.5-pro (thinking 16k): gemini-2.5-pro_16K
+  gemini-3-flash-preview (high): gemini-3-flash-preview
+  gemini-3-pro-preview (high): gemini-3-pro-preview
+  gemini-3.1-flash-lite-preview (high): gemini-3.1-flash-lite
+  gemini-3.1-pro-preview (high): gemini-3.1-pro-preview
+  gemini-3.5-flash (high): gemini-3.5-flash_high
+  gemini-3.5-flash-lite (high): gemini-3.5-flash-lite_high
+  gemini-3.6-flash (high): gemini-3.6-flash_high
+  gemini-flash-1.5-002: gemini-1.5-flash-002
+  gemini-pro-1.5-002: gemini-1.5-pro-002
+  gemma4-26b-a4b: gemma-4-26b-a4b
+  gemma4-31b: gemma-4-31b-it
+  glm-4.5 (thinking): glm-4.5_thinking
+  glm-5 (thinking): glm-5
+  glm-5.1: glm-5.1
+  glm-5.2 (high): glm-5.2_high
+  glm-5.2 (max): glm-5.2_max
+  glm-5.3 (max): glm-5.3_max
+  gpt-3.5-turbo-0125: gpt-3.5-turbo-0125
+  gpt-4-0613: gpt-4-0613
+  gpt-4-turbo-2024-04-09: gpt-4-turbo-2024-04-09
+  gpt-4.1: gpt-4.1-2025-04-14
+  gpt-4.1-mini: gpt-4.1-mini-2025-04-14
+  gpt-4.1-nano: gpt-4.1-nano-2025-04-14
+  gpt-4.5: gpt-4.5-preview-2025-02-27
+  gpt-4o-2024-11-20: gpt-4o-2024-11-20
+  gpt-4o-mini: gpt-4o-mini-2024-07-18
+  gpt-5 (high): gpt-5-2025-08-07_high
+  gpt-5-chat: gpt-5-chat
+  gpt-5-codex (high): gpt-5-codex_high
+  gpt-5-mini (high): gpt-5-mini-2025-08-07_high
+  gpt-5-nano (high): gpt-5-nano-2025-08-07_high
+  gpt-5-nano (low): gpt-5-nano-2025-08-07_low
+  gpt-5-pro (high): gpt-5-pro-2025-10-06_high
+  gpt-5.1 (high): gpt-5.1-2025-11-13_high
+  gpt-5.2 (medium): gpt-5.2-2025-12-11_medium
+  gpt-5.2 (no thinking): gpt-5.2-2025-12-11_none
+  gpt-5.2 (xhigh): gpt-5.2-2025-12-11_xhigh
+  gpt-5.3-codex (xhigh): gpt-5.3-codex_xhigh
+  gpt-5.4 (no thinking): gpt-5.4-pro-2026-03-05_none
+  gpt-5.4 (xhigh): gpt-5.4-2026-03-05_xhigh
+  gpt-5.4-mini (high): gpt-5.4-mini-2026-03-17_high
+  gpt-5.4-mini (no thinking): gpt-5.4-mini-2026-03-17_none
+  gpt-5.4-nano (high): gpt-5.4-nano-2026-03-17_high
+  gpt-5.4-nano (no thinking): gpt-5.4-nano-2026-03-17_none
+  gpt-5.5 (high): gpt-5.5_high
+  gpt-5.5 (no thinking): gpt-5.5_none
+  gpt-5.5 (xhigh): gpt-5.5_xhigh
+  gpt-5.6-luna (high): gpt-5.6-luna_high
+  gpt-5.6-sol (high): gpt-5.6-sol_high
+  gpt-5.6-sol (max): gpt-5.6-sol_max
+  gpt-5.6-sol-pro (max): gpt-5.6-sol_promax
+  gpt-5.6-terra (high): gpt-5.6-terra_high
+  gpt-6-astra (high): gpt-6-astra_high
+  gpt-6-astra (max): gpt-6-astra_max
+  gpt-6-astra-pro (max): gpt-6-astra_promax
+  gpt-oss-120b (high): openai/gpt-oss-120b_high
+  gpt-oss-120b (medium): gpt-oss-120b_medium
+  gpt-oss-20b (high): gpt-oss-20b_high
+  gpt-oss-20b (medium): gpt-oss-20b_medium
+  grok-2-1212: grok-2-1212
+  grok-3: grok-3
+  grok-3-mini (high): grok-3-mini-beta_high
+  grok-4-07-09: grok-4-0709
+  grok-4-fast: grok-4-fast
+  grok-4.20-beta: grok-4-20
+  grok-4.3: grok-4.3_unknown
+  grok-4.5: grok-4.5_unknown
+  grok-4.6 (high): grok-4.6_high
+  grok-code-fast-1: grok-code-fast-1
+  inkling (high): Inkling_high
+  kimi-k2: kimi-k2-0711-preview
+  kimi-k2-0905: Kimi-K2-Instruct-0905
+  kimi-k2-thinking: kimi-k2-thinking
+  kimi-k2.5: kimi-k2.5
+  kimi-k2.6: kimi-k2.6
+  kimi-k2.7-code: kimi-k2.7-code
+  kimi-k3 (max): kimi-k3_max
+  llama-3.1-405b-instruct: Llama-3.1-405B-Instruct
+  llama-3.1-70b-instruct: Llama-3.1-70B-Instruct
+  llama-3.1-8b-instruct: Llama-3.1-8B-Instruct
+  llama-3.3-70b-instruct: Llama-3.3-70B-Instruct
+  llama-4-maverick: Llama-4-Maverick-17B-128E-Instruct
+  mercury-2 (high): mercury-2
+  minimax-m2.7: MiniMax-M2.7
+  mistral-medium-3.1: mistral-medium-2508
+  mistral-medium-3.5-128b: mistral-medium-2604
+  mixtral-8x22b-instruct: Mixtral-8x22B-Instruct-v0.1
+  muse-spark-1.2 (xhigh): muse-spark-1.2_xhigh
+  nemotron-3-super-120b-a12b: nemotron-3-super
+  nemotron-3-ultra-550b-a55b: nemotron-3-ultra
+  o1 (high): o1-2024-12-17_high
+  o1-mini: o1-mini-2024-09-12_medium
+  o1-preview: o1-preview-2024-09-12
+  o3 (high): o3-2025-04-16_high
+  o3-mini (high): o3-mini-2025-01-31_high
+  o3-pro (high): o3-pro-2025-06-10_high
+  o4-mini (high): o4-mini-2025-04-16_high
+  qwen-2.5-72b-instruct: qwen2.5-72b-instruct
+  qwen2-72b-instruct: qwen2-72b-instruct
+  qwen3-235b-a22b (thinking): Qwen3-235B-A22B
+  qwen3-235b-a22b-07-25: qwen/qwen3-235b-a22b-thinking-2507
+  qwen3-235b-a22b-thinking-2507: Qwen3-235B-A22B-Thinking-2507
+  qwen3-30b-a3b (thinking): Qwen3-30B-A3B
+  qwen3-coder: Qwen3-Coder-480B-A35B-Instruct
+  qwen3-coder-next: qwen3-coder-next
+  qwen3.5-27b: qwen3.5-27B
+  qwen3.5-35b-a3b: qwen3.5-flash
+  qwen3.6-35b-a3b: qwen3.6-35b-a3b
+
+  qwen3.8-2.4t-a95b (xhigh): __skip__
+weirdml_v3:
+  # WeirdML v3 (launched 2026-09-18): one row per model; effort and agent are in the name.
+  Claude Fable 5 (xhigh): claude-fable-5_xhigh
+  Claude Fable 5.1 (xhigh): claude-fable-5-1_xhigh
+  Claude Opus 4.5 (high): claude-opus-4-5-20251101_high
+  Claude Opus 5 (xhigh): claude-opus-5_xhigh
+  Claude Opus 5.5 (xhigh): claude-opus-5-5_xhigh
+  DeepSeek V4.1 Flash (high, Novita): deepseek-v4.1-flash_high
+  GPT-5.6 Luna (xhigh): gpt-5.6-luna_xhigh
+  GPT-5.6 Sol (xhigh): gpt-5.6-sol_xhigh
+  GPT-6 Astra (xhigh): gpt-6-astra_xhigh
+  GPT-6 Luna (xhigh): gpt-6-luna_xhigh
+  GPT-6 Sol (xhigh): gpt-6-sol_xhigh
+  Gemini 3.8 Flash (high): gemini-3.8-flash_high
+  Kimi K3 (high, Kimi Code): kimi-k3_high

@@ -21,6 +21,17 @@ scale. Optional weights multiply each score's log-likelihood term. Standard erro
 the middle of the sandwich, s_i s_i', by 1 - h_i, with h_i its leverage. cov_type="nonrobust" gives
 the inverse Hessian.
 
+Cluster-robust standard errors take `clusters`, one label per score, e.g. model x benchmark when the
+units are model versions and versions of one model share errors on a benchmark:
+    CR0   sum_g S_g S_g', with S_g the sum of the scores in cluster g (the analogue of HC0; Stata's
+          vce(cluster) multiplies this by G/(G-1))
+    CR2   Bell and McCaffrey (2002): each cluster's working residuals u_g are replaced by
+          (I - H_gg)^(-1/2) u_g before summing, with H_gg the cluster's block of the hat matrix
+          (the analogue of HC2, to which it reduces when every cluster is one score)
+Do not cluster at the level of a parameter's own unit (e.g. by model when each model has its own
+theta): that parameter's scores sum to zero within the cluster at the optimum, so its own sampling
+noise drops out of the sandwich.
+
 Each score's log-likelihood depends on at most four free parameters: theta_m (unless m is an
 anchor), b_k, lnsigma_k, and lnomega for an unbounded score when omega is estimated. The derivatives
 of eta are
@@ -51,6 +62,7 @@ from scipy.optimize import minimize
 from scipy.special import expit
 
 ANCHORS = {"Claude 3.5 Sonnet": 1.0, "GPT-5": 2.0}
+GTOL_ACCEPT = 1e-6     # largest gradient component accepted as converged when SciPy stops short of gtol
 
 
 def sym_inv(A):
@@ -100,6 +112,45 @@ def set_statsmodels_cov(res, cov_type="HC0", groups=None):
     elif cov_type != "nonrobust":
         raise ValueError(f"cov_type must be HC0, cluster or nonrobust, not {cov_type}")
     return res
+
+
+def no_finite_estimate(y, unit, floor=0.0, ceiling=1.0, unbounded=None):
+    """Units (models or versions) whose theta has no finite estimate: every bounded score at or below
+    its floor, or every one at or above its ceiling, and no unbounded score. The quasi-likelihood
+    keeps rising as theta goes to -inf or +inf, so the Hessian is singular at any stopping point."""
+    y = np.asarray(y, dtype=float)
+    g = np.broadcast_to(np.asarray(floor, dtype=float), y.shape)
+    c = np.broadcast_to(np.asarray(ceiling, dtype=float), y.shape)
+    unb = np.zeros(y.shape, bool) if unbounded is None else np.asarray(unbounded, bool)
+    d = pd.DataFrame({"unit": np.asarray(unit), "above": unb | (y > g), "below": unb | (y < c)})
+    by = d.groupby("unit")[["above", "below"]].any()           # any score off the floor / off the ceiling
+    return sorted(by.index[~by["above"] | ~by["below"]])
+
+
+def estimable(y, unit, benchmark, floor=0.0, ceiling=1.0, unbounded=None, min_scores=2, min_units=3):
+    """Boolean mask of the scores to keep so that every parameter has a finite, identified estimate,
+    in one pass of two rules:
+      1. drop units with fewer than min_scores scores (a unit with one score fits it exactly and
+         carries no information about any other parameter) or with no finite theta (no_finite_estimate);
+      2. then drop benchmarks with fewer than min_units units (b and lnsigma need at least three).
+    Rule 2 can in principle leave a unit that fails rule 1 (if it loses scores on a dropped benchmark);
+    rather than repeat, this raises ValueError naming such units."""
+    unit, benchmark = np.asarray(unit), np.asarray(benchmark)
+    y = np.asarray(y, dtype=float)
+    g = np.broadcast_to(np.asarray(floor, dtype=float), y.shape)
+    c = np.broadcast_to(np.asarray(ceiling, dtype=float), y.shape)
+    unb = np.zeros(y.shape, bool) if unbounded is None else np.asarray(unbounded, bool)
+    n_unit = pd.Series(unit).value_counts()
+    keep = np.isin(unit, n_unit[n_unit >= min_scores].index) & ~np.isin(unit, no_finite_estimate(y, unit, g, c, unb))
+    units_per_bench = pd.DataFrame({"u": unit[keep], "b": benchmark[keep]}).groupby("b")["u"].nunique()
+    keep &= np.isin(benchmark, units_per_bench[units_per_bench >= min_units].index)
+    n_left = pd.Series(unit[keep]).value_counts()
+    still = sorted(set(n_left.index[n_left < min_scores]) |
+                   set(no_finite_estimate(y[keep], unit[keep], g[keep], c[keep], unb[keep])))
+    if still:
+        raise ValueError(f"after dropping benchmarks with fewer than {min_units} units, these units fail rule 1: "
+                         f"{still[:10]}{' ...' if len(still) > 10 else ''}")
+    return keep
 
 
 class FracLogit:
@@ -252,18 +303,67 @@ class FracLogit:
             S = S / np.sqrt(1.0 - self.leverage(p))[:, None]
         return self._accumulate(S[:, :, None] * S[:, None, :])
 
+    def _hat_pieces(self, p):
+        """d_i = d eta_i/d(theta, b, lnsigma) padded to 4 columns, a_i = -l2E_i (the weight of score i in
+        the expected information), and the inverse of that information padded with a zero row and
+        column for the scratch column and lnomega (excluded, as in HetFracLogit)."""
+        e, sigma, _, _, l2e = self._derivs(p)
+        D = np.column_stack([self._grad_eta(e, sigma), np.zeros_like(e)])
+        a = -l2e
+        I = self._accumulate(a[:, None, None] * D[:, :, None] * D[:, None, :])
+        k = self.k - self.k_omega
+        Ipad = np.zeros((self.k + 1, self.k + 1))
+        Ipad[:k, :k] = sym_inv(I[:k, :k])
+        return D, a, Ipad
+
     def leverage(self, p):
         """Diagonal of the hat matrix, h_i = -l2E_i d_i' I^-1 d_i, with d_i = d eta_i/d(theta, b,
         lnsigma) and I the expected information of those parameters (lnomega excluded, as in
         HetFracLogit). The h_i sum to the number of theta, b and lnsigma parameters."""
-        e, sigma, _, _, l2e = self._derivs(p)
-        D = np.column_stack([self._grad_eta(e, sigma), np.zeros_like(e)])
-        I = self._accumulate(-l2e[:, None, None] * D[:, :, None] * D[:, None, :])
-        k = self.k - self.k_omega
-        Ipad = np.zeros((self.k + 1, self.k + 1))
-        Ipad[:k, :k] = sym_inv(I[:k, :k])
+        D, a, Ipad = self._hat_pieces(p)
         sub = Ipad[self.cols[:, :, None], self.cols[:, None, :]]
-        return -l2e * np.einsum("na,nab,nb->n", D, sub, D)
+        return a * np.einsum("na,nab,nb->n", D, sub, D)
+
+    def cluster_meat(self, p, clusters, cr2=False):
+        """sum_g S_g S_g' over clusters (CR0), or with each cluster's working residuals adjusted by
+        (I - H_gg)^(-1/2) first (CR2). Score i is x_i u_i with x_i = sqrt(a_i) d_i and u_i = s_i/x_i its
+        working residual, so the adjustment rescales the u's of a cluster jointly; lnomega's score is
+        adjusted by the same matrix. H_gg[i, j] = sqrt(a_i a_j) d_i' I^-1 d_j. Directions in which
+        I - H_gg is singular (a version whose only score is in the cluster, fitted exactly) get zero
+        weight, the generalized inverse of Bell and McCaffrey."""
+        codes = pd.factorize(np.asarray(clusters))[0]
+        if codes.shape[0] != self.y.size or (codes < 0).any():
+            raise ValueError("clusters must give one non-missing label per score")
+        S = self.score_obs(p)
+        if cr2:
+            D, a, Ipad = self._hat_pieces(p)
+            sub = Ipad[self.cols[:, :, None], self.cols[:, None, :]]
+            h = a * np.einsum("na,nab,nb->n", D, sub, D)
+            size = np.bincount(codes)[codes]
+            one = size == 1                       # one-score clusters: HC2's 1/sqrt(1 - h)
+            with np.errstate(divide="ignore", invalid="ignore"):
+                S[one] *= np.where(1.0 - h[one] > 1e-10, 1.0 / np.sqrt(1.0 - h[one]), 0.0)[:, None]
+            multi = np.flatnonzero(~one)
+            order = multi[np.argsort(codes[multi], kind="stable")]
+            bounds = np.flatnonzero(np.diff(codes[order])) + 1
+            for rows in (np.split(order, bounds) if order.size else []):
+                # H_gg from the padded inverse, block by block between the rows' parameter columns
+                Dg, sa = D[rows], np.sqrt(np.maximum(a[rows], 0.0))
+                Hg = np.array([[Dg[i] @ Ipad[np.ix_(self.cols[r], self.cols[c])] @ Dg[j]
+                                for j, c in enumerate(rows)] for i, r in enumerate(rows)]) * np.outer(sa, sa)
+                lam, Q = np.linalg.eigh(np.eye(rows.size) - (Hg + Hg.T) / 2)
+                inv_sqrt = np.where(lam > 1e-10, 1.0 / np.sqrt(np.clip(lam, 1e-300, None)), 0.0)
+                A = (Q * inv_sqrt) @ Q.T
+                # eta columns: x_i (A u)_i with x_i = sqrt(a_i) d_i, u_i = l1_i / sqrt(a_i)
+                with np.errstate(divide="ignore", invalid="ignore"):
+                    u = np.where(sa > 0, S[rows, 0] / (sa * Dg[:, 0]), 0.0)   # l1 / sqrt(a), from the theta column
+                S[rows, :3] = (sa * (A @ u))[:, None] * Dg[:, :3]
+                S[rows, 3] = A @ S[rows, 3]
+        K = self.k + 1
+        Sg = np.zeros((codes.max() + 1, K))
+        np.add.at(Sg, (np.repeat(codes, 4), self.cols.ravel()), S.ravel())
+        Sg = Sg[:, : self.k]
+        return Sg.T @ Sg
 
     # ------------------------------------------------------------------ start and fit
     def start(self):
@@ -298,7 +398,12 @@ class FracLogit:
             p0.append([np.log(np.sqrt(np.mean(resid ** 2)))])
         return np.concatenate(p0)
 
-    def fit(self, start=None, maxiter=1000, gtol=1e-8, cov_type="HC0"):
+    def fit(self, start=None, maxiter=1000, gtol=1e-8, cov_type="HC0", clusters=None, method="trust-krylov"):
+        """cov_type: "HC0" (default), "HC2", "CR0" or "CR2" (both need `clusters`, one label per score),
+        or "nonrobust". method: a SciPy trust-region method using the exact Hessian. "trust-krylov"
+        (default) solves each step iteratively (Lanczos) instead of factoring the k x k Hessian, about 3x
+        faster than "trust-exact" on the version-level data, to the same optimum (parameters within 2e-6);
+        "trust-exact" is kept as a cross-check."""
         t0 = time.perf_counter()
         if start is None:
             p0 = self.start()
@@ -306,13 +411,36 @@ class FracLogit:
             p0 = start.reindex(self.names).fillna(pd.Series(self.start(), index=self.names)).values
         else:
             p0 = np.asarray(start, dtype=float)
+        if method not in ("trust-krylov", "trust-exact"):
+            raise ValueError(f"method must be trust-krylov or trust-exact, not {method}")
         r = minimize(self.negll, p0, jac=self.grad, hess=lambda p: -self.hessian_ll(p),
-                     method="trust-exact", options={"maxiter": maxiter, "gtol": gtol})
-        Hinv = sym_inv(r.hess)      # r.hess: Hessian of the negative quasi-log-likelihood at r.x, from minimize
-        if cov_type not in ("HC0", "HC2", "nonrobust"):
-            raise ValueError(f"cov_type must be HC0, HC2 or nonrobust, not {cov_type}")
-        V = Hinv if cov_type == "nonrobust" else Hinv @ self.meat(r.x, hc2=cov_type == "HC2") @ Hinv
-        return FracLogitResult(self, r, V, time.perf_counter() - t0)
+                     method=method, options={"maxiter": maxiter, "gtol": gtol})
+        r.hess = -self.hessian_ll(r.x)      # Hessian of the negative quasi-log-likelihood at the optimum
+        try:
+            Hinv = sym_inv(r.hess)
+        except np.linalg.LinAlgError:
+            lam, Q = np.linalg.eigh(r.hess)
+            worst = pd.Series(np.abs(Q[:, 0]), index=self.names).nlargest(5)
+            raise np.linalg.LinAlgError(
+                f"Hessian not positive definite at the optimum (smallest eigenvalue {lam[0]:.2e}); the parameters "
+                f"loading most on that direction: {', '.join(worst.index)}. Units with no finite theta "
+                f"(see no_finite_estimate) or benchmarks with too few units are the usual causes.") from None
+        V = self.covariance(r.x, Hinv, cov_type, clusters)
+        res = FracLogitResult(self, r, V, time.perf_counter() - t0)
+        res.cov_type, res.Hinv = cov_type, Hinv
+        return res
+
+    def covariance(self, p, Hinv, cov_type="HC0", clusters=None):
+        """Covariance of the estimates at p, given Hinv, the inverse of the negative Hessian."""
+        if cov_type == "nonrobust":
+            return Hinv
+        if cov_type in ("HC0", "HC2"):
+            return Hinv @ self.meat(p, hc2=cov_type == "HC2") @ Hinv
+        if cov_type in ("CR0", "CR2"):
+            if clusters is None:
+                raise ValueError(f'cov_type="{cov_type}" requires clusters')
+            return Hinv @ self.cluster_meat(p, clusters, cr2=cov_type == "CR2") @ Hinv
+        raise ValueError(f"cov_type must be HC0, HC2, CR0, CR2 or nonrobust, not {cov_type}")
 
 
 class FracLogitResult:
@@ -323,8 +451,11 @@ class FracLogitResult:
         self.bse = pd.Series(np.sqrt(np.diag(V)), index=model.names)
         self.llf = -r.fun
         self.nit = r.nit
-        self.converged = r.success
         self.max_grad = np.abs(r.jac).max()
+        self.message = r.message
+        # trust-exact can stop at the optimum without meeting gtol (1e-8) when rounding error keeps its
+        # model of the objective from predicting further improvement; a gradient this small is converged
+        self.converged = bool(r.success or self.max_grad < GTOL_ACCEPT)
         self.seconds = seconds
 
     def theta(self):

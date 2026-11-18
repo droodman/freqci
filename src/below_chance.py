@@ -10,6 +10,8 @@ The number of independent draws N is bracketed:
   N_lo = Q        runs fully correlated (averaging runs adds no information): conservative p
   N_hi = Q * R    runs independent: liberal p
 with Q questions and R runs from data/benchmark_counts.csv. Exact binomial tails, with k = round(score * N).
+For scores below the floor, p_lo is eci_data.floor_p, and p_lo < 0.01 is the exclusion rule
+eci_data.floor_violation applies in the estimation.
 
 Usage: python src/below_chance.py [folder with the unzipped benchmark_data.zip; default data/benchmark_data]
 Writes output/below_chance/below_chance.csv (every scored row on a floored benchmark).
@@ -21,10 +23,21 @@ import numpy as np
 import pandas as pd
 from scipy.stats import binom
 
+# Where this code is. Run as a script: __file__. Run interactively (e.g. Shift+Enter in VS Code): the Interactive
+# Window sets __vsc_ipynb_file__; the Python terminal sets neither, so src/ is looked for in the working directory,
+# in its src/, or in src/ one folder down (e.g. freqci/src from the folder above the project).
+_this = globals().get("__file__") or globals().get("__vsc_ipynb_file__")
+_cwd = Path.cwd()
+src = Path(_this).resolve().parent if _this else next(
+    (p for p in [_cwd, _cwd / "src", *sorted(_cwd.glob("*/src"))] if (p / "eci_data.py").exists()), None)
+if src is None:
+    raise FileNotFoundError(f"cannot find this project's src/ from {_cwd}; change to the project folder first")
+here = src.parent   # project root: data/ and output/
+if str(src) not in sys.path:
+    sys.path.insert(0, str(src))   # so the local modules (eci_data, fraclogit, ...) import however this is run
+
 import eci_data
 
-src = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd() / "src"   # this code
-here = src.parent   # project root: data/ and output/
 outdir = here / "output" / "below_chance"   # tables and arrays this script writes
 outdir.mkdir(parents=True, exist_ok=True)
 raw_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else eci_data.DATA / "benchmark_data"

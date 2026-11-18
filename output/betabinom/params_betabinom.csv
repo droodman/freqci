@@ -1,455 +1,429 @@
 ,estimate
-model_Amazon Nova Pro,0.6660830129100198
-model_Baichuan 2-7B,-0.7885212589229138
-model_Baichuan1-7B,-1.3670087158740334
-model_Baichuan2-13B,-0.4434928601276391
-model_Cerebras-GPT-13B,-2.2792780201690923
-model_Claude 2,0.43796394294555085
-model_Claude 2.1,0.4218753103118014
-model_Claude 3 Haiku,0.39911175809427346
-model_Claude 3 Opus,0.8243735822104072
-model_Claude 3 Sonnet,0.5179792849469824
-model_Claude 3.5 Haiku,0.821744694737471
-model_Claude 3.5 Sonnet (October 2024),1.1655042065798595
-model_Claude 3.7 Sonnet,1.5690671241165468
-model_Claude Fable 5,2.5658351735615517
-model_Claude Fable 5.1,2.675130598113013
-model_Claude Haiku 4.5,1.672338045613367
-model_Claude Instant,0.43551235545081535
-model_Claude Opus 4,1.6615783948007206
-model_Claude Opus 4.1,1.7452434952072304
-model_Claude Opus 4.5,2.048135663886802
-model_Claude Opus 4.6,2.2653326828728066
-model_Claude Opus 4.7,2.313377255845022
-model_Claude Opus 4.8,2.401594408745107
-model_Claude Opus 5,2.6060677755805157
-model_Claude Opus 5.5,2.7829681410803353
-model_Claude Sonnet 4,1.610967993714012
-model_Claude Sonnet 4.5,1.8690649778481185
-model_Claude Sonnet 4.6,2.102697771981021
-model_Claude Sonnet 5,2.2775177879136717
-model_Claude Sonnet 5.5,2.701132498639414
-model_CodeQwen1.5-7B,-1.0727900724031139
-model_Command R+,0.3338184701273635
-model_DeepSeek Coder 1.3B,-2.4857023107036245
-model_DeepSeek Coder 33B,-1.0708985700481668
-model_DeepSeek Coder 6.7B,-1.395060738023811
-model_DeepSeek LLM 67B,0.14995465554033832
-model_DeepSeek V4 Flash 0731,2.191226183878894
-model_DeepSeek V4 Pro 0813,2.254644456885168
-model_DeepSeek V4.1 Flash,2.1779993555899333
-model_DeepSeek-Coder-V2-Lite-Base,-0.194525459532943
-model_DeepSeek-R1,1.4691362233700718
-model_DeepSeek-R1 (May 2025),1.5635062661365162
-model_DeepSeek-R1-Distill-Qwen-14B,1.2391979093051868
-model_DeepSeek-R1-Distill-Qwen-32B,1.3523224073384097
-"model_DeepSeek-V2 (MoE-236B, May 2024)",0.6417435847355412
-model_DeepSeek-V3,1.108664232791135
-model_DeepSeek-V3 (Mar 2025),1.281414004399379
-model_DeepSeek-V3.1,1.567224348405148
-model_DeepSeek-V3.2,1.8264151511716127
-model_DeepSeek-V3.2-Exp,1.7398284501880836
-model_DeepSeek-V4-Flash,1.8436505837069885
-model_DeepSeek-V4-Pro,1.9995770971071694
-model_Dolly 2.0-12b,-1.9013839013580465
-model_Falcon 2 11B,-0.25559749036421675
-model_Falcon-180B,0.09237725381281223
-model_Falcon-40B,-0.6333309886250659
-model_Falcon-7B,-1.3719841705246694
-model_GLM-4.7,1.6749040417215788
-model_GLM-5,1.8293444779835792
-model_GLM-5.1,2.0029122177280354
-model_GLM-5.2,2.1018023120475546
-model_GLM-5.3,2.267160769735091
-model_GLM-5.3-Flash,2.0879150349784723
-model_GPT-3.5 Turbo (Jan 2024),0.29356435601860276
-model_GPT-3.5 Turbo (Jun 2023),0.0340817634050224
-model_GPT-3.5 Turbo (Nov 2023),0.3951988132837023
-model_GPT-4 (Jun 2023),0.6007877699402756
-model_GPT-4 (Mar 2023),0.7292677585557512
-model_GPT-4 Turbo (Apr 2024),0.8436333241448022
-model_GPT-4 Turbo (Nov 2023),0.7928660550405703
-model_GPT-4.1,1.325866733979406
-model_GPT-4.1 mini,1.2798468289977032
-model_GPT-4.1 nano,0.9621288032277561
-model_GPT-4.5,1.3271685606203578
-model_GPT-4o (Aug 2024),0.8972624081909167
-model_GPT-4o (May 2024),0.9529074094480348
-model_GPT-4o (Nov 2024),0.9497827930231314
-model_GPT-4o mini,0.8089938036618703
-model_GPT-5 Pro,2.036248586644224
-model_GPT-5 mini,1.8186830075218596
-model_GPT-5 nano,1.5144480635686193
-model_GPT-5.1,2.0056105224051137
-model_GPT-5.2,2.181890911776761
-model_GPT-5.2 Pro,2.27670038199475
-model_GPT-5.3 Codex,2.2769705952602592
-model_GPT-5.4,2.342621411159475
-model_GPT-5.4 Mini,1.9612844624050296
-model_GPT-5.4 Nano,1.831271971499143
-model_GPT-5.4 Pro,2.431427186314504
-model_GPT-5.5,2.454210877290634
-model_GPT-5.5 Instant,1.7332066056612108
-model_GPT-5.5 Pro,2.541308826612474
-model_GPT-5.6 Luna,2.2973028526369195
-model_GPT-5.6 Sol,2.569239166269221
-model_GPT-5.6 Terra,2.4655446247541293
-model_GPT-6 Astra,2.7690573746739746
-model_GPT-6 Luna,2.276150749914414
-model_GPT-6 Sol,2.597093883518363
-model_GPT-6.1 Sol,2.7453388690971847
-model_Gemini 1.0 Pro,0.31919793563047627
-model_Gemini 1.5 Flash (May 2024),0.6006801801841997
-model_Gemini 1.5 Flash (Sep 2024),0.9302627935269925
-model_Gemini 1.5 Pro (May 2024),0.8653802265739239
-model_Gemini 1.5 Pro (Sept 2024),1.079133429794092
-model_Gemini 2.0 Flash (Dec 2024),1.0834026447615934
-model_Gemini 2.0 Flash (Feb 2025),1.2468687131168397
-model_Gemini 2.0 Flash Thinking (Jan 2025),1.2460259773963953
-model_Gemini 2.0 Pro,1.300819588282357
-model_Gemini 2.5 Flash (Apr 2025),1.576630410871409
-model_Gemini 2.5 Flash (Jun 2025),1.5641094716425292
-model_Gemini 2.5 Flash (May 2025),1.6076455198913095
-model_Gemini 2.5 Flash (Sep 2025),1.6155257143999038
-model_Gemini 2.5 Flash-Lite (Jun 2025),1.214154458373789
-model_Gemini 2.5 Pro (Jun 2025),1.7522914888080983
-model_Gemini 2.5 Pro (Mar 2025),1.7118963124147952
-model_Gemini 2.5 Pro (May 2025),1.5890806984650938
-model_Gemini 3 Flash,2.092097394386304
-model_Gemini 3 Pro,2.1362332965364965
-model_Gemini 3.1 Flash-Lite,1.7427878018632599
-model_Gemini 3.1 Pro,2.273208908703404
-model_Gemini 3.5 Flash,2.221861617710002
-model_Gemini 3.5 Flash-Lite,1.7973496064243082
-model_Gemini 3.6 Flash,2.221457583648783
-model_Gemini 3.7 Flash,2.362873431323417
-model_Gemini 3.8 Flash,2.3427550918814237
-model_Gemma 2 27B,0.5694467251750971
-model_Gemma 2 9B,0.4228931811763877
-model_Gemma 2B,-1.1733003662892132
-model_Gemma 3 12B,0.6368639192820251
-model_Gemma 3 27B,1.014914143369049
-model_Gemma 3 4B,0.21208880655989518
-model_Gemma 4 26B A4B,1.5974674731172134
-model_Gemma 4 31B IT,1.6803084778348292
-model_Gemma 7B,-0.11014177653851108
-model_Grok 3,1.4112674226001098
-model_Grok 4,1.8555059911238072
-model_Grok 4 Fast,1.7406592538952375
-model_Grok 4.20,2.097334174222465
-model_Grok 4.3 Beta,1.99494562827053
-model_Grok 4.5,2.2069608507732674
-model_Grok 4.6,2.3242240160328547
-model_Grok 4.7,2.177584300820368
-model_Grok-2 (Dec 2024),1.0243483893621146
-model_Grok-3 mini,1.525751938146746
-model_INTELLECT-1,-0.8579239501450193
-model_Inkling,1.9417350040943335
-model_Inkling-Small,2.0347437347331345
-model_Kimi K2 (Jul 2025),1.616496212716598
-model_Kimi K2 Thinking,1.8230878688062124
-model_Kimi K2.5,1.9305339118048157
-model_Kimi K2.6,2.062799064168317
-model_Kimi K2.7 Code,2.0446734912869458
-model_Kimi K3,2.340404358152583
-model_LLaMA-13B,-0.8365197646795152
-model_LLaMA-33B,-0.35475305662277534
-model_LLaMA-65B,-0.12360887662734578
-model_LLaMA-7B,-1.201953962624114
-model_Llama 2-13B,-0.3048078609937464
-model_Llama 2-34B,-0.4652629142020247
-model_Llama 2-70B,0.08452324321023211
-model_Llama 2-7B,-0.8863434170150215
-model_Llama 3-70B,0.6157929256536548
-model_Llama 3-8B,0.24016979798512872
-model_Llama 3.1-405B,0.9175058976258912
-model_Llama 3.1-70B,0.7817171932735782
-model_Llama 3.1-8B,0.29027568553027533
-model_Llama 3.2 1B,-0.06070865974519607
-model_Llama 3.2 90B,0.7363158745833869
-model_Llama 3.3 70B,0.8616424589612803
-model_Llama 4 Maverick,1.1347225620356884
-model_Llama 4 Scout,0.9441479650825096
-model_MPT-30B,-0.8103195437300857
-model_MPT-7B,-1.3174438440180674
-model_Magistral Small 1.0,1.1510024231050806
-model_Magistral Small 1.2,1.0332308169647728
-model_MiniMax-M2.5,1.8339755489938032
-model_MiniMax-M2.7,1.8413024788926646
-model_MiniMax-M3,1.8805619670511793
-model_Ministral 3B,0.3575914277628587
-model_Mistral 7B v0.1,-0.11378793447731599
-model_Mistral 7B v0.3,-0.08857477887997574
-model_Mistral Large,0.5407909116967918
-model_Mistral Large 2 (Jul 2024),0.8503662614196023
-model_Mistral Large 2 (Nov 2024),0.9123636640361354
-model_Mistral Medium 3,1.2029038776921528
-model_Mistral Medium 3.5,1.5951919417980174
-model_Mistral NeMo,0.34231162596406867
-model_Mistral Small 3,0.8273390432368459
-model_Mistral Small 3.1,0.847128454632115
-model_Mistral Small 3.2,1.0491992884886208
-model_Mixtral 8x22B,0.564279732358623
-model_Mixtral 8x7B,0.3218757649206583
-model_Muse Spark,2.1368942287489765
-model_Muse Spark 1.1,2.219136582288358
-model_Muse Spark 1.2,2.229345709738766
-model_Muse Spark 1.3,2.3381786788833576
-model_Nemotron 3 Ultra,1.8577790986725289
-model_Nemotron-4 15B,-0.1953477105826103
-model_PaLM 2-L,0.27676743270215737
-model_PaLM 2-M,-0.31787808422918007
-model_PaLM 2-S,-0.46435840356492447
-model_Phi-1.5,-1.4565367126496778
-model_Phi-2,-0.21860857186511162
-model_Phi-4,1.0145828179700156
-model_QwQ-32B,1.377819515157574
-model_Qwen 3.5 Flash (hosted 35B-A3B),1.7210477269261992
-model_Qwen 3.5 Plus (hosted 397B-A17B),1.8797596624358626
-model_Qwen 3.6 35B-A3B,1.7136546034191118
-model_Qwen 3.6 Flash,1.7170102350039014
-model_Qwen 3.6 Max (Preview),1.9791459417585724
-model_Qwen 3.6 Plus,1.90175528122206
-model_Qwen 3.8 27B,1.991396135119567
-model_Qwen 3.8 Max,2.300346196026941
-model_Qwen-14B,-0.11415023208928028
-model_Qwen-1_8B,-1.767059126093436
-model_Qwen-7B,-0.5964829620025413
-model_Qwen2-72B,0.7155367380330045
-model_Qwen2.5-32B,0.900653458862401
-model_Qwen2.5-72B,0.9193178992633786
-model_Qwen2.5-7B,0.42734199723208194
-model_Qwen2.5-Coder (1.5B),-0.4999059393449421
-model_Qwen2.5-Coder (7B),0.15388091807063983
-model_Qwen2.5-Coder-0.5B,-1.198601703156614
-model_Qwen2.5-Coder-14B,0.40118025613923125
-model_Qwen2.5-Coder-32B,0.5934773770231059
-model_Qwen2.5-Coder-3B,-0.1795105698946961
-model_Qwen2.5-Max,1.0960550828263596
-model_Qwen3-14B,1.3589228493577208
-model_Qwen3-235B-A22B,1.4159456498721765
-model_Qwen3-235B-A22B-Instruct (Jul 2025),1.4385859330880508
-model_Qwen3-235B-A22B-Thinking (Jul 2025),1.6932783553749635
-model_Qwen3-30B-A3B,1.2774856145603823
-model_Qwen3-30B-A3B-Instruct (Jul 2025),1.3202339312156843
-model_Qwen3-30B-A3B-Thinking (Jul 2025),1.4563982590526838
-model_Qwen3-32B,1.3883293913891643
-model_Qwen3-8B,1.185016053223494
-model_Qwen3-Max,1.6390386807867767
-model_Qwen3.5 397B-A17B,1.8757152287772736
-model_Qwen3.5-35B-A3B,1.694068908828247
-model_Qwen3.5-9B,1.492135460998941
-model_Qwen3.6 27B,1.8552087509172956
-model_Qwen3.7 Flash,1.753042711543099
-model_Qwen3.7-Max,2.185471298495127
-model_Qwen3.7-Plus,1.8895793703055341
-model_Qwen3.8 Max (0902),2.2637661645755083
-model_RedPajama-INCITE-7B-Base,-1.8054414267880718
-model_Stable Beluga 2,0.22774520060283512
-model_StarCoder 2 15B,-0.2682943765507722
-model_StarCoder 2 3B,-1.4048827206050591
-model_StarCoder 2 7B,-1.1704981957738398
-model_XGen-7B,-1.4437498311535701
-model_Yi 6B,-0.40812313363242964
-model_Yi-34B,0.2585308251364531
-model_Yi-9B,-0.03720601398119669
-model_chatglm2-6b,-1.111582325811147
-model_gpt-oss-120b,1.551849578752104
-model_gpt-oss-20b,1.2963185200565022
-model_internlm-20b,-0.22202040186329902
-model_internlm-7b,-0.8081033782358366
-model_o1,1.5819776670400076
-model_o1-mini,1.3285626816991247
-model_o1-preview,1.2595773872367872
-model_o3,1.8546407654833266
-model_o3-mini,1.5640079917211271
-model_o3-pro,1.8677507596370468
-model_o4-mini,1.7907109740893723
-model_open_llama_7b,-1.675718927598283
-model_phi-3-medium 14B,0.5175967346641118
-model_phi-3-mini 3.8B,0.2929975840824987
-model_phi-3-small 7.4B,0.5679261173736497
-model_stablelm-tuned-alpha-7b,-4.287702028904339
-model_vicuna-13b-v1.1,-0.9673350472206608
-benchmark_ANLI,-0.9202661360805363
-benchmark_APEX-Agents,-2.308937960691992
-benchmark_ARC AI2,0.3774121969091277
-benchmark_ARC-AGI,-1.7799162856957251
-benchmark_ARC-AGI-2,-2.1885415848297884
-benchmark_Aider polyglot,-1.4370771232816568
-benchmark_BBH,-0.04443878587567761
-benchmark_Balrog,-2.194653071131328
-benchmark_CL-bench,-3.684074438686028
-benchmark_CL-bench Life,-3.3032689980886123
-benchmark_CadEval,-1.486250369832294
-benchmark_Chess Puzzles,-2.536841120651351
-benchmark_Cybench,-1.813787344611324
-benchmark_DTBench,-1.337219362282106
-benchmark_DeepResearch Bench,-2.4462256427634332
-benchmark_DeepSWE,-2.2113309093519744
-benchmark_EBR-bench,-2.614762647551932
-benchmark_ExploitBench,-2.6596321951417634
-benchmark_Fiction.LiveBench,-1.2207828521914204
-benchmark_FrontierCode,-2.585444538707369
-benchmark_FrontierMath-2025-02-28-Private,-2.0137792179454395
-benchmark_FrontierMath-Tier-4-2025-07-01-Private,-2.295331014133188
-benchmark_FrontierMath-Tier-4-v2-Private,-2.357225090229449
-benchmark_FrontierMath-Tiers-1-3-v2-Private,-2.0522661789739645
-benchmark_FrontierSWE,-2.625208805553257
-benchmark_Furniture Assembly,-2.645452521098501
-benchmark_GDPval,-2.290176192202255
-benchmark_GPQA diamond,-1.2872177288987607
-benchmark_GSM8K,0.41234624234819994
-benchmark_GSO-Bench,-2.4966471796238845
-benchmark_GeoBench,-0.41516066974406707
-benchmark_HLE,-2.572026795083797
-benchmark_HellaSwag,1.908908445817342
-benchmark_LAMBADA,3.6590274194975145
-benchmark_LMCA,-2.066705937622765
-benchmark_Lech Mazur Writing,0.22805504832548762
-benchmark_MATH level 5,-0.876995843988456
-benchmark_METR Time Horizons,-1.3367529060201497
-benchmark_MMLU,0.10698949575418734
-benchmark_MirrorCode,-2.6400204105723906
-benchmark_Mystery Game Puzzles,-2.56438044211671
-benchmark_OSWorld,-1.8282049418909438
-benchmark_OSWorld 2.0,-2.872998246921144
-benchmark_OTIS Mock AIME 2024-2025,-1.3808287764646945
-benchmark_OpenBookQA,0.45970363605879555
-benchmark_PIQA,1.876391193274598
-benchmark_PostTrainBench,-3.1110911049331174
-benchmark_ProofBench,-2.262267704670548
-benchmark_Remote Labor Index,-3.129909662517001
-benchmark_SWE-Bench verified,-1.3187527837487338
-benchmark_ScienceQA,0.06243820826532945
-benchmark_SimpleBench,-2.078737920378054
-benchmark_SimpleQA Verified,-2.2777128752933544
-benchmark_Surface Evolver Bench,-1.9731358835042172
-benchmark_Terminal Bench,-1.95566842979521
-benchmark_The Agent Company,-1.8201936262769802
-benchmark_TriviaQA,3.9997266911996774
-benchmark_VPCT,-2.040012272081302
-benchmark_WeirdML,-1.781525666970544
-benchmark_Winogrande,0.08845774609313817
-lnsigma_benchmark_ANLI,-0.2438447235460086
-lnsigma_benchmark_APEX-Agents,-0.6948469030963615
-lnsigma_benchmark_ARC AI2,-0.3475859107148248
-lnsigma_benchmark_ARC-AGI,-1.5377447600116538
-lnsigma_benchmark_ARC-AGI-2,-1.7414072478479425
-lnsigma_benchmark_Aider polyglot,-1.1538812353006498
-lnsigma_benchmark_BBH,-0.4952533167118834
-lnsigma_benchmark_Balrog,-0.03136731923726314
-lnsigma_benchmark_CL-bench,0.14344199670776964
-lnsigma_benchmark_CL-bench Life,-0.3787676167242454
-lnsigma_benchmark_CadEval,-0.5935946860298037
-lnsigma_benchmark_Chess Puzzles,-0.9566903931980284
-lnsigma_benchmark_Cybench,-1.0618006103024917
-lnsigma_benchmark_DTBench,-0.7315338262019611
-lnsigma_benchmark_DeepResearch Bench,1.1401001622075684
-lnsigma_benchmark_DeepSWE,-0.903853452670981
-lnsigma_benchmark_EBR-bench,-1.4615746853971419
-lnsigma_benchmark_ExploitBench,-0.7890438399548582
-lnsigma_benchmark_Fiction.LiveBench,-0.893021983388724
-lnsigma_benchmark_FrontierCode,-0.7286409972593264
-lnsigma_benchmark_FrontierMath-2025-02-28-Private,-1.5669433176406458
-lnsigma_benchmark_FrontierMath-Tier-4-2025-07-01-Private,-1.8612869258802909
-lnsigma_benchmark_FrontierMath-Tier-4-v2-Private,-1.7807239796311707
-lnsigma_benchmark_FrontierMath-Tiers-1-3-v2-Private,-1.2713060734545785
-lnsigma_benchmark_FrontierSWE,-1.3372907665583702
-lnsigma_benchmark_Furniture Assembly,-2.058004301403371
-lnsigma_benchmark_GDPval,-0.487556886591431
-lnsigma_benchmark_GPQA diamond,-0.8136884182086537
-lnsigma_benchmark_GSM8K,-0.5215220527269829
-lnsigma_benchmark_GSO-Bench,-1.2509576000713596
-lnsigma_benchmark_GeoBench,0.3803111968874859
-lnsigma_benchmark_HLE,-0.9139861272632185
-lnsigma_benchmark_HellaSwag,0.6412763280950043
-lnsigma_benchmark_LAMBADA,1.1548464358438708
-lnsigma_benchmark_LMCA,-0.4548770394030303
-lnsigma_benchmark_Lech Mazur Writing,0.31703401487344246
-lnsigma_benchmark_MATH level 5,-1.2920930283300163
-lnsigma_benchmark_METR Time Horizons,-0.2094092953196975
-lnsigma_benchmark_MMLU,-0.21016371983065849
-lnsigma_benchmark_MirrorCode,-1.6081114293668965
-lnsigma_benchmark_Mystery Game Puzzles,-1.38749971008238
-lnsigma_benchmark_OSWorld,-1.0027557980792072
-lnsigma_benchmark_OSWorld 2.0,-1.1627334245856222
-lnsigma_benchmark_OTIS Mock AIME 2024-2025,-1.3605135682184968
-lnsigma_benchmark_OpenBookQA,-0.23966709498744243
-lnsigma_benchmark_PIQA,1.1396154600482258
-lnsigma_benchmark_PostTrainBench,-0.14109478271850204
-lnsigma_benchmark_ProofBench,-1.8153121343291376
-lnsigma_benchmark_Remote Labor Index,-1.2469454847003099
-lnsigma_benchmark_SWE-Bench verified,-0.3366373312150943
-lnsigma_benchmark_ScienceQA,-0.4053946887376032
-lnsigma_benchmark_SimpleBench,-0.6512081022299017
-lnsigma_benchmark_SimpleQA Verified,-0.4721828901070216
-lnsigma_benchmark_Surface Evolver Bench,-1.1340132396354428
-lnsigma_benchmark_Terminal Bench,-1.2993968432556895
-lnsigma_benchmark_The Agent Company,-1.093207127700506
-lnsigma_benchmark_TriviaQA,1.242137329952377
-lnsigma_benchmark_VPCT,-1.8522450331845257
-lnsigma_benchmark_WeirdML,-0.5187709512945592
-lnsigma_benchmark_Winogrande,0.2849299917075614
-lnphi_benchmark_ANLI,5.686990585802428
-lnphi_benchmark_APEX-Agents,3.561022226880601
-lnphi_benchmark_ARC AI2,3.17082456993404
-lnphi_benchmark_ARC-AGI,4.94991590446317
-lnphi_benchmark_ARC-AGI-2,3.684736739904796
-lnphi_benchmark_Aider polyglot,3.0261969855877306
-lnphi_benchmark_BBH,5.375482199753071
-lnphi_benchmark_Balrog,5.101276029135991
-lnphi_benchmark_CL-bench,5.08041137969856
-lnphi_benchmark_CL-bench Life,5.30916724456591
-lnphi_benchmark_CadEval,4.30521815377257
-lnphi_benchmark_Chess Puzzles,3.75163538435892
-lnphi_benchmark_Cybench,3.3212726509871144
-lnphi_benchmark_DTBench,4.94999487017841
-lnphi_benchmark_DeepResearch Bench,5.075500602807896
-lnphi_benchmark_DeepSWE,2.837830062920414
-lnphi_benchmark_EBR-bench,3.7219469137958523
-lnphi_benchmark_ExploitBench,4.7280880428886185
-lnphi_benchmark_Fiction.LiveBench,2.661774628522018
-lnphi_benchmark_FrontierCode,4.804143442191449
-lnphi_benchmark_FrontierMath-2025-02-28-Private,5.236883853215623
-lnphi_benchmark_FrontierMath-Tier-4-2025-07-01-Private,4.792782761795868
-lnphi_benchmark_FrontierMath-Tier-4-v2-Private,3.995137606344358
-lnphi_benchmark_FrontierMath-Tiers-1-3-v2-Private,4.398083866118236
-lnphi_benchmark_FrontierSWE,4.706619529106813
-lnphi_benchmark_Furniture Assembly,5.052301494713442
-lnphi_benchmark_GDPval,4.019812183606452
-lnphi_benchmark_GPQA diamond,4.822393385419501
-lnphi_benchmark_GSM8K,3.2294069703463837
-lnphi_benchmark_GSO-Bench,4.262015489082153
-lnphi_benchmark_GeoBench,2.7119804328342996
-lnphi_benchmark_HLE,4.229278702986432
-lnphi_benchmark_HellaSwag,3.469568145881322
-lnphi_benchmark_LAMBADA,4.38546719252128
-lnphi_benchmark_LMCA,4.7423476849402215
-lnphi_benchmark_Lech Mazur Writing,4.22249655724593
-lnphi_benchmark_MATH level 5,4.043200884439654
-lnphi_benchmark_METR Time Horizons,6.080279845096399
-lnphi_benchmark_MMLU,4.909553155093233
-lnphi_benchmark_MirrorCode,3.0892059982279245
-lnphi_benchmark_Mystery Game Puzzles,4.1974650395799875
-lnphi_benchmark_OSWorld,3.170052205833258
-lnphi_benchmark_OSWorld 2.0,4.964617324469665
-lnphi_benchmark_OTIS Mock AIME 2024-2025,3.2908059377527725
-lnphi_benchmark_OpenBookQA,3.7567309924997385
-lnphi_benchmark_PIQA,5.976931789319473
-lnphi_benchmark_PostTrainBench,4.883477037935934
-lnphi_benchmark_ProofBench,2.70383525805373
-lnphi_benchmark_Remote Labor Index,5.459934952935187
-lnphi_benchmark_SWE-Bench verified,4.776621304756672
-lnphi_benchmark_ScienceQA,5.637540987171399
-lnphi_benchmark_SimpleBench,3.5381235758450456
-lnphi_benchmark_SimpleQA Verified,2.897696307193298
-lnphi_benchmark_Surface Evolver Bench,3.1390150242720476
-lnphi_benchmark_Terminal Bench,4.18717718093788
-lnphi_benchmark_The Agent Company,4.360541463805563
-lnphi_benchmark_TriviaQA,3.165766563270431
-lnphi_benchmark_VPCT,3.6493220338829984
-lnphi_benchmark_WeirdML,5.184669927328788
-lnphi_benchmark_Winogrande,4.203399291139291
-lnphi_mu,4.244099475919137
-lnphi_lntau,-0.11415931142185007
+model_Baichuan 2-7B,-0.9691942984093815
+model_Baichuan2-13B,-0.5988108340453366
+model_Beam 1.0,2.031513021560325
+model_Cerebras-GPT-13B,-2.6736029888110995
+model_Claude 2,0.4062264490078552
+model_Claude 3 Haiku,0.4077675137630863
+model_Claude 3 Opus,0.8116397461200743
+model_Claude 3 Sonnet,0.500778884084265
+model_Claude 3.5 Haiku,0.7555918037666213
+model_Claude 3.5 Sonnet (October 2024),1.1503205146402837
+model_Claude 3.7 Sonnet,1.5581280251642702
+model_Claude Fable 5,2.6890609072959184
+model_Claude Fable 5.1,2.8248261023236667
+model_Claude Fable 5.2,3.1638339159394535
+model_Claude Haiku 4.5,1.6312684643076032
+model_Claude Haiku 5.5,2.462083897308042
+model_Claude Instant,0.34704527815347
+model_Claude Opus 4,1.6348108171020643
+model_Claude Opus 4.1,1.7138307910027835
+model_Claude Opus 4.5,2.057433124517945
+model_Claude Opus 4.6,2.306864528974609
+model_Claude Opus 4.7,2.351409973910309
+model_Claude Opus 4.8,2.465699046562991
+model_Claude Opus 5,2.7114021894348728
+model_Claude Opus 5.5,2.926563252584637
+model_Claude Sonnet 4,1.6005399694263611
+model_Claude Sonnet 4.5,1.8621885364469435
+model_Claude Sonnet 4.6,2.1199677812303768
+model_Claude Sonnet 5,2.325774148417269
+model_Claude Sonnet 5.5,2.8012049440146
+model_CodeQwen1.5-7B,-1.3171375583036928
+model_DeepSeek Coder 33B,-1.3197829381104356
+model_DeepSeek Coder 6.7B,-1.6683778500120372
+model_DeepSeek V4 Flash 0731,2.217315463078973
+model_DeepSeek V4 Pro 0813,2.2887455959631895
+model_DeepSeek V4.1 Flash,2.3310514792907324
+model_DeepSeek V4.1 Flash 1017,2.4479944987520033
+model_DeepSeek-Coder-V2-Lite-Base,-0.3385722666312835
+model_DeepSeek-R1,1.4379228630742409
+model_DeepSeek-R1 (May 2025),1.5415324432847044
+"model_DeepSeek-V2 (MoE-236B, May 2024)",0.5888543512325888
+model_DeepSeek-V3,1.0996330061170274
+model_DeepSeek-V3 (Mar 2025),1.2776238181791595
+model_DeepSeek-V3.1,1.5598542653429273
+model_DeepSeek-V3.2,1.8157835911876654
+model_DeepSeek-V3.2-Exp,1.720443424421435
+model_DeepSeek-V4-Flash,1.851832417905989
+model_DeepSeek-V4-Pro,2.0088979521555315
+model_Dolly 2.0-12b,-2.2618964876077343
+model_Falcon 2 11B,-0.40626927941967167
+model_Falcon-180B,-0.0044592057673395625
+model_Falcon-40B,-0.7977074908622969
+model_Falcon-7B,-1.6337836870126912
+model_GLM-4.7,1.6735301020180615
+model_GLM-5,1.829927150131555
+model_GLM-5.1,2.010817737943447
+model_GLM-5.2,2.135001791105673
+model_GLM-5.3,2.31814500351498
+model_GLM-5.3-Flash,2.1819956248987897
+model_GPT-3.5 Turbo (Jan 2024),0.1857563730551223
+model_GPT-3.5 Turbo (Jun 2023),-0.07183495089429458
+model_GPT-3.5 Turbo (Nov 2023),0.29984222385590015
+model_GPT-4 (Jun 2023),0.5364384012536406
+model_GPT-4 (Mar 2023),0.6630152848869656
+model_GPT-4 Turbo (Apr 2024),0.8096914518382855
+model_GPT-4 Turbo (Nov 2023),0.7490875917921684
+model_GPT-4.1,1.31270643144664
+model_GPT-4.1 mini,1.243048861533848
+model_GPT-4.1 nano,0.891963997766901
+model_GPT-4.5,1.320593355441638
+model_GPT-4o (Aug 2024),0.8848369433335258
+model_GPT-4o (May 2024),0.9211618421401724
+model_GPT-4o (Nov 2024),0.9182148198632245
+model_GPT-4o mini,0.7210893534689571
+model_GPT-5 Pro,2.054677114682308
+model_GPT-5 mini,1.7935390975248036
+model_GPT-5 nano,1.4612733265924378
+model_GPT-5.1,2.023496421104201
+model_GPT-5.2,2.211823077560703
+model_GPT-5.2 Pro,2.3441859112924357
+model_GPT-5.4,2.392008182105902
+model_GPT-5.4 Mini,1.9614983537369648
+model_GPT-5.4 Nano,1.8184730399052644
+model_GPT-5.4 Pro,2.4961085374372565
+model_GPT-5.5,2.5175373196675896
+model_GPT-5.5 Pro,2.622510946574535
+model_GPT-5.6 Luna,2.316191382728075
+model_GPT-5.6 Sol,2.652395553954157
+model_GPT-5.6 Terra,2.5107601004934113
+model_GPT-6 Astra,2.9473883078662833
+model_GPT-6 Luna,2.3073978878873156
+model_GPT-6 Sol,2.679291878831945
+model_GPT-6.1 Sol,2.896281237136997
+model_GPT-6.1 Terra,2.8937115328416008
+model_GPT-6.2 Astra,3.215833545955174
+model_Gemini 1.5 Flash (May 2024),0.5713470604504159
+model_Gemini 1.5 Flash (Sep 2024),0.8675996034065241
+model_Gemini 1.5 Pro (May 2024),0.8402842831094892
+model_Gemini 1.5 Pro (Sept 2024),1.0526341332814675
+model_Gemini 2.0 Flash (Feb 2025),1.2228263303800733
+model_Gemini 2.0 Flash Thinking (Jan 2025),1.177804155640374
+model_Gemini 2.0 Pro,1.2812316513939148
+model_Gemini 2.5 Flash (Apr 2025),1.5483487108559348
+model_Gemini 2.5 Flash (Jun 2025),1.54769757783737
+model_Gemini 2.5 Flash (May 2025),1.5853747195153387
+model_Gemini 2.5 Flash (Sep 2025),1.6011523591294938
+model_Gemini 2.5 Flash-Lite (Jun 2025),1.1702915600372064
+model_Gemini 2.5 Pro (Jun 2025),1.7492462573573624
+model_Gemini 2.5 Pro (Mar 2025),1.706517927684157
+model_Gemini 2.5 Pro (May 2025),1.4976391055392075
+model_Gemini 3 Flash,2.1066668796489068
+model_Gemini 3 Pro,2.1546132496718875
+model_Gemini 3.1 Flash-Lite,1.7421946978579743
+model_Gemini 3.1 Pro,2.309311254959819
+model_Gemini 3.5 Flash,2.259429374032808
+model_Gemini 3.5 Flash-Lite,1.7868919193981572
+model_Gemini 3.6 Flash,2.252832426592833
+model_Gemini 3.7 Flash,2.4249810955837474
+model_Gemini 3.8 Flash,2.429513769412894
+model_Gemini 4 Argon,2.812423283574386
+model_Gemini 4 Carbon,2.9768357769025537
+model_Gemma 2 27B,0.5027166864464603
+model_Gemma 2 9B,0.30469301300718515
+model_Gemma 2B,-1.4110725503495187
+model_Gemma 3 27B,0.9318443567936779
+model_Gemma 4 26B A4B,1.5598633044864292
+model_Gemma 4 31B IT,1.6687004614245724
+model_Gemma 7B,-0.2255338207937681
+model_Grok 3,1.4066291835837814
+model_Grok 4,1.8512641899989486
+model_Grok 4 Fast,1.725305633077662
+model_Grok 4.20,2.107628323069407
+model_Grok 4.3 Beta,1.994019785041871
+model_Grok 4.5,2.234602400711467
+model_Grok 4.6,2.362344665570189
+model_Grok 4.7,2.2886634592894186
+model_Grok-2 (Dec 2024),1.0103105806960382
+model_Grok-3 mini,1.5099186476539335
+model_INTELLECT-1,-1.0508476811041205
+model_Inkling,1.9353325064832598
+model_Inkling-Small,2.045336564161328
+model_Kimi K2 (Jul 2025),1.5826522616823213
+model_Kimi K2 Thinking,1.8089566228199676
+model_Kimi K2.5,1.9326668900275483
+model_Kimi K2.6,2.0709296801028687
+model_Kimi K2.7 Code,2.046618518138291
+model_Kimi K3,2.3940601744550394
+model_Kimi K3.1 Pro,2.5541172993219403
+model_LLaMA-13B,-1.0470638043872436
+model_LLaMA-33B,-0.5042341423997493
+model_LLaMA-65B,-0.2523145177669203
+model_LLaMA-7B,-1.4466574470422682
+model_Llama 2-13B,-0.46286350408374843
+model_Llama 2-34B,-0.6111018923177092
+model_Llama 2-70B,-0.028697600655348137
+model_Llama 2-7B,-1.1265806464063022
+model_Llama 3-70B,0.5973607596031654
+model_Llama 3-8B,0.15981624398970065
+model_Llama 3.1-405B,0.9067591577280246
+model_Llama 3.1-70B,0.7584378797005638
+model_Llama 3.1-8B,0.0942225155083248
+model_Llama 3.2 90B,0.6874979541857954
+model_Llama 3.3 70B,0.8437994534397841
+model_Llama 4 Maverick,1.1405324554466867
+model_Llama 4 Scout,0.9092571384614562
+model_MPT-30B,-1.008784424437504
+model_MPT-7B,-1.597421974810421
+model_MiniMax-M3,1.9039172217212244
+model_Mistral 7B v0.1,-0.24035920142929076
+model_Mistral Large,0.4970807291159134
+model_Mistral Large 2 (Jul 2024),0.8393104976815611
+model_Mistral Large 4,2.1829144760393344
+model_Mistral Large 4 Preview,2.10934244768017
+model_Mistral Medium 3,1.1663681238073076
+model_Mistral Medium 3.5,1.5711346916460172
+model_Mistral NeMo,0.2705216420719391
+model_Mixtral 8x22B,0.49680583979609116
+model_Mixtral 8x7B,0.24524560537897167
+model_Muse Spark,2.1196375212696412
+model_Muse Spark 1.1,2.2351656309502337
+model_Muse Spark 1.2,2.2540920500359456
+model_Muse Spark 1.3,2.3929573066926615
+model_Muse Spark Open,2.25667552471227
+model_Muse Wonder,2.571799810045797
+model_Nemotron 3 Ultra,1.8504553295390118
+model_Nemotron-4 15B,-0.33868487608713055
+model_PaLM 2-L,0.19485208546526855
+model_PaLM 2-M,-0.47374729406144106
+model_PaLM 2-S,-0.6366977046484521
+model_Phi-1.5,-1.7194032177290899
+model_Phi-2,-0.37337142359224434
+model_Phi-4,1.0092699092257533
+model_QwQ-32B,1.325739076503443
+model_Qwen 3.5 Flash (hosted 35B-A3B),1.7038650224838128
+model_Qwen 3.5 Plus (hosted 397B-A17B),1.8574943787388656
+model_Qwen 3.6 35B-A3B,1.7061195417294328
+model_Qwen 3.6 Flash,1.7030664560633593
+model_Qwen 3.6 Max (Preview),1.9698078868348972
+model_Qwen 3.6 Plus,1.932132153654853
+model_Qwen 3.8 27B,2.1276127722139413
+model_Qwen 3.8 Max,2.372521462352321
+model_Qwen-14B,-0.23395204235001746
+model_Qwen-1_8B,-2.1104907667079247
+model_Qwen-7B,-0.7932113459092701
+model_Qwen2-72B,0.6656243377234762
+model_Qwen2.5-72B,0.8814406071887683
+model_Qwen2.5-Coder (1.5B),-0.6776030013616463
+model_Qwen2.5-Coder (7B),0.03980952236275167
+model_Qwen2.5-Coder-0.5B,-1.4393475302327798
+model_Qwen2.5-Coder-14B,0.32104257931525976
+model_Qwen2.5-Coder-32B,0.5332433704162349
+model_Qwen2.5-Coder-3B,-0.33011966514385843
+model_Qwen2.5-Max,1.0758486847484705
+model_Qwen3-14B,1.3072007118864801
+model_Qwen3-235B-A22B,1.4125494799103397
+model_Qwen3-235B-A22B-Instruct (Jul 2025),1.4161841391201306
+model_Qwen3-235B-A22B-Thinking (Jul 2025),1.6779102279804343
+model_Qwen3-30B-A3B,1.2262642465235236
+model_Qwen3-30B-A3B-Instruct (Jul 2025),1.2271030706877297
+model_Qwen3-30B-A3B-Thinking (Jul 2025),1.4198576439462929
+model_Qwen3-32B,1.3455085791833925
+model_Qwen3-8B,1.1249199932092018
+model_Qwen3-Max,1.6020531793110664
+model_Qwen3.5 397B-A17B,1.8858788491714955
+model_Qwen3.5-35B-A3B,1.7123205385001097
+model_Qwen3.5-9B,1.4975088308450022
+model_Qwen3.6 27B,1.8439817133200318
+model_Qwen3.7-Max,2.2230084907326395
+model_Qwen3.7-Plus,1.8904789036725544
+model_Qwen3.8 Max (0902),2.2903026633085704
+model_RedPajama-INCITE-7B-Base,-2.156465612412296
+model_Stable Beluga 2,0.1286775269604627
+model_StarCoder 2 15B,-0.3951068844596306
+model_StarCoder 2 3B,-1.677660242941256
+model_StarCoder 2 7B,-1.4257985381858227
+model_XGen-7B,-1.7196130998195631
+model_Yi 6B,-0.5469350760034056
+model_Yi-9B,-0.13790835165249885
+model_chatglm2-6b,-1.3276320587003245
+model_gpt-oss-120b,1.5199360167450386
+model_gpt-oss-20b,1.2462250144984761
+model_internlm-20b,-0.36041360108821546
+model_internlm-7b,-0.996886384610045
+model_o1,1.565611076252655
+model_o1-mini,1.286332636804898
+model_o1-preview,1.1716908391545895
+model_o3,1.8460818290368113
+model_o3-mini,1.542687817091539
+model_o3-pro,1.8730047655091413
+model_o4-mini,1.7692271855059247
+model_open_llama_7b,-1.9985949770496767
+model_phi-3-medium 14B,0.4275040326145995
+model_phi-3-mini 3.8B,0.19378551395265925
+model_phi-3-small 7.4B,0.4932837550565935
+model_vicuna-13b-v1.1,-1.202911193971782
+benchmark_ANLI,-0.8614572120152896
+benchmark_APEX-Agents,-2.329351670786
+benchmark_ARC AI2,0.5360414905797515
+benchmark_ARC-AGI,-1.7740365565392737
+benchmark_ARC-AGI-2,-2.218749995646366
+benchmark_Aider polyglot,-1.414925654934084
+benchmark_BBH,0.0646655777800266
+benchmark_Balrog,-2.2435957837382774
+benchmark_CL-bench,-4.001075573832691
+benchmark_CL-bench Life,-3.5618218510944026
+benchmark_CadEval,-1.4679521599540362
+benchmark_Chess Puzzles,-2.570525976810143
+benchmark_Cybench,-1.805042031593516
+benchmark_DTBench,-1.3191743288097038
+benchmark_DeepResearch Bench,-2.514998096647205
+benchmark_EBR-bench,-2.6840523418574183
+benchmark_ExploitBench,-2.7519731471176256
+benchmark_Fiction.LiveBench,-1.186666875213671
+benchmark_FrontierCode,-2.684047172724511
+benchmark_FrontierMath-2025-02-28-Private,-2.011810578611465
+benchmark_FrontierMath-Tier-4-2025-07-01-Private,-2.308242289118684
+benchmark_FrontierMath-Tier-4-v2-Private,-2.423485910879276
+benchmark_FrontierMath-Tiers-1-3-v2-Private,-2.0329682403299176
+benchmark_FrontierSWE,-2.7630860987669412
+benchmark_Furniture Assembly,-2.7792731899176784
+benchmark_GDPval,-2.315350580223928
+benchmark_GPQA diamond,-1.2028843150599424
+benchmark_GSM8K,0.580607504245371
+benchmark_GSO-Bench,-2.4793163303345374
+benchmark_GeoBench,-0.08443202678366543
+benchmark_HellaSwag,2.254193594901268
+benchmark_LAMBADA,4.2011485559606045
+benchmark_LMCA,-2.0939634175437307
+benchmark_MATH level 5,-0.8381603402269564
+benchmark_METR Time Horizons,-1.310150959219746
+benchmark_MMLU,0.2401773150956986
+benchmark_MirrorCode,-2.4861879501370763
+benchmark_Mystery Game Puzzles,-2.655475082486909
+benchmark_OSWorld,-1.8258116219998546
+benchmark_OSWorld 2.0,-3.0003559005479907
+benchmark_OTIS Mock AIME 2024-2025,-1.3645999639999569
+benchmark_OpenBookQA,0.6285359628909817
+benchmark_PIQA,2.2251209160291485
+benchmark_PostTrainBench,-3.347509369351763
+benchmark_ProofBench,-2.308103572601435
+benchmark_Remote Labor Index,-3.341815434758283
+benchmark_SimpleBench,-2.0996559348301984
+benchmark_SimpleQA Verified,-2.3425120563120077
+benchmark_SpireClimb,-3.355910911017764
+benchmark_Surface Evolver Bench,-2.0207674297768783
+benchmark_Terminal Bench,-1.9660534236564102
+benchmark_The Agent Company,-1.7977520177011639
+benchmark_TriviaQA,4.468606640892978
+benchmark_VPCT,-2.050615539559979
+benchmark_WeirdML,-1.7748742254688237
+benchmark_WeirdML v3,-2.892331848875929
+benchmark_Winogrande,0.21615756646833328
+lnsigma_benchmark_ANLI,-0.18668684577398395
+lnsigma_benchmark_APEX-Agents,-0.5972869475769362
+lnsigma_benchmark_ARC AI2,-0.24195074995829388
+lnsigma_benchmark_ARC-AGI,-1.4426575427534367
+lnsigma_benchmark_ARC-AGI-2,-1.5770756866335118
+lnsigma_benchmark_Aider polyglot,-1.1538821985766523
+lnsigma_benchmark_BBH,-0.3979088756652243
+lnsigma_benchmark_Balrog,0.10734413292922892
+lnsigma_benchmark_CL-bench,0.3238100334902867
+lnsigma_benchmark_CL-bench Life,-0.18290791889762317
+lnsigma_benchmark_CadEval,-0.5866337761812215
+lnsigma_benchmark_Chess Puzzles,-0.7945049191459419
+lnsigma_benchmark_Cybench,-1.0352718199953106
+lnsigma_benchmark_DTBench,-0.685138280941813
+lnsigma_benchmark_DeepResearch Bench,1.2586457197895153
+lnsigma_benchmark_EBR-bench,-1.3564323546424788
+lnsigma_benchmark_ExploitBench,-0.6525189932195862
+lnsigma_benchmark_Fiction.LiveBench,-0.8616496549712563
+lnsigma_benchmark_FrontierCode,-0.5143240176921364
+lnsigma_benchmark_FrontierMath-2025-02-28-Private,-1.5386020255265234
+lnsigma_benchmark_FrontierMath-Tier-4-2025-07-01-Private,-1.8269916247002653
+lnsigma_benchmark_FrontierMath-Tier-4-v2-Private,-1.6183356829309494
+lnsigma_benchmark_FrontierMath-Tiers-1-3-v2-Private,-1.2244094834233692
+lnsigma_benchmark_FrontierSWE,-1.0600682727592834
+lnsigma_benchmark_Furniture Assembly,-1.7247347098386805
+lnsigma_benchmark_GDPval,-0.4212347160400485
+lnsigma_benchmark_GPQA diamond,-0.8807228280627133
+lnsigma_benchmark_GSM8K,-0.4180591685829883
+lnsigma_benchmark_GSO-Bench,-1.3152531623981263
+lnsigma_benchmark_GeoBench,0.6485023738949028
+lnsigma_benchmark_HellaSwag,0.7567896916351962
+lnsigma_benchmark_LAMBADA,1.26635166756493
+lnsigma_benchmark_LMCA,-0.3675515584277557
+lnsigma_benchmark_MATH level 5,-1.2249138538587707
+lnsigma_benchmark_METR Time Horizons,-0.16888641873304938
+lnsigma_benchmark_MMLU,-0.12349170817348307
+lnsigma_benchmark_MirrorCode,-0.9614932506106859
+lnsigma_benchmark_Mystery Game Puzzles,-1.2849464835746678
+lnsigma_benchmark_OSWorld,-0.9629514962172528
+lnsigma_benchmark_OSWorld 2.0,-1.0365155630144822
+lnsigma_benchmark_OTIS Mock AIME 2024-2025,-1.317616928224919
+lnsigma_benchmark_OpenBookQA,-0.1384242361135402
+lnsigma_benchmark_PIQA,1.2508300894698703
+lnsigma_benchmark_PostTrainBench,0.036882530282555795
+lnsigma_benchmark_ProofBench,-1.7247741884237353
+lnsigma_benchmark_Remote Labor Index,-1.0613479339034575
+lnsigma_benchmark_SimpleBench,-0.6188556629323618
+lnsigma_benchmark_SimpleQA Verified,-0.38848336901350244
+lnsigma_benchmark_SpireClimb,-1.429211173806365
+lnsigma_benchmark_Surface Evolver Bench,-1.0130311259622597
+lnsigma_benchmark_Terminal Bench,-1.2074452807705247
+lnsigma_benchmark_The Agent Company,-1.0740433037707444
+lnsigma_benchmark_TriviaQA,1.3260911888629796
+lnsigma_benchmark_VPCT,-1.7494454595737075
+lnsigma_benchmark_WeirdML,-0.47064030068853013
+lnsigma_benchmark_WeirdML v3,-1.1314058158182707
+lnsigma_benchmark_Winogrande,0.4060825592807382
+lnphi_benchmark_ANLI,5.870252646935981
+lnphi_benchmark_APEX-Agents,3.411925772973344
+lnphi_benchmark_ARC AI2,3.1233255982825296
+lnphi_benchmark_ARC-AGI,4.730264311603233
+lnphi_benchmark_ARC-AGI-2,3.408848560192779
+lnphi_benchmark_Aider polyglot,3.1261601651817132
+lnphi_benchmark_BBH,5.271725364453627
+lnphi_benchmark_Balrog,5.167452854725104
+lnphi_benchmark_CL-bench,5.29933310631915
+lnphi_benchmark_CL-bench Life,5.6598246344183805
+lnphi_benchmark_CadEval,4.295287205110048
+lnphi_benchmark_Chess Puzzles,3.4416661330198846
+lnphi_benchmark_Cybench,3.407064227727831
+lnphi_benchmark_DTBench,5.057420300790895
+lnphi_benchmark_DeepResearch Bench,5.121229691623618
+lnphi_benchmark_EBR-bench,3.5088538806735268
+lnphi_benchmark_ExploitBench,4.646677895397777
+lnphi_benchmark_Fiction.LiveBench,2.6676318309160685
+lnphi_benchmark_FrontierCode,4.453287533896114
+lnphi_benchmark_FrontierMath-2025-02-28-Private,5.228187902094218
+lnphi_benchmark_FrontierMath-Tier-4-2025-07-01-Private,4.893172830972929
+lnphi_benchmark_FrontierMath-Tier-4-v2-Private,3.9060167764201763
+lnphi_benchmark_FrontierMath-Tiers-1-3-v2-Private,4.356030544011705
+lnphi_benchmark_FrontierSWE,4.908260880235522
+lnphi_benchmark_Furniture Assembly,3.989603577426843
+lnphi_benchmark_GDPval,3.9659810688919137
+lnphi_benchmark_GPQA diamond,5.47532573477177
+lnphi_benchmark_GSM8K,3.1477523037274815
+lnphi_benchmark_GSO-Bench,3.9852693287392533
+lnphi_benchmark_GeoBench,2.6309415757985612
+lnphi_benchmark_HellaSwag,3.437052401449339
+lnphi_benchmark_LAMBADA,4.382509582172114
+lnphi_benchmark_LMCA,4.830940275014256
+lnphi_benchmark_MATH level 5,3.6597059099795444
+lnphi_benchmark_METR Time Horizons,6.075427758811313
+lnphi_benchmark_MMLU,5.01856640127035
+lnphi_benchmark_MirrorCode,2.2716419861079795
+lnphi_benchmark_Mystery Game Puzzles,3.88671203329124
+lnphi_benchmark_OSWorld,3.1292568707396082
+lnphi_benchmark_OSWorld 2.0,5.034900119059125
+lnphi_benchmark_OTIS Mock AIME 2024-2025,3.1448882330892207
+lnphi_benchmark_OpenBookQA,3.7235840167484904
+lnphi_benchmark_PIQA,5.9446119797634935
+lnphi_benchmark_PostTrainBench,5.004254665781705
+lnphi_benchmark_ProofBench,2.6898538596130086
+lnphi_benchmark_Remote Labor Index,5.539114505523904
+lnphi_benchmark_SimpleBench,3.460070592099755
+lnphi_benchmark_SimpleQA Verified,2.79087620806835
+lnphi_benchmark_SpireClimb,2.730164558214553
+lnphi_benchmark_Surface Evolver Bench,2.801994509168695
+lnphi_benchmark_Terminal Bench,4.059440700583816
+lnphi_benchmark_The Agent Company,4.3724876556595875
+lnphi_benchmark_TriviaQA,3.1526991112905756
+lnphi_benchmark_VPCT,3.6396377805508573
+lnphi_benchmark_WeirdML,5.316389261640388
+lnphi_benchmark_WeirdML v3,5.658667345130174
+lnphi_benchmark_Winogrande,4.175018552017274
+lnphi_mu,4.1769340545646845
+lnphi_lntau,0.0012406601396772567

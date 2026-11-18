@@ -28,23 +28,52 @@ in_eci, with sample markers recording steps 1-5 instead of applying them:
 The markers describe the data; they are not regressors.
 
 load() returns the in_eci rows: one row per (model, benchmark) with columns model, benchmark,
-model_version, raw (unclipped, on the 0-1 scale), floor, ceiling, performance, date (release of the
-chosen version) and benchmark_release_date. With check=True it stops unless the cells and performance
+model_version, raw (unclipped, on the 0-1 scale), floor, ceiling (Epoch's, raised to the highest raw score
+on the benchmark where that is higher; see raw_scores), ceiling_epoch (Epoch's), performance (Epoch's
+clipped chance-corrected score, with Epoch's ceiling), date (release of the chosen version) and
+benchmark_release_date. With check=True it stops unless the cells and performance
 values match eci_benchmarks.csv exactly.
 """
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.stats import binom
 
 DATA = Path(__file__).resolve().parent.parent / "data"   # project root/data; this file is in src/
 MIN_DATE = "2023-01-01"
 MIN_INFORMATIVE = 4            # benchmarks per model with performance in [LO, HI]
 LO, HI = 0.1, 0.9
+FLOOR_ALPHA = 0.01             # floor_violation(): scores this improbable for a pure guesser are dropped
+
+
+def floor_p(raw, benchmark, floor, counts_file=DATA / "benchmark_counts.csv"):
+    """One-sided p-value of each score against pure guessing at its chance floor g: P(Binomial(Q, g) <=
+    round(raw * Q)), Q the benchmark's question count from benchmark_counts.csv. Repeated runs are treated
+    as fully correlated (N = Q, not Q x runs), which gives the larger, conservative p. Scores at or above
+    the floor, on benchmarks with floor 0, or without a question count get p = 1."""
+    raw = np.asarray(raw, dtype=float)
+    g = np.broadcast_to(np.asarray(floor, dtype=float), raw.shape)
+    q = pd.Series(np.asarray(benchmark)).map(pd.read_csv(counts_file).set_index("benchmark")["questions"]).values
+    p = np.ones(raw.shape)
+    test = (raw < g) & (g > 0) & ~np.isnan(q)
+    qt = q[test].astype(int)
+    p[test] = binom.cdf(np.round(raw[test] * qt), qt, g[test])
+    return p
+
+
+def floor_violation(raw, benchmark, floor, alpha=FLOOR_ALPHA):
+    """True for scores improbably far below the chance floor (floor_p < alpha): taken to reflect a process
+    the floored model does not contain (answers not scored as guesses, distractors that attract), not
+    sampling noise around a guesser's expected score."""
+    return floor_p(raw, benchmark, floor) < alpha
 
 
 def raw_scores(raw_dir=DATA / "benchmark_data"):
-    """Every scored row of every ECI benchmark, with its model, release date, floor and ceiling."""
+    """Every scored row of every ECI benchmark, with its model, release date, floor and ceiling.
+    ceiling_epoch is Epoch's score_ceiling. A ceiling below 1 is an estimate (e.g. 0.95 for
+    FrontierMath-Tiers-1-3-v2-Private), so `ceiling` raises it to the highest raw score on the benchmark
+    (all versions and dates in the zip) where that is higher: no score can then lie above its ceiling."""
     meta = pd.read_csv(raw_dir / "benchmark_metadata.csv")
     meta = meta[meta["in_eci"]]
     versions = (pd.read_csv(raw_dir / "model_metadata.csv").dropna(subset=["model_version"])
@@ -55,21 +84,26 @@ def raw_scores(raw_dir=DATA / "benchmark_data"):
         frames.append(pd.DataFrame({
             "benchmark": b["benchmark"], "model_version": d["Model version"],
             "raw": pd.to_numeric(d[b["score_column"]], errors="coerce") * b["scale"],
-            "floor": b["random_baseline"], "ceiling": b["score_ceiling"],
+            "floor": b["random_baseline"], "ceiling_epoch": b["score_ceiling"],
             "benchmark_release_date": b["release_date"], "superseded_by": b["superseded_by"]}))
     r = pd.concat(frames, ignore_index=True).dropna(subset=["model_version", "raw"])
+    top = r.groupby("benchmark")["raw"].transform("max")
+    r["ceiling"] = np.where(r["ceiling_epoch"] < 1, np.maximum(r["ceiling_epoch"], top), r["ceiling_epoch"])
     r["model"] = r["model_version"].map(versions["model_group"])
     r["date"] = r["model_version"].map(versions["date"])
     return r.dropna(subset=["model"])
 
 
-COLUMNS = ["model", "benchmark", "model_version", "raw", "floor", "ceiling", "performance", "date", "benchmark_release_date"]
+COLUMNS = ["model", "benchmark", "model_version", "raw", "floor", "ceiling", "ceiling_epoch", "performance", "date",
+           "benchmark_release_date"]
 MARKERS = ["pre2023", "not_best", "superseded", "fails_inclusion", "in_eci"]
 
 
 def load_all(raw_dir=DATA / "benchmark_data"):
     r = raw_scores(raw_dir).reset_index(drop=True)
-    r["performance"] = ((r["raw"] - r["floor"]) / (r["ceiling"] - r["floor"])).clip(0, 1)
+    # Epoch's chance-corrected score, with Epoch's ceiling: it drives the inclusion rule and must match
+    # eci_benchmarks.csv. Floored fits use raw with `ceiling`, raised where a score exceeds ceiling_epoch.
+    r["performance"] = ((r["raw"] - r["floor"]) / (r["ceiling_epoch"] - r["floor"])).clip(0, 1)
     r["pre2023"] = pd.to_datetime(r["date"]) < MIN_DATE            # NaT compares False: undated rows are kept
     best = (r.sort_values(["raw", "date"], ascending=False, kind="stable")
             .drop_duplicates(["model", "benchmark"]).index)
@@ -104,4 +138,7 @@ if __name__ == "__main__":
     df = load()
     print(f"{len(df)} cells, {df['model'].nunique()} models, {df['benchmark'].nunique()} benchmarks: "
           f"cells and performance identical to eci_benchmarks.csv; "
-          f"raw below floor {(df['raw'] < df['floor']).sum()}, above ceiling {(df['raw'] > df['ceiling']).sum()}")
+          f"raw below floor {(df['raw'] < df['floor']).sum()}, above Epoch's ceiling {(df['raw'] > df['ceiling_epoch']).sum()}")
+    raised = a.loc[a["ceiling"] > a["ceiling_epoch"]].groupby("benchmark")[["ceiling_epoch", "ceiling"]].first()
+    if len(raised):
+        print("ceilings raised to the highest raw score:\n" + raised.to_string())

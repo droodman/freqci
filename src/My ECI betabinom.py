@@ -39,11 +39,25 @@ the scale design; it should have columns for the bounded benchmarks only.
 
 import importlib.util
 import time
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+# Where this code is. Run as a script: __file__. Run interactively (e.g. Shift+Enter in VS Code): the Interactive
+# Window sets __vsc_ipynb_file__; the Python terminal sets neither, so src/ is looked for in the working directory,
+# in its src/, or in src/ one folder down (e.g. freqci/src from the folder above the project).
+_this = globals().get("__file__") or globals().get("__vsc_ipynb_file__")
+_cwd = Path.cwd()
+src = Path(_this).resolve().parent if _this else next(
+    (p for p in [_cwd, _cwd / "src", *sorted(_cwd.glob("*/src"))] if (p / "eci_data.py").exists()), None)
+if src is None:
+    raise FileNotFoundError(f"cannot find this project's src/ from {_cwd}; change to the project folder first")
+here = src.parent   # project root: data/ and output/
+if str(src) not in sys.path:
+    sys.path.insert(0, str(src))   # so the local modules (eci_data, fraclogit, ...) import however this is run
 
 import eci_data
 from scipy.special import digamma, expit, gammaln, polygamma
@@ -237,8 +251,6 @@ class BetaBinomialIRT(GenericLikelihoodModel):
 
 
 if __name__ == "__main__":
-    src = Path(__file__).resolve().parent if "__file__" in globals() else Path.cwd() / "src"   # this code
-    here = src.parent   # project root: data/ and output/
     outdir = here / "output" / "betabinom"   # tables and arrays this script writes
     outdir.mkdir(parents=True, exist_ok=True)
     spec = importlib.util.spec_from_file_location("myeci", src / "My ECI.py")
@@ -435,9 +447,10 @@ if __name__ == "__main__":
         square_scatter(model_tbl[xcol], model_tbl[ycol], z * model_tbl[xse], z * model_tbl[yse], xlabel, ylabel, fname)
 
     # the beta-binomial without floor against other estimates that also have no floor: Epoch's
-    # published scores and colleagues' work in progress. Files in data/ with columns Model, eci,
-    # eci_ci_low, eci_ci_high; their intervals are asymmetric, so they are passed as bounds.
-    comparisons = {"public": "eci_scores.csv", "uniform_12k": "eci_scores_uniform_12k.csv"}
+    # published scores (the Bayesian ECI) and the earlier frequentist ECI of 13 Oct 2026. Files in
+    # data/ with columns Model, eci, eci_ci_low, eci_ci_high; their intervals are asymmetric, so they
+    # are passed as bounds.
+    comparisons = {"public": "eci_scores.csv", "freq_2026-10-13": "eci_scores 2026-10-13.csv"}
     for label, eci_file in comparisons.items():
         other = pd.read_csv(here / "data" / eci_file).set_index("Model")[["eci", "eci_ci_low", "eci_ci_high"]].reindex(model_tbl.index)
         xerr = np.vstack([other["eci"] - other["eci_ci_low"], other["eci_ci_high"] - other["eci"]])
