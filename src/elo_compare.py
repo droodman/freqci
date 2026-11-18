@@ -143,8 +143,8 @@ def build():
     rows, elo = [], {}
     for k in range(N_ELO):
         name = f"ELO-sim {k + 1:02d}"
-        start_date = pd.Timestamp("2023-01-01") + pd.Timedelta(days=int(rng.integers(0, 3 * 365)))
-        pool = release.index[(release >= start_date) & (release < start_date + pd.Timedelta(days=548))]
+        start_date = pd.Timestamp("2023-01-01") + pd.Timedelta(int(rng.integers(0, 3 * 365)), unit="D")
+        pool = release.index[(release >= start_date) & (release < start_date + pd.Timedelta(548, unit="D"))]
         covered = rng.choice(pool, size=min(len(pool), int(rng.integers(15, 61))), replace=False)
         a = rng.uniform(100, 250) * LOGIT                      # logits per unit of theta
         elo[name] = dict(a=a, beta=-theta[covered].mean(), lnsigma=-np.log(a), n=len(covered))
@@ -309,8 +309,12 @@ if __name__ == "__main__":
           f"{N_ELO} ELO benchmarks ({int(setup['elo']['n'].sum())} scores)")
     tasks = [(dgp, e, 10000 * i + r) for i, (dgp, e) in enumerate(CONFIGS) for r in range(REPS)]
     t0 = time.perf_counter()
-    with ProcessPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) - 1), initializer=init, initargs=(setup,)) as ex:
-        results = list(ex.map(one_rep, tasks, chunksize=4))
+    # The workers get init and one_rep from the module elo_compare, not from __main__: on Windows each worker is
+    # a new process that imports the defining module to find them, and an interactive session's __main__ has no
+    # file to import. (Run as a script, this imports the file a second time, which costs a few seconds.)
+    import elo_compare as worker
+    with ProcessPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) - 1), initializer=worker.init, initargs=(setup,)) as ex:
+        results = list(ex.map(worker.one_rep, tasks, chunksize=4))
     print(f"{len(tasks)} replications in {time.perf_counter() - t0:.0f} s")
 
     theta = setup["theta"].values

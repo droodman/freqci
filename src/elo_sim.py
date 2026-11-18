@@ -78,8 +78,8 @@ release = pd.to_datetime(df.groupby("model")["date"].first())
 rows, elo = [], {}
 for k in range(N_ELO):
     name = f"ELO-sim {k + 1:02d}"
-    start = pd.Timestamp("2023-01-01") + pd.Timedelta(days=int(rng.integers(0, 3 * 365)))
-    pool = release.index[(release >= start) & (release < start + pd.Timedelta(days=548))]
+    start = pd.Timestamp("2023-01-01") + pd.Timedelta(int(rng.integers(0, 3 * 365)), unit="D")
+    pool = release.index[(release >= start) & (release < start + pd.Timedelta(548, unit="D"))]
     covered = rng.choice(pool, size=min(len(pool), int(rng.integers(15, 61))), replace=False)
     a = rng.uniform(100, 250)
     beta = 1200 / a - theta[covered].mean()
