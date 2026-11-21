@@ -1,0 +1,1300 @@
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  d:\OneDrive\Documents\Work\Clients & prospects\EpochAI\ECI\freqci\
+> output/feller/frontier_feller.log
+  log type:  text
+ opened on:  20 Nov 2026, 17:25:49
+
+. set seed 902381476
+
+. 
+. scalar ECI0 = 100  // z = (ECI - ECI0) / ECIscale; any choice gives the same 
+> fit
+
+. scalar ECIscale = 10
+
+. 
+. *
+. * Fit the Bernoulli diffusion to Y over time variable year, from several star
+> ting points; keep the best converged fit, stored as `name'.
+. * Then fit Brownian motion with drift in ln Y (B = 0), stored as `name'_bm.
+. * asdf takes each observation's starting value from the previous row, whether
+>  or not that row is in the sample. So the data must be
+. * sorted by company and date, and the if clause must exclude each company's f
+> irst observation.
+. *
+. cap program drop FitFeller
+
+. program define FitFeller
+  1.   syntax [if], name(string)
+  2.   tempname ll init
+  3.   scalar `ll' = .
+  4.   * Starts with gamma < 0 (B > 0) and gamma > 0 (B < 0): the optimizer can
+> not cross between them, since B = 0 is gamma = +/-infinity.
+.   * And both boundary types for X: absorbing (reflect(0), which requires nu <
+> = 0) and reflecting (reflect(1), nu > -1; with nu >= 0, X never reaches 0)
+.   forvalues reflect=0/1 {
+  5.     if `reflect' local starts -3,0,1,-3 -3,0,5,3 -7.5,-.1,80,-40
+  6.             else local starts 0,0,-1,-1 -5,-.4,-3,-1.6 -6,0,-2,-1 -4,.5,-5
+> 0,4 -5.5,.5,-120,6 -8,.3,-900,16
+  7.     foreach start in `starts' {
+  8.       mat `init' = `start'
+  9.       cap asdf Y year `if', model(bernoudiff) reflect(`reflect') from(`ini
+> t') iter(150) nolog
+ 10.       if !_rc & e(converged)==1 & (e(ll) > `ll' | `ll'==.) {
+ 11.         scalar `ll' = e(ll)
+ 12.         est store `name'
+ 13.       }
+ 14.     }
+ 15.   }
+ 16.   if `ll'==. {
+ 17.     di as err "`name': the Bernoulli diffusion did not converge from any s
+> tarting point"
+ 18.     exit 430
+ 19.   }
+ 20.   qui asdf Y year `if', model(gbm) reflect(0) nolog
+ 21.   est store `name'_bm
+ 22.   est restore `name'
+ 23.   asdf
+ 24.   di "reflect = " e(reflect)
+ 25. end
+
+. 
+. *
+. * Derived quantities, in units of ECI points and years, from stored estimates
+>  `name'; stored as `name'_derived
+. *
+. cap program drop Derived
+
+. program define Derived
+  1.   syntax, name(string)
+  2.   est restore `name'
+  3.   tempname zf
+  4.   scalar `zf' = ln(e(depvarf))  // highest level in the sample
+  5.   local driftz exp([/lna])*[/gamma]*[/nu] * exp(-(@)/[/gamma]) + [/b]*[/ga
+> mma]  // drift of z at z = @: (s - sigma^2/2) e^(Bz) + delta
+  6.   local sdz sqrt(2)*exp([/lna]/2)*abs([/gamma]) * exp(-(@)/(2*[/gamma]))  
+>        // SD of z per sqrt(year) at z = @
+  7.   foreach eci in 125 150 `=ECI0+ECIscale*`zf'' {
+  8.     local z = (`eci' - ECI0) / ECIscale
+  9.     local e = round(`eci')
+ 10.     local nl `nl' (drift`e': ECIscale * (`=subinstr("`driftz'", "@", "`z'"
+> , .)')) (sd`e': ECIscale * (`=subinstr("`sdz'", "@", "`z'", .)'))
+ 11.   }
+ 12.   * the model in ECI units:  drift(ECI) = delta + k exp(B (ECI - ECI0)),  
+> SD(ECI) = sd0 exp(B (ECI - ECI0) / 2)
+.   local k ECIscale * exp([/lna])*[/gamma]*[/nu]
+ 13.   local delta [/b] * [/gamma] * ECIscale
+ 14.   if [/b] * [/nu] < 0 local nl `nl' (zerodrift: ECI0 - ECIscale * [/gamma]
+>  * ln(-[/b] / (exp([/lna]) * [/nu])))  // delta and k of opposite sign: the E
+> CI at which drift is 0
+ 15.   qui nlcom (B: -1 / [/gamma] / ECIscale) (delta: `delta') (k: `k') (sd0: 
+> ECIscale * sqrt(2)*exp([/lna]/2)*abs([/gamma])) `nl', post
+ 16.   est store `name'_derived
+ 17. end
+
+. 
+. *
+. * Median take-off date for each company, from its latest frontier model: the 
+> date by which z has reached infinity with probability 1/2
+. * (formula from asdfSuperNL.ado). Defined only when B > 0 and X can reach 0 (
+> gamma < 0, nu <= 0). Stored as `name'_takeoff.
+. *
+. cap program drop Takeoff
+
+. program define Takeoff
+  1.   syntax, name(string)
+  2.   est restore `name'
+  3.   cap est drop `name'_takeoff
+  4.   if !([/gamma] < 0 & [/nu] <= 0) exit
+  5.   foreach company in OpenAI Anthropic Google {
+  6.     sum year if company=="`company'", meanonly
+  7.     local t = r(max)
+  8.     sum z if company=="`company'" & year==r(max), meanonly
+  9.     local T0 exp(`=r(mean)'/[/gamma]) / exp([/lna]) / invgammap(-[/nu], .5
+> )
+ 10.     local nl `nl' (takeoff_`company': `t' + cond([/b], -ln1m([/b] * `T0') 
+> / [/b], `T0'))
+ 11.   }
+ 12.   qui nlcom `nl', post
+ 13.   est store `name'_takeoff
+ 14. end
+
+. 
+. * replace e(V) of the active estimates with matrix `1'
+. cap program drop RepostV
+
+. program define RepostV, eclass
+  1.   tempname V
+  2.   mat `V' = `1'
+  3.   local names: colfullnames e(V)
+  4.   mat colnames `V' = `names'
+  5.   mat rownames `V' = `names'
+  6.   ereturn repost V = `V'
+  7. end
+
+. 
+. *
+. * Fit and report for the observations marked by `sample' (1 = a frontier mode
+> l whose predecessor, the previous row, starts its link).
+. * Standard errors are reported twice: from ML, and with the uncertainty of th
+> e ECI estimates added.
+. *   The fit takes the ECIs as data. To first order, estimation error in them 
+> with covariance V adds J V J' to the covariance of the
+. *   estimates, where J = d(estimates)/d(ECIs) is found by central differences
+> : each ECI is moved +/-h and the model refitted.
+. *     covariance = ML covariance + J V J'
+. *   This is conservative. The ML covariance is computed as if every observed 
+> change between releases were a move of the diffusion, so it
+. *   already reflects some of the ECI error. In the two-stage fit of o1_break.
+> py that part is exactly the diagonal of V, and only the
+. *   off-diagonal of V is added. That does not carry over: here J (V - diag V)
+>  J' is negative (the errors of successive models are
+. *   positively correlated and largely cancel in the changes) and larger than 
+> the ML variances of b and gamma, which gives negative
+. *   variances. So the ML covariance does not contain J diag(V) J', and the wh
+> ole of J V J' is added instead. The pieces are printed.
+. * Stores `name' (ML), `name'_cov (same estimates, augmented covariance), `nam
+> e'_bm, `name'_B0, and _derived and _takeoff versions.
+. *
+. cap program drop Analyze
+
+. program define Analyze
+  1.   syntax, name(string) sample(varname) post(string)
+  2.   di _n as res "{hline}" _n "Sample: `name'" _n "{hline}"
+  3.   FitFeller if `sample', name(`name')
+  4.   tempname ll ll_bm ll_B0 b0 V0 J Vaug bp bm
+  5.   scalar `ll' = e(ll)
+  6.   local reflect = e(reflect)
+  7.   mat `b0' = e(b)
+  8.   mat `V0' = e(V)
+  9. 
+.   * J: one column per row of the data; zero for models that are neither in th
+> e sample nor the predecessor of one that is
+.   tempvar involved
+ 10.   gen byte `involved' = `sample' | (`sample'[_n+1]==1 & company==company[_
+> n+1])
+ 11.   local h .1  // ECI points
+ 12.   mat `J' = J(4, _N, 0)
+ 13.   forvalues i=1/`=_N' {
+ 14.     if `involved'[`i'] {
+ 15.       foreach s in p m {
+ 16.         qui replace Y = exp((eci `=cond("`s'"=="p", "+", "-")' `h' - ECI0)
+>  / ECIscale) in `i'
+ 17.         qui asdf Y year if `sample', model(bernoudiff) reflect(`reflect') 
+> from(`b0') iter(100) nolog tolerance(1e-10) ltolerance(1e-12) nrtolerance(1e-
+> 10)
+ 18.         if e(converged) != 1 di as err "refit for the derivative with resp
+> ect to the ECI of " model[`i'] " did not converge"
+ 19.         mat `b`s'' = e(b)
+ 20.       }
+ 21.       qui replace Y = exp(z) in `i'
+ 22.       mat `J'[1, `i'] = (`bp' - `bm')' / (2 * `h')
+ 23.     }
+ 24.   }
+ 25.   mata: st_matrix("`Vaug'", makesymmetric(st_matrix("`V0'") + st_matrix("`
+> J'") * ECIcov * st_matrix("`J'")'))
+ 26.   * sizes of the pieces, as standard errors of lna, b, nu, gamma
+.   mat `name'_J = `J'
+ 27.   mata: J = st_matrix("`J'"); D = diag(diagonal(ECIcov))
+ 28.   mata: printf("SEs of lna, b, nu, gamma, from ML:"); sqrt(diagonal(st_mat
+> rix("`V0'")))'
+ 29.   mata: printf("from ECI error alone, J V J':"); sqrt(diagonal(J * ECIcov 
+> * J'))'
+ 30.   mata: printf("from ECI error if independent across models, J diag(V) J':
+> "); sqrt(diagonal(J * D * J'))'
+ 31.   mata: printf("diagonal of J (V - diag V) J' (variances, can be negative)
+> :"); diagonal(J * (ECIcov - D) * J')'
+ 32.   mata: st_matrix("`name'_Jse", J :* sqrt(diagonal(ECIcov))')  // change i
+> n each parameter from a 1-SE rise in each model's ECI
+ 33.   est restore `name'
+ 34.   RepostV `Vaug'
+ 35.   est store `name'_cov
+ 36. 
+.   * the B = 0 member of the family: as gamma -> +/-infinity with b fixed, the
+>  model tends to dz = (alpha + beta z) dt + sigma dW, with beta = b.
+.   * Brownian motion with drift is the case beta = 0. Fitted by ML from its Ga
+> ussian transition density; "- z" makes it the log likelihood of Y.
+.   qui mlexp (lnnormalden(z, z0*exp({beta}*dt) + {alpha}/{beta}*(exp({beta}*dt
+> )-1), exp({lnsig})*sqrt((exp(2*{beta}*dt)-1)/(2*{beta}))) - z) if `sample', f
+> rom(beta=.2 alpha=.3 lnsig=-1) nolog
+ 37.   est store `name'_B0
+ 38.   scalar `ll_B0' = e(ll)
+ 39.   est restore `name'_bm
+ 40.   scalar `ll_bm' = e(ll)
+ 41. 
+.   foreach v in "" _cov {
+ 42.     Derived, name(`name'`v')
+ 43.     Takeoff, name(`name'`v')
+ 44.   }
+ 45. 
+.   * report
+.   est restore `name'
+ 46.   di _n "`name': " e(N) " links; log likelihood: diffusion " %9.4f `ll' ",
+>  B = 0 " %9.4f `ll_B0' ", Brownian motion with drift " %9.4f `ll_bm'
+ 47.   di "LR test of B = 0 (1 d.f.): chi2 = " %6.3f 2*(`ll'-`ll_B0') ", p = " 
+> %6.4f chi2tail(1, 2*(`ll'-`ll_B0'))
+ 48.   di "LR test of beta = 0 within B = 0 (1 d.f.): chi2 = " %6.3f 2*(`ll_B0'
+> -`ll_bm') ", p = " %6.4f chi2tail(1, 2*(`ll_B0'-`ll_bm'))
+ 49.   di "LR test of Brownian motion with drift (2 d.f.): chi2 = " %6.3f 2*(`l
+> l'-`ll_bm') ", p = " %6.4f chi2tail(2, 2*(`ll'-`ll_bm'))
+ 50.   di _n "Standard errors: from ML, and with the uncertainty of the ECI est
+> imates added (ML + J V J')"
+ 51.   di %-20s "" %12s "estimate" %12s "SE, ML" %12s "SE, + ECI"
+ 52.   foreach set in "" _derived _takeoff {
+ 53.     cap est restore `name'`set'
+ 54.     if !_rc {
+ 55.       if "`set'"=="" local params lna b nu gamma
+ 56.                 else local params: colnames e(b)
+ 57.       local eq = cond("`set'"=="", "/", "")  // the four estimated paramet
+> ers are equations: _b[/lna], ...
+ 58.       foreach p of local params {
+ 59.         est restore `name'`set'
+ 60.         local est = _b[`eq'`p']
+ 61.         local se = _se[`eq'`p']
+ 62.         est restore `name'_cov`set'
+ 63.         di %-20s "`p'" %12.4f `est' %12.4f `se' %12.4f _se[`eq'`p']
+ 64.         post `post' ("`name'") ("`p'") (`est') (`se') (_se[`eq'`p'])
+ 65.       }
+ 66.     }
+ 67.   }
+ 68.   cap est restore `name'_takeoff
+ 69.   if _rc di "No take-off: B <= 0 or X cannot reach 0"
+ 70.   else {
+ 71.     foreach company in OpenAI Anthropic Google {
+ 72.       sum year if company=="`company'", meanonly
+ 73.       qui levelsof model if company=="`company'" & year==r(max), local(lat
+> est) clean
+ 74.       di "Median take-off, `company', from `latest': " %td td(1jan2023) + 
+> (_b[takeoff_`company'] - 2023) * 365.25
+ 75.     }
+ 76.   }
+ 77.   est restore `name'
+ 78.   post `post' ("`name'") ("N") (e(N)) (.) (.)
+ 79.   post `post' ("`name'") ("ll") (`ll') (.) (.)
+ 80.   post `post' ("`name'") ("ll_B0") (`ll_B0') (.) (.)
+ 81.   post `post' ("`name'") ("ll_bm") (`ll_bm') (.) (.)
+ 82.   est restore `name'_B0
+ 83.   post `post' ("`name'") ("beta_B0") (_b[/beta]) (_se[/beta]) (.)
+ 84.   est restore `name'
+ 85. end
+
+. 
+. *
+. * Data
+. *
+. import delimited "data/frontier_models.csv", clear varnames(1)
+(encoding automatically selected: ISO-8859-1)
+(3 vars, 38 obs)
+
+. gen company = cond(strpos(maker, "Google"), "Google", maker)
+
+. keep model company
+
+. tempfile frontier
+
+. save `frontier'
+file
+    C:\Users\drood\AppData\Local\Temp\stata_worker_default_7505d64a54_74609fe
+    > 5bb_pvg1z1gw\ST_2353c_3fcg_00002w.tmp saved as .dta format
+
+. 
+. import delimited "output/betabinom/model_tbl_betabinom.csv", clear varnames(1
+> )
+(encoding automatically selected: ISO-8859-1)
+(16 vars, 257 obs)
+
+. merge 1:1 model using `frontier', keep(match using)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             6
+        from master                         0  (_merge==1)
+        from using                          6  (_merge==2)
+
+    Matched                                32  (_merge==3)
+    -----------------------------------------
+
+. list model if _merge==2, noobs  // frontier models not in Epoch's sample
+
+  +---------------------------+
+  |                     model |
+  |---------------------------|
+  |                Claude 2.1 |
+  |     Claude Mythos Preview |
+  | Gemini 1.5 Pro (Feb 2024) |
+  |     Gemini 2.5 Deep Think |
+  |       Gemini 3 Deep Think |
+  |---------------------------|
+  |                    o1-pro |
+  +---------------------------+
+
+. keep if _merge==3
+(6 observations deleted)
+
+. gen t = date(releasedate, "YMD")
+
+. format %td t
+
+. gsort company t -eci_flf
+
+. by company t: keep if _n==1  // one model per company per day: the highest-sc
+> oring
+(0 observations deleted)
+
+. keep model company t eci_flf se_flf n_benchmarks
+
+. ren (eci_flf se_flf) (eci se)
+
+. gen double year = 2023 + (t - td(1jan2023)) / 365.25
+
+. gen double z = (eci - ECI0) / ECIscale
+
+. gen double Y = exp(z)
+
+. 
+. sort company year
+
+. by company: gen byte first = _n==1  // no predecessor: starting value only
+
+. by company: gen predecessor = model[_n-1]
+(3 missing values generated)
+
+. by company: gen gap_days = t - t[_n-1]
+(3 missing values generated)
+
+. by company: gen eci_gain = eci - eci[_n-1]
+(3 missing values generated)
+
+. list company model t eci se predecessor gap_days eci_gain, sepby(company) noo
+> bs
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  | Anthropic |                  Claude 2 | 11jul2023 |  118.389 | 2.705011 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                                   |            .     |            .     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  | Anthropic |             Claude 3 Opus | 29feb2024 | 126.6072 | 1.969527 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                      Claude 2     |          233     |     8.218254     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  | Anthropic |         Claude 3.5 Sonnet | 20jun2024 |      130 |        0 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                 Claude 3 Opus     |          112     |     3.392769     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  | Anthropic |         Claude 3.7 Sonnet | 24feb2025 | 141.2232 | .9920702 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |             Claude 3.5 Sonnet     |          249     |     11.22321     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  | Anthropic |             Claude Opus 4 | 22may2025 | 142.6682 | 1.005263 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |             Claude 3.7 Sonnet     |           87     |     1.444977     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  | Anthropic |           Claude Opus 4.1 | 05aug2025 | 144.5611 | 1.254058 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                 Claude Opus 4     |           75     |     1.892914     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  | Anthropic |           Claude Opus 4.5 | 24nov2025 | 151.1555 | 1.168034 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |               Claude Opus 4.1     |          111     |     6.594452     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  | Anthropic |           Claude Opus 4.6 | 05feb2026 | 155.6378 |  1.11783 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |               Claude Opus 4.5     |           73     |     4.482254     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  | Anthropic |           Claude Opus 4.7 | 16apr2026 | 156.6245 | 1.151139 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |               Claude Opus 4.6     |           70     |     .9866791     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  | Anthropic |           Claude Opus 4.8 | 28may2026 | 159.0256 | 1.325826 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |               Claude Opus 4.7     |           42     |     2.401138     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  | Anthropic |            Claude Fable 5 | 09jun2026 | 163.5486 | 1.772913 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |               Claude Opus 4.8     |           12     |     4.522995     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  | Anthropic |          Claude Fable 5.1 | 01sep2026 | 165.9386 | 1.968851 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                Claude Fable 5     |           84     |      2.39003     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  | Anthropic |          Claude Fable 5.2 | 09nov2026 | 171.9584 | 2.620193 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |              Claude Fable 5.1     |           69     |     6.019791     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    Google |            Gemini 2.0 Pro | 05feb2025 | 135.4629 | 1.364008 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                                   |            .     |            .     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    Google | Gemini 2.5 Pro (Mar 2025) | 31mar2025 | 143.9784 |  1.12925 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                Gemini 2.0 Pro     |           54     |     8.515442     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    Google |              Gemini 3 Pro | 18nov2025 |  152.524 |  1.09102 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |     Gemini 2.5 Pro (Mar 2025)     |          232     |     8.545624     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    Google |            Gemini 3.1 Pro | 19feb2026 | 155.0524 | 1.340567 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                  Gemini 3 Pro     |           93     |     2.528427     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    Google |            Gemini 4 Argon | 13oct2026 | 165.5657 | 1.897199 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                Gemini 3.1 Pro     |          236     |     10.51329     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    Google |           Gemini 4 Carbon | 10nov2026 | 169.1566 | 2.302755 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                Gemini 4 Argon     |           28     |     3.590912     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    OpenAI |          GPT-4 (Mar 2023) | 14mar2023 | 124.2265 | 2.834935 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                                   |            .     |            .     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    OpenAI |         GPT-4o (May 2024) | 13may2024 |  128.481 | 1.743322 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |              GPT-4 (Mar 2023)     |          426     |     4.254517     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    OpenAI |                o1-preview | 12sep2024 | 135.7465 |  1.55102 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |             GPT-4o (May 2024)     |          122     |     7.265457     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    OpenAI |                        o1 | 17dec2024 | 142.4947 | .8498365 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                    o1-preview     |           96     |     6.748199     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    OpenAI |                        o3 | 16apr2025 | 147.0218 | .9667686 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                            o1     |          120     |     4.527084     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    OpenAI |                    o3-pro | 10jun2025 | 147.4922 | 1.265308 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                            o3     |           55     |     .4704285     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    OpenAI |                     GPT-5 | 07aug2025 |      150 |        0 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                        o3-pro     |           58     |     2.507813     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    OpenAI |                 GPT-5 Pro | 07oct2025 | 150.9562 | 1.299083 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                         GPT-5     |           61     |     .9562378     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    OpenAI |               GPT-5.2 Pro | 11dec2025 | 156.4638 | 1.417752 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                     GPT-5 Pro     |           65     |     5.507538     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    OpenAI |               GPT-5.4 Pro | 05mar2026 | 159.4197 | 1.427499 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                   GPT-5.2 Pro     |           84     |     2.955933     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    OpenAI |               GPT-5.5 Pro | 23apr2026 | 162.3095 | 1.650447 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                   GPT-5.4 Pro     |           49     |     2.889755     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    OpenAI |               GPT-6 Astra | 03sep2026 | 168.9508 | 2.229128 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                   GPT-5.5 Pro     |          133     |     6.641342     |
+  +-------------------------------------------------------------------------+
+
+  +-------------------------------------------------------------------------+
+  |   company |                     model |         t |      eci |       se |
+  |    OpenAI |             GPT-6.2 Astra | 17nov2026 | 173.1301 | 2.856477 |
+  |-------------------------------------------------------------------------|
+  |                   predecessor     |     gap_days     |     eci_gain     |
+  |                   GPT-6 Astra     |           75     |      4.17926     |
+  +-------------------------------------------------------------------------+
+
+. export delimited company model t eci se n_benchmarks predecessor gap_days eci
+> _gain using "output/feller/frontier_series.csv", replace datafmt
+file output/feller/frontier_series.csv saved
+
+. 
+. by company: gen double z0 = z[_n-1]
+(3 missing values generated)
+
+. by company: gen double dt = year - year[_n-1]
+(3 missing values generated)
+
+. 
+. * samples. All: every frontier model with a predecessor. Reasoning era: model
+> s released from BREAK, the break date of o1_break.py
+. * (o1-preview, 12 Sep 2024); each company's first model from that date serves
+>  only as a starting value
+. scalar BREAK = td(12sep2024)
+
+. gen byte all = !first
+
+. by company: gen byte era = t >= BREAK & t[_n-1] >= BREAK & _n > 1
+
+. tab company all
+
+           |          all
+   company |         0          1 |     Total
+-----------+----------------------+----------
+ Anthropic |         1         12 |        13 
+    Google |         1          5 |         6 
+    OpenAI |         1         12 |        13 
+-----------+----------------------+----------
+     Total |         3         29 |        32 
+
+. tab company era
+
+           |          era
+   company |         0          1 |     Total
+-----------+----------------------+----------
+ Anthropic |         4          9 |        13 
+    Google |         1          5 |         6 
+    OpenAI |         3         10 |        13 
+-----------+----------------------+----------
+     Total |         8         24 |        32 
+
+. 
+. * covariance of the ECI estimates, for the models in memory, in their order h
+> ere
+. frame create cov
+
+. frame cov {
+.   import delimited "output/betabinom/eci_flf_cov.csv", clear varnames(1)
+(encoding automatically selected: ISO-8859-9)
+(258 vars, 257 obs)
+.   gen long pos = _n
+.   mata: ECIcovall = st_data(., 2..(st_nvar()-1))
+.   keep model pos
+. }
+
+. frlink 1:1 model, frame(cov)
+(all observations in frame default matched)
+
+. frget pos, from(cov)
+(1 variable copied from linked frame)
+
+. assert pos < .
+
+. mata: pos = st_data(., "pos"); ECIcov = ECIcovall[pos, pos]
+
+. mata: assert(max(abs(sqrt(diagonal(ECIcov)) - st_data(., "se"))) < 1e-6)  // 
+> agrees with the standard errors in model_tbl_betabinom.csv
+
+. frame drop cov
+
+. drop cov pos
+
+. 
+. *
+. * Fits
+. *
+. tempname post
+
+. postfile `post' str12 sample str20 param double(est se se_eci) using "output/
+> feller/feller_estimates", replace
+(file output/feller/feller_estimates.dta not found)
+
+. Analyze, name(main) sample(all) post(`post')
+
+-------------------------------------------------------------------------------
+Sample: main
+-------------------------------------------------------------------------------
+(results main are active now)
+
+                                                       Number of obs =      29
+                                                       Wald chi2(4)  = 6964.61
+Log likelihood = -159.66701                            Prob > chi2   =  0.0000
+
+------------------------------------------------------------------------------
+           Y | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        /lna |  -7.430783   5.187009    -1.43   0.152    -17.59713    2.735568
+          /b |   .0669467   .3226944     0.21   0.836    -.5655228    .6994162
+         /nu |  -209.3803   1268.426    -0.17   0.869    -2695.449    2276.688
+      /gamma |  -15.74196   48.50543    -0.32   0.746    -110.8108    79.32693
+------------------------------------------------------------------------------
+reflect = 0
+refit for the derivative with respect to the ECI of Gemini 3 Pro did not conver
+> ge
+refit for the derivative with respect to the ECI of GPT-6.2 Astra did not conve
+> rge
+SEs of lna, b, nu, gamma, from ML:                 1             2             
+> 3             4
+    +---------------------------------------------------------+
+  1 |  5.187009411    .322694446   1268.425585   48.50542573  |
+    +---------------------------------------------------------+
+from ECI error alone, J V J':                 1             2             3    
+>          4
+    +---------------------------------------------------------+
+  1 |  3.934258081   .2126500048   997.9003946   36.55252844  |
+    +---------------------------------------------------------+
+from ECI error if independent across models, J diag(V) J':                 1   
+>           2             3             4
+    +---------------------------------------------------------+
+  1 |  9.197191585   .5100151243   2359.984603   84.10560981  |
+    +---------------------------------------------------------+
+diagonal of J (V - diag V) J' (variances, can be negative):                  1 
+>              2              3              4
+    +-------------------------------------------------------------+
+  1 |  -69.10994641   -.2148954025    -4573722.13   -5737.666266  |
+    +-------------------------------------------------------------+
+(results main are active now)
+(results main_bm are active now)
+(results main are active now)
+(results main are active now)
+(results main_cov are active now)
+(results main_cov are active now)
+(results main are active now)
+
+main: 29 links; log likelihood: diffusion -159.6670, B = 0 -159.7214, Brownian 
+> motion with drift -160.2484
+LR test of B = 0 (1 d.f.): chi2 =  0.109, p = 0.7415
+LR test of beta = 0 within B = 0 (1 d.f.): chi2 =  1.054, p = 0.3046
+LR test of Brownian motion with drift (2 d.f.): chi2 =  1.163, p = 0.5591
+
+Standard errors: from ML, and with the uncertainty of the ECI estimates added (
+> ML + J V J')
+                        estimate      SE, ML   SE, + ECI
+(results main are active now)
+(results main_cov are active now)
+lna                      -7.4308      5.1870      6.5103
+(results main are active now)
+(results main_cov are active now)
+b                         0.0669      0.3227      0.3865
+(results main are active now)
+(results main_cov are active now)
+nu                     -209.3803   1268.4256   1613.9110
+(results main are active now)
+(results main_cov are active now)
+gamma                   -15.7420     48.5054     60.7360
+(results main_derived are active now)
+(results main_cov_derived are active now)
+B                         0.0064      0.0196      0.0245
+(results main_derived are active now)
+(results main_cov_derived are active now)
+delta                   -10.5387     81.0333     99.3958
+(results main_derived are active now)
+(results main_cov_derived are active now)
+k                        19.5365     77.7946     99.2665
+(results main_derived are active now)
+(results main_cov_derived are active now)
+sd0                       5.4200      2.7586      3.4114
+(results main_derived are active now)
+(results main_cov_derived are active now)
+drift125                 12.3603      3.3776     10.0996
+(results main_derived are active now)
+(results main_cov_derived are active now)
+sd125                     5.8679      1.6446      2.0149
+(results main_derived are active now)
+(results main_cov_derived are active now)
+drift150                 16.3016      2.3020     11.3380
+(results main_derived are active now)
+(results main_cov_derived are active now)
+sd150                     6.3529      0.8469      1.0510
+(results main_derived are active now)
+(results main_cov_derived are active now)
+drift173                 20.5498      5.3786     13.2062
+(results main_derived are active now)
+(results main_cov_derived are active now)
+sd173                     6.8372      1.7852      2.2758
+(results main_derived are active now)
+(results main_cov_derived are active now)
+zerodrift                 2.8364    324.3972    360.9578
+(results main_takeoff are active now)
+(results main_cov_takeoff are active now)
+takeoff_OpenAI         2033.0729     11.7253     13.7632
+(results main_takeoff are active now)
+(results main_cov_takeoff are active now)
+takeoff_Anthropic      2033.1084     11.7329     13.7661
+(results main_takeoff are active now)
+(results main_cov_takeoff are active now)
+takeoff_Google         2033.2513     11.7495     13.7711
+Median take-off, OpenAI, from GPT-6.2 Astra: 27jan2033
+Median take-off, Anthropic, from Claude Fable 5.2: 09feb2033
+Median take-off, Google, from Gemini 4 Carbon: 02apr2033
+(results main are active now)
+(results main_B0 are active now)
+(results main are active now)
+
+. Analyze, name(era) sample(era) post(`post')
+
+-------------------------------------------------------------------------------
+Sample: era
+-------------------------------------------------------------------------------
+(results era are active now)
+
+                                                      Number of obs =       24
+                                                      Wald chi2(4)  = 19875.10
+Log likelihood = -140.32108                           Prob > chi2   =   0.0000
+
+------------------------------------------------------------------------------
+           Y | Coefficient  Std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        /lna |  -8.323739    1.27428    -6.53   0.000    -10.82128   -5.826196
+          /b |  -.2166851   .3257556    -0.67   0.506    -.8551543    .4217841
+         /nu |   513.6215   1298.059     0.40   0.692    -2030.528    3057.771
+      /gamma |  -27.66577   19.92008    -1.39   0.165    -66.70841    11.37687
+------------------------------------------------------------------------------
+reflect = 1
+refit for the derivative with respect to the ECI of Claude 3.7 Sonnet did not c
+> onverge
+refit for the derivative with respect to the ECI of Claude Opus 4 did not conve
+> rge
+refit for the derivative with respect to the ECI of Claude Opus 4 did not conve
+> rge
+refit for the derivative with respect to the ECI of Claude Opus 4.1 did not con
+> verge
+refit for the derivative with respect to the ECI of Claude Opus 4.1 did not con
+> verge
+refit for the derivative with respect to the ECI of Claude Opus 4.5 did not con
+> verge
+refit for the derivative with respect to the ECI of Claude Opus 4.5 did not con
+> verge
+refit for the derivative with respect to the ECI of Claude Opus 4.6 did not con
+> verge
+refit for the derivative with respect to the ECI of Claude Opus 4.6 did not con
+> verge
+refit for the derivative with respect to the ECI of Claude Opus 4.7 did not con
+> verge
+refit for the derivative with respect to the ECI of Claude Opus 4.7 did not con
+> verge
+refit for the derivative with respect to the ECI of Claude Opus 4.8 did not con
+> verge
+refit for the derivative with respect to the ECI of Claude Fable 5 did not conv
+> erge
+refit for the derivative with respect to the ECI of Claude Fable 5.1 did not co
+> nverge
+refit for the derivative with respect to the ECI of Claude Fable 5.2 did not co
+> nverge
+refit for the derivative with respect to the ECI of Gemini 2.0 Pro did not conv
+> erge
+refit for the derivative with respect to the ECI of Gemini 2.5 Pro (Mar 2025) d
+> id not converge
+refit for the derivative with respect to the ECI of Gemini 3 Pro did not conver
+> ge
+refit for the derivative with respect to the ECI of Gemini 3 Pro did not conver
+> ge
+refit for the derivative with respect to the ECI of Gemini 3.1 Pro did not conv
+> erge
+refit for the derivative with respect to the ECI of Gemini 3.1 Pro did not conv
+> erge
+refit for the derivative with respect to the ECI of Gemini 4 Argon did not conv
+> erge
+refit for the derivative with respect to the ECI of Gemini 4 Carbon did not con
+> verge
+refit for the derivative with respect to the ECI of o1-preview did not converge
+refit for the derivative with respect to the ECI of o1-preview did not converge
+refit for the derivative with respect to the ECI of o1 did not converge
+refit for the derivative with respect to the ECI of o3 did not converge
+refit for the derivative with respect to the ECI of o3 did not converge
+refit for the derivative with respect to the ECI of o3-pro did not converge
+refit for the derivative with respect to the ECI of o3-pro did not converge
+refit for the derivative with respect to the ECI of GPT-5 did not converge
+refit for the derivative with respect to the ECI of GPT-5 did not converge
+refit for the derivative with respect to the ECI of GPT-5 Pro did not converge
+refit for the derivative with respect to the ECI of GPT-5 Pro did not converge
+refit for the derivative with respect to the ECI of GPT-5.2 Pro did not converg
+> e
+refit for the derivative with respect to the ECI of GPT-5.2 Pro did not converg
+> e
+refit for the derivative with respect to the ECI of GPT-5.4 Pro did not converg
+> e
+refit for the derivative with respect to the ECI of GPT-5.4 Pro did not converg
+> e
+refit for the derivative with respect to the ECI of GPT-5.5 Pro did not converg
+> e
+refit for the derivative with respect to the ECI of GPT-6 Astra did not converg
+> e
+refit for the derivative with respect to the ECI of GPT-6 Astra did not converg
+> e
+refit for the derivative with respect to the ECI of GPT-6.2 Astra did not conve
+> rge
+refit for the derivative with respect to the ECI of GPT-6.2 Astra did not conve
+> rge
+SEs of lna, b, nu, gamma, from ML:                 1             2             
+> 3             4
+    +---------------------------------------------------------+
+  1 |  1.274280065   .3257555678   1298.059187   19.92007958  |
+    +---------------------------------------------------------+
+from ECI error alone, J V J':                 1             2             3    
+>          4
+    +---------------------------------------------------------+
+  1 |  8.388487181   .3321218288   4922.553405    127.512385  |
+    +---------------------------------------------------------+
+from ECI error if independent across models, J diag(V) J':                 1   
+>           2             3             4
+    +---------------------------------------------------------+
+  1 |  18.53226298   .8319138364   10344.09828   276.7174517  |
+    +---------------------------------------------------------+
+diagonal of J (V - diag V) J' (variances, can be negative):                  1 
+>              2              3              4
+    +-------------------------------------------------------------+
+  1 |  -273.0780538   -.5817757221   -82768837.13   -60313.13976  |
+    +-------------------------------------------------------------+
+(results era are active now)
+(results era_bm are active now)
+(results era are active now)
+(results era are active now)
+(results era_cov are active now)
+(results era_cov are active now)
+(results era are active now)
+
+era: 24 links; log likelihood: diffusion -140.3211, B = 0 -140.3280, Brownian m
+> otion with drift -140.4317
+LR test of B = 0 (1 d.f.): chi2 =  0.014, p = 0.9061
+LR test of beta = 0 within B = 0 (1 d.f.): chi2 =  0.207, p = 0.6489
+LR test of Brownian motion with drift (2 d.f.): chi2 =  0.221, p = 0.8953
+
+Standard errors: from ML, and with the uncertainty of the ECI estimates added (
+> ML + J V J')
+                        estimate      SE, ML   SE, + ECI
+(results era are active now)
+(results era_cov are active now)
+lna                      -8.3237      1.2743      8.4847
+(results era are active now)
+(results era_cov are active now)
+b                        -0.2167      0.3258      0.4652
+(results era are active now)
+(results era_cov are active now)
+nu                      513.6215   1298.0592   5090.8241
+(results era are active now)
+(results era_cov are active now)
+gamma                   -27.6658     19.9201    129.0590
+(results era_derived are active now)
+(results era_cov_derived are active now)
+B                         0.0036      0.0026      0.0169
+(results era_derived are active now)
+(results era_cov_derived are active now)
+delta                    59.9476     95.1218    219.6216
+(results era_derived are active now)
+(results era_cov_derived are active now)
+k                       -34.4851     80.0681    218.7189
+(results era_derived are active now)
+(results era_cov_derived are active now)
+sd0                       6.0951      1.0784      3.2303
+(results era_derived are active now)
+(results era_cov_derived are active now)
+drift125                 22.2011      9.2692     15.5587
+(results era_derived are active now)
+(results era_cov_derived are active now)
+sd125                     6.3768      1.0256      2.4076
+(results era_derived are active now)
+(results era_cov_derived are active now)
+drift150                 18.6313      3.0707     16.3428
+(results era_derived are active now)
+(results era_cov_derived are active now)
+sd150                     6.6715      1.0017      2.0353
+(results era_derived are active now)
+(results era_cov_derived are active now)
+drift173                 15.0285      7.0848     20.5119
+(results era_derived are active now)
+(results era_cov_derived are active now)
+sd173                     6.9563      1.0166      2.4733
+(results era_derived are active now)
+(results era_cov_derived are active now)
+zerodrift               252.9759    178.6922    234.0229
+No take-off: B <= 0 or X cannot reach 0
+(results era are active now)
+(results era_B0 are active now)
+(results era are active now)
+
+. postclose `post'
+
+. preserve
+
+. use "output/feller/feller_estimates", clear
+
+. export delimited using "output/feller/feller_estimates.csv", replace
+file output/feller/feller_estimates.csv saved
+
+. restore
+
+. erase "output/feller/feller_estimates.dta"
+
+. 
+. * check invariance to the ECI scale (all-sample fit): same data with z' = (EC
+> I - 130) / 20. B per ECI point should not change;
+. * log likelihoods should differ only by the Jacobian of Y -> Y': sum of ln(dY
+> '/dY) = sum of (z' - z) - N ln 2
+. preserve
+
+. gen double dz = (eci - 130) / 20 - z
+
+. sum dz if all, meanonly
+
+. scalar sumdz = r(sum)
+
+. replace Y = exp((eci - 130) / 20)
+(32 real changes made)
+
+. est restore main
+(results main are active now)
+
+. di "All-sample fit: B per ECI point = " -1/[/gamma]/ECIscale ", log likelihoo
+> d = " e(ll)
+All-sample fit: B per ECI point = .00635245, log likelihood = -159.66701
+
+. mat init = [/lna] - (130 - ECI0) / ECIscale / [/gamma], [/b], [/nu], [/gamma]
+>  * ECIscale / 20  // the main estimates, mapped to the new scale
+
+. qui asdf Y year if all, model(bernoudiff) reflect(`=e(reflect)') from(init) i
+> ter(300) nolog
+
+. di "Rescaled:       B per ECI point = " -1/[/gamma]/20 ", adjusted log likeli
+> hood = " e(ll) + sumdz - e(N)*ln(20/ECIscale)
+Rescaled:       B per ECI point = .00633686, adjusted log likelihood = -159.667
+> 01
+
+. restore
+
+. 
+. *
+. * Figure: median path over the next year from the latest frontier model, unde
+> r the all-links and the reasoning-era fits
+. * (medians of 20,000 simulated paths at the point estimates; a median that ha
+> s reached infinity is not drawn)
+. *
+. sum year, meanonly
+
+. local t0 = r(max)
+
+. sum Y if year==r(max), meanonly
+
+. local Y0 = r(mean)
+
+. sum eci if year==`t0', meanonly
+
+. local eci0 = r(mean)
+
+. qui levelsof model if year==`t0', local(latest) clean
+
+. foreach fit in main era {
+  2.   est restore `fit'
+  3.   mata sim = asdfSimPaths(1, 122, 10, 20000, `Y0', `t0', 2, 0, 0, asdfSimb
+> ernoudiff(), 0)  // 1 year, 122 points kept, 10 steps per point
+  4.   mata simt = *sim[1]; med_`fit' = st_numscalar("ECI0") :+ st_numscalar("E
+> CIscale") * ln(*sim[4])
+  5. }
+(results main are active now)
+(results era are active now)
+
+. frame create nextyear
+
+. frame nextyear {
+.   getmata year=simt med_main med_era
+.   foreach fit in main era {
+  2.     gen long n = _n if med_`fit' < .
+  3.     sum n, meanonly
+  4.     gen lab_`fit' = cond("`fit'"=="main", "All links", "Reasoning era") if
+>  _n==r(max)
+  5.     drop n
+  6.   }
+(122 missing values generated)
+(122 missing values generated)
+.   list year med_main med_era if inlist(_n, 1, 31, 62, 92, 123), noobs clean
+
+         year    med_main     med_era  
+    2026.8768   173.13007   173.13007  
+    2027.1227   178.25211   176.71852  
+    2027.3768   183.98878    180.3217  
+    2027.6227   189.68762   183.60693  
+    2027.8768   195.92212   186.92743  
+.   cap graph set window fontface "LM Roman 10"
+.   twoway line med_main year, lcolor(stc1) || line med_era year, lcolor(stc2) 
+>       || scatter med_main year if lab_main != "", msymbol(none) mlabel(lab_ma
+> in) mlabcolor(stc1) mlabpos(3)       || scatter med_era year if lab_era != ""
+> , msymbol(none) mlabel(lab_era) mlabcolor(stc2) mlabpos(3)       || scatteri 
+> `eci0' `t0' "`latest'", mcolor(gs4) msize(small) mlabcolor(gs4) mlabpos(6) ml
+> absize(small)       xlabel(2027 "Jan 2027" 2027.25 "Apr 2027" 2027.5 "Jul 202
+> 7" 2027.75 "Oct 2027") xscale(range(`=`t0'-.03' `=`t0'+1.2'))       ylabel(, 
+> angle(hor)) xtitle("") ytitle("ECI (floored fractional logit)") legend(off)  
+>      title("Median path from `latest' under the two fits", size(medium)) xsiz
+> e(9) ysize(5.5) name(feller_median_next_year, replace)
+.   graph export "output/figures/feller_median_next_year.png", width(2700) repl
+> ace
+file output/figures/feller_median_next_year.png written in PNG format
+. }
+
+. frame drop nextyear
+
+. 
+. *
+. * Figures, one per company, for fit `fit' and its sample: each frontier model
+>  that is in a link of the sample, and the median and
+. * 5th-95th percentile range of paths of the fitted diffusion from it to the r
+> elease date of the company's next one
+. * (quantiles of 20,000 simulated paths at the point estimates, sampled every 
+> 3 days or less).
+. * Points: models. Line: median path. Shading: 5th-95th percentiles. (No legen
+> d on the figures.)
+. * Files: output/figures/feller_paths`suffix'_<company>.png
+. *
+. cap program drop PathFigures
+
+. program define PathFigures
+  1.   syntax, fit(string) sample(varname) [suffix(string) note(string)]
+  2.   est restore `fit'
+  3.   frame copy default bycompany, replace
+  4.   frame change bycompany
+  5.   by company: gen byte starts = `sample'[_n+1]==1  // this model starts a 
+> link of the sample
+  6.   keep if `sample' | starts
+  7.   by company: gen double gap = year[_n+1] - year if starts
+  8.   by company: gen byte pos = cond(_n > 1 & _n < _N & eci > eci[_n-1] & eci
+>  > eci[_n+1], 10, 4)  // labels run down and to the right from each point; at
+>  a local peak, the label ends at the point instead
+  9.   gen long id = _n
+ 10.   mata P = J(0, 5, .)
+ 11.   forvalues i=1/`=_N' {
+ 12.     if gap[`i'] < . {
+ 13.       local n = max(2, ceil(gap[`i'] * 365.25 / 3))
+ 14.       mata sim = asdfSimPaths(`=gap[`i']', `n', 6, 20000, `=Y[`i']', `=yea
+> r[`i']', 20, 0, 0, asdfSimbernoudiff(), 0)  // time span, points kept, steps 
+> per point, paths, Y0, t0, quantiles (20: 5th, 10th, ..., 95th percentiles)
+ 15.       mata P = P \ (J(`n'+1, 1, `i'), *sim[1], st_numscalar("ECI0") :+ st_
+> numscalar("ECIscale") * ln((*sim[4])[, (1,10,19)])) \ (`i', ., ., ., .)  // 5
+> th percentile, median, 95th; missing row: break in the plotted line
+ 16.     }
+ 17.   }
+ 18.   frame create paths
+ 19.   frame paths {
+ 20.     getmata (id year eci_lo eci_med eci_hi) = P
+ 21.     frlink m:1 id, frame(bycompany)
+ 22.     frget company, from(bycompany)
+ 23.     tempfile paths
+ 24.     save `paths'
+ 25.   }
+ 26.   frame drop paths
+ 27.   append using `paths', gen(path)
+ 28.   cap graph set window fontface "LM Roman 10"
+ 29.   foreach company in OpenAI Anthropic Google {
+ 30.     twoway rarea eci_lo eci_hi year if path & company=="`company'", cmissi
+> ng(n) color(stc1%20) lwidth(none)         || line eci_med year if path & comp
+> any=="`company'", cmissing(n) lcolor(stc1) lwidth(medthin)         || scatter
+>  eci year if !path & company=="`company'", mcolor(stc2) msize(small) mlabel(m
+> odel) mlabvposition(pos) mlabangle(-40) mlabsize(vsmall) mlabcolor(gs4) mlabg
+> ap(*.5)         xlabel(2023(1)2027) xscale(range(`=cond("`company'"=="Google"
+> , 2024.2, 2023.1)' 2027.4)) ylabel(100(10)190, angle(hor)) yscale(range(100 1
+> 90)) xtitle("") ytitle("ECI (floored fractional logit)")         title("`comp
+> any'`note'", size(medium)) legend(off)         xsize(10) ysize(6.5) name(fell
+> er_paths`suffix'_`company', replace)
+ 31.     graph export "output/figures/feller_paths`suffix'_`company'.png", widt
+> h(3000) replace
+ 32.   }
+ 33.   frame change default
+ 34. end
+
+. PathFigures, fit(main) sample(all)
+(results main are active now)
+(note: frame bycompany not found)
+(0 observations deleted)
+(3 missing values generated)
+(all observations in frame paths matched)
+(1 variable copied from linked frame)
+file
+    C:\Users\drood\AppData\Local\Temp\stata_worker_default_7505d64a54_74609fe
+    > 5bb_pvg1z1gw\ST_2353c_3fcg_000031.tmp saved as .dta format
+file output/figures/feller_paths_OpenAI.png written in PNG format
+file output/figures/feller_paths_Anthropic.png written in PNG format
+file output/figures/feller_paths_Google.png written in PNG format
+
+. PathFigures, fit(era) sample(era) suffix(_era) note(": reasoning-era fit")
+(results era are active now)
+(5 observations deleted)
+(3 missing values generated)
+(all observations in frame paths matched)
+(1 variable copied from linked frame)
+file
+    C:\Users\drood\AppData\Local\Temp\stata_worker_default_7505d64a54_74609fe
+    > 5bb_pvg1z1gw\ST_2353c_3fcg_000031.tmp saved as .dta format
+file output/figures/feller_paths_era_OpenAI.png written in PNG format
+file output/figures/feller_paths_era_Anthropic.png written in PNG format
+file output/figures/feller_paths_era_Google.png written in PNG format
+
+. 
+. *
+. * Figure: frontier models by company, with quantiles of paths simulated from 
+> the first and latest models at the point estimates
+. * (the Wald distribution of gamma spans 0, where B = -1/gamma is infinite, so
+>  parameter draws are not used)
+. *
+. est restore main
+(results main are active now)
+
+. scalar tend = 2028
+
+. sum year, meanonly
+
+. scalar ti = r(min)
+
+. scalar tfin = r(max)
+
+. sum Y if year==ti, meanonly
+
+. scalar Yi = r(mean)
+
+. sum Y if year==tfin, meanonly
+
+. scalar Yf = r(mean)
+
+. local cap 200  // top of the plotted ECI range
+
+. foreach if in i f {
+  2.   local t0 = cond("`if'"=="i", ti, tfin)
+  3.   mata sim = asdfSimPaths(`=tend-`t0'', 400, 25, 10000, `=Y`if'', `t0', 20
+> , 0, 0, asdfSimbernoudiff(), 0)  // what asdfSim calls: time span, points kep
+> t, steps per point, paths, Y0, t0, quantiles; V = 0: no parameter draws
+  4.   mata simt = *sim[1]; eciq = st_numscalar("ECI0") :+ st_numscalar("ECIsca
+> le") * ln((*sim[4])[, (1,5,10,15,19)])  // 5th, 25th, 50th, 75th, 95th percen
+> tiles
+  5.   mata _editmissing(eciq, `cap'); eciq = eciq :* (eciq :< `cap') + `cap' *
+>  (eciq :>= `cap')        // paths that have reached infinity are missing
+  6.   getmata year`if'=simt (q`if'*)=eciq, double force replace
+  7. }
+
+. cap graph set window fontface "LM Roman 10"
+
+. twoway rarea qi1 qi5 yeari, color(gs14) lwidth(none) || rarea qi2 qi4 yeari, 
+> color(gs11) lwidth(none) || line qi3 yeari, lcolor(gs6)     || rarea qf1 qf5 
+> yearf, color(stc1%25) lwidth(none) || rarea qf2 qf4 yearf, color(stc1%45) lwi
+> dth(none) || line qf3 yearf, lcolor(stc1)     || connected eci year if compan
+> y=="OpenAI"   , lcolor(stc5) mcolor(stc5) msize(small) lwidth(thin)     || co
+> nnected eci year if company=="Anthropic", lcolor(stc2) mcolor(stc2) msize(sma
+> ll) lwidth(thin)     || connected eci year if company=="Google"   , lcolor(st
+> c3) mcolor(stc3) msize(small) lwidth(thin)     xlabel(2023(1)2028) ylabel(120
+> (20)`cap', angle(hor)) yscale(range(120 `cap')) xtitle("") ytitle("ECI (floor
+> ed fractional logit)")     legend(order(7 "OpenAI" 8 "Anthropic" 9 "Google" 3
+>  "Median, from GPT-4 (Mar 2023)" 2 "25th-75th percentiles" 1 "5th-95th percen
+> tiles" 6 "Median, from GPT-6.2 Astra (Nov 2026)") pos(11) ring(0) cols(1) siz
+> e(small) region(lstyle(none) fcolor(none)))     note("Frontier models, each l
+> inked to the same company's previous frontier model. Bernoulli diffusion fitt
+> ed to exp(ECI) over those links;" "10,000 simulated paths per fan, at the poi
+> nt estimates (no parameter uncertainty). Values above `cap' are plotted at `c
+> ap'.", size(vsmall))     name(feller_frontier, replace)
+
+. graph export "output/figures/feller_frontier.png", width(2400) replace
+file output/figures/feller_frontier.png written in PNG format
+
+. log close
+      name:  <unnamed>
+       log:  d:\OneDrive\Documents\Work\Clients & prospects\EpochAI\ECI\freqci\
+> output/feller/frontier_feller.log
+  log type:  text
+ closed on:  20 Nov 2026, 17:39:11
+-------------------------------------------------------------------------------

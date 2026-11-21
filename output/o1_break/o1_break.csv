@@ -1,0 +1,16 @@
+method,statistic,estimate,se,p_wald,df,p_score
+two-stage OLS,level at break,130.3137,0.7154,,,
+two-stage OLS,slope before (ECI/yr),6.3206,2.5293,0.0125,,
+two-stage OLS,jump,3.5572,1.3663,0.0092,,
+two-stage OLS,slope change (ECI/yr),10.1668,2.41,0.0,,
+two-stage OLS,acceleration (after/before),2.6085,0.9603,0.0939,,
+two-stage OLS,jump in years of pre-break progress,0.5628,0.3894,0.1483,,
+one-stage,score test: jump = 0,2.2204,,,1.0,0.1362
+one-stage,score test: slope change = 0,2.8572,,,1.0,0.091
+one-stage,score test: jump = slope change = 0,2.9203,,,2.0,0.2322
+one-stage,level at break,130.5779,1.9657,,,
+one-stage,slope before (ECI/yr),7.3394,3.1223,0.0187,,
+one-stage,jump,4.4673,1.8874,0.0179,,
+one-stage,slope change (ECI/yr),7.3019,3.2252,0.0236,,
+one-stage,acceleration (after/before),1.9949,0.8388,0.2356,,
+one-stage,jump in years of pre-break progress,0.6087,0.4752,0.2003,,

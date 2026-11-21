@@ -325,13 +325,19 @@ class FracLogit:
         return a * np.einsum("na,nab,nb->n", D, sub, D)
 
     def cluster_meat(self, p, clusters, cr2=False):
-        """sum_g S_g S_g' over clusters (CR0), or with each cluster's working residuals adjusted by
+        """sum_g S_g S_g' over clusters (CR0 or CR2): see cluster_scores."""
+        Sg = self.cluster_scores(p, clusters, cr2).values
+        return Sg.T @ Sg
+
+    def cluster_scores(self, p, clusters, cr2=False):
+        """S_g, the summed scores of each cluster, as a DataFrame (one row per cluster label, one column
+        per parameter); sum_g S_g S_g' is the CR0 meat. With cr2, each cluster's working residuals are adjusted by
         (I - H_gg)^(-1/2) first (CR2). Score i is x_i u_i with x_i = sqrt(a_i) d_i and u_i = s_i/x_i its
         working residual, so the adjustment rescales the u's of a cluster jointly; lnomega's score is
         adjusted by the same matrix. H_gg[i, j] = sqrt(a_i a_j) d_i' I^-1 d_j. Directions in which
         I - H_gg is singular (a version whose only score is in the cluster, fitted exactly) get zero
         weight, the generalized inverse of Bell and McCaffrey."""
-        codes = pd.factorize(np.asarray(clusters))[0]
+        codes, labels = pd.factorize(np.asarray(clusters))
         if codes.shape[0] != self.y.size or (codes < 0).any():
             raise ValueError("clusters must give one non-missing label per score")
         S = self.score_obs(p)
@@ -362,8 +368,7 @@ class FracLogit:
         K = self.k + 1
         Sg = np.zeros((codes.max() + 1, K))
         np.add.at(Sg, (np.repeat(codes, 4), self.cols.ravel()), S.ravel())
-        Sg = Sg[:, : self.k]
-        return Sg.T @ Sg
+        return pd.DataFrame(Sg[:, : self.k], index=labels, columns=self.names)
 
     # ------------------------------------------------------------------ start and fit
     def start(self):

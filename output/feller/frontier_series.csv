@@ -1,0 +1,33 @@
+company,model,t,eci,se,n_benchmarks,predecessor,gap_days,eci_gain
+Anthropic,Claude 2,11jul2023,118.389,2.705011,6,,,
+Anthropic,Claude 3 Opus,29feb2024,126.6072,1.969527,13,Claude 2,233,8.218254
+Anthropic,Claude 3.5 Sonnet,20jun2024,130,0,12,Claude 3 Opus,112,3.392769
+Anthropic,Claude 3.7 Sonnet,24feb2025,141.2232,.9920702,18,Claude 3.5 Sonnet,249,11.22321
+Anthropic,Claude Opus 4,22may2025,142.6682,1.005263,19,Claude 3.7 Sonnet,87,1.444977
+Anthropic,Claude Opus 4.1,05aug2025,144.5611,1.254058,16,Claude Opus 4,75,1.892914
+Anthropic,Claude Opus 4.5,24nov2025,151.1555,1.168034,29,Claude Opus 4.1,111,6.594452
+Anthropic,Claude Opus 4.6,05feb2026,155.6378,1.11783,27,Claude Opus 4.5,73,4.482254
+Anthropic,Claude Opus 4.7,16apr2026,156.6245,1.151139,24,Claude Opus 4.6,70,.9866791
+Anthropic,Claude Opus 4.8,28may2026,159.0256,1.325826,26,Claude Opus 4.7,42,2.401138
+Anthropic,Claude Fable 5,09jun2026,163.5486,1.772913,26,Claude Opus 4.8,12,4.522995
+Anthropic,Claude Fable 5.1,01sep2026,165.9386,1.968851,25,Claude Fable 5,84,2.39003
+Anthropic,Claude Fable 5.2,09nov2026,171.9584,2.620193,21,Claude Fable 5.1,69,6.019791
+Google,Gemini 2.0 Pro,05feb2025,135.4629,1.364008,5,,,
+Google,Gemini 2.5 Pro (Mar 2025),31mar2025,143.9784,1.12925,10,Gemini 2.0 Pro,54,8.515442
+Google,Gemini 3 Pro,18nov2025,152.524,1.09102,19,Gemini 2.5 Pro (Mar 2025),232,8.545624
+Google,Gemini 3.1 Pro,19feb2026,155.0524,1.340567,28,Gemini 3 Pro,93,2.528427
+Google,Gemini 4 Argon,13oct2026,165.5657,1.897199,22,Gemini 3.1 Pro,236,10.51329
+Google,Gemini 4 Carbon,10nov2026,169.1566,2.302755,15,Gemini 4 Argon,28,3.590912
+OpenAI,GPT-4 (Mar 2023),14mar2023,124.2265,2.834935,7,,,
+OpenAI,GPT-4o (May 2024),13may2024,128.481,1.743322,8,GPT-4 (Mar 2023),426,4.254517
+OpenAI,o1-preview,12sep2024,135.7465,1.55102,8,GPT-4o (May 2024),122,7.265457
+OpenAI,o1,17dec2024,142.4947,.8498365,17,o1-preview,96,6.748199
+OpenAI,o3,16apr2025,147.0218,.9667686,25,o1,120,4.527084
+OpenAI,o3-pro,10jun2025,147.4922,1.265308,7,o3,55,.4704285
+OpenAI,GPT-5,07aug2025,150,0,28,o3-pro,58,2.507813
+OpenAI,GPT-5 Pro,07oct2025,150.9562,1.299083,7,GPT-5,61,.9562378
+OpenAI,GPT-5.2 Pro,11dec2025,156.4638,1.417752,6,GPT-5 Pro,65,5.507538
+OpenAI,GPT-5.4 Pro,05mar2026,159.4197,1.427499,9,GPT-5.2 Pro,84,2.955933
+OpenAI,GPT-5.5 Pro,23apr2026,162.3095,1.650447,10,GPT-5.4 Pro,49,2.889755
+OpenAI,GPT-6 Astra,03sep2026,168.9508,2.229128,26,GPT-5.5 Pro,133,6.641342
+OpenAI,GPT-6.2 Astra,17nov2026,173.1301,2.856477,11,GPT-6 Astra,75,4.17926

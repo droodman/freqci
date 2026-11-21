@@ -1,0 +1,39 @@
+model,maker,reason
+GPT-4 (Mar 2023),OpenAI,flagship at release
+GPT-4o (May 2024),OpenAI,flagship at release
+o1-preview,OpenAI,top reasoning model at release
+o1,OpenAI,top reasoning model at release
+o1-pro,OpenAI,top tier of o1
+o3,OpenAI,top reasoning model at release
+o3-pro,OpenAI,top tier of o3
+GPT-5,OpenAI,flagship at release
+GPT-5 Pro,OpenAI,top tier of GPT-5
+GPT-5.2 Pro,OpenAI,top tier of GPT-5.2
+GPT-5.4 Pro,OpenAI,top tier of GPT-5.4
+GPT-5.5 Pro,OpenAI,top tier of GPT-5.5
+GPT-6 Astra,OpenAI,Astra tier (user's classification)
+GPT-6.2 Astra,OpenAI,Astra tier (user's classification)
+Claude 2,Anthropic,flagship at release
+Claude 2.1,Anthropic,flagship at release
+Claude 3 Opus,Anthropic,flagship at release
+Claude 3.5 Sonnet,Anthropic,Anthropic's top model at release
+Claude 3.7 Sonnet,Anthropic,Anthropic's top model at release
+Claude Opus 4,Anthropic,Opus tier
+Claude Opus 4.1,Anthropic,Opus tier
+Claude Opus 4.5,Anthropic,Opus tier
+Claude Opus 4.6,Anthropic,Opus tier
+Claude Opus 4.7,Anthropic,Opus tier
+Claude Opus 4.8,Anthropic,Opus tier
+Claude Mythos Preview,Anthropic,Mythos tier
+Claude Fable 5,Anthropic,Fable tier
+Claude Fable 5.1,Anthropic,Fable tier
+Claude Fable 5.2,Anthropic,Fable tier
+Gemini 1.5 Pro (Feb 2024),Google DeepMind,Google's top available model at release
+Gemini 2.0 Pro,Google DeepMind,flagship at release
+Gemini 2.5 Pro (Mar 2025),Google DeepMind,flagship at release
+Gemini 2.5 Deep Think,Google DeepMind,top tier of Gemini 2.5
+Gemini 3 Pro,Google DeepMind,flagship at release
+Gemini 3 Deep Think,Google DeepMind,top tier of Gemini 3
+Gemini 3.1 Pro,Google DeepMind,flagship at release
+Gemini 4 Argon,Google DeepMind,Argon tier (user's classification)
+Gemini 4 Carbon,Google DeepMind,Carbon tier (user's classification)

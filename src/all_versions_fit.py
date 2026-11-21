@@ -24,7 +24,9 @@ is one score, so CR2 there is HC2.
 
 Reports convergence diagnostics and agreement with the model-level fit on Epoch's sample. Writes
 output/all_versions/all_versions_eci.csv (ECI, SE, release date and score count of every version) and
-output/figures/all_versions_eci_vs_releasedate.png.
+output/figures/all_versions_eci_vs_releasedate.png and model_level_eci_vs_releasedate.png (the model-level fit on Epoch's
+sample; frontier models orange, at version level the highest-effort version of each, see top_effort).
+Also all_versions_frontier_eci_ci.png and model_level_frontier_eci_ci.png: the frontier models alone, with 90% CIs.
 """
 import sys
 from pathlib import Path
@@ -63,8 +65,48 @@ def version_data():
     v = g.agg(model=("model", "first"), raw=("raw", "mean"), reports=("raw", "size"), floor=("floor", "first"),
               ceiling=("ceiling", "first"), date=("date", "first"), pre2023=("pre2023", "first"),
               superseded=("superseded", "first"), fails_inclusion=("fails_inclusion", "first"),
-              in_eci=("in_eci", "any")).reset_index()
+              in_eci=("in_eci", "any"), frontier=("frontier", "first")).reset_index()
     return v
+
+
+def version_anchors(v):
+    """The version of each anchor model with the most scores."""
+    n_scores = v.groupby("model_version").size()
+    return {n_scores[v.loc[v["model"] == m, "model_version"].unique()].idxmax(): val for m, val in ANCHOR_MODELS.items()}
+
+
+# _unknown: taken to be the maximum effort, run by the provider and reported without naming the setting
+LEVELS = {"none": 0, "minimal": 0, "low": 1, "medium": 2, "high": 3, "xhigh": 4, "max": 5, "promax": 6, "unknown": 7}
+
+
+def effort_rank(version):
+    """Reasoning effort read from the suffix of a version name: a named level (none ... promax) ranks above any
+    thinking-token budget (_1K ... _128K, ranked by size); _unknown ranks highest; no suffix gives NaN."""
+    suffix = version.rsplit("_", 1)[-1].lower() if "_" in version else ""
+    if suffix in LEVELS:
+        return 10 + LEVELS[suffix]
+    if suffix.endswith("k") and suffix[:-1].isdigit():
+        return int(suffix[:-1]) / 1000
+    return np.nan
+
+
+def top_effort(versions, model, scores):
+    """The highest-effort version of each model. Ties, and models with no effort labels, go to a release over a
+    pre-release, then to the version with the most scores."""
+    d = pd.DataFrame({"version": versions, "model": model, "scores": scores})
+    d["rank"] = d["version"].map(effort_rank).fillna(-1)
+    d["release"] = ~d["version"].str.contains("pre-release")
+    return set(d.sort_values(["rank", "release", "scores"], ascending=False).drop_duplicates("model")["version"])
+
+
+def estimation_sample(df, unit):
+    """df without floor violators (if DROP_FLOOR_VIOLATORS) and without what estimable() drops; also returns
+    the floor violators."""
+    bad = eci_data.floor_violation(df["raw"], df["benchmark"], df["floor"]) if DROP_FLOOR_VIOLATORS \
+        else np.zeros(len(df), dtype=bool)
+    viol, df = df[bad], df[~bad].reset_index(drop=True)
+    keep = estimable(df["raw"], df[unit], df["benchmark"], df["floor"], df["ceiling"])
+    return df[keep].reset_index(drop=True), viol
 
 
 def fit(df, unit, anchors, cov_type=COV_TYPE, start=None):
@@ -83,25 +125,14 @@ if __name__ == "__main__":
     print(f"version-level data: {len(v)} scores, {v['model_version'].nunique()} versions of {v['model'].nunique()} models, "
           f"{v['benchmark'].nunique()} benchmarks; {(v['reports'] > 1).sum()} cells averaged over duplicate reports")
 
-    # anchors: the version of each anchor model with the most scores
-    n_scores = v.groupby("model_version").size()
-    anchors = {}
-    for model, val in ANCHOR_MODELS.items():
-        vs = v.loc[v["model"] == model, "model_version"].unique()
-        anchors[n_scores[vs].idxmax()] = val
+    anchors = version_anchors(v)
     print("anchor versions:", anchors)
-
-    if DROP_FLOOR_VIOLATORS:
-        bad = eci_data.floor_violation(v["raw"], v["benchmark"], v["floor"])
-        print(f"floor violators dropped (p < {eci_data.FLOOR_ALPHA}): {bad.sum()} scores: "
-              + "; ".join(f"{r.model_version} on {r.benchmark}" for r in v[bad].itertuples()))
-        v = v[~bad].reset_index(drop=True)
-        n_scores = v.groupby("model_version").size()
-    keep = estimable(v["raw"], v["model_version"], v["benchmark"], v["floor"], v["ceiling"])
-    print(f"estimable sample: {keep.sum()} scores, {v.loc[keep, 'model_version'].nunique()} versions, "
-          f"{v.loc[keep, 'benchmark'].nunique()} benchmarks; "
-          f"{v['model_version'].nunique() - v.loc[keep, 'model_version'].nunique()} versions dropped")
-    v = v[keep].reset_index(drop=True)
+    n_before = v["model_version"].nunique()
+    v, viol = estimation_sample(v, "model_version")
+    print(f"floor violators dropped (p < {eci_data.FLOOR_ALPHA}): {len(viol)} scores: "
+          + "; ".join(f"{r.model_version} on {r.benchmark}" for r in viol.itertuples()))
+    print(f"estimable sample: {len(v)} scores, {v['model_version'].nunique()} versions, "
+          f"{v['benchmark'].nunique()} benchmarks; {n_before - v['model_version'].nunique()} versions dropped")
     n_scores = v.groupby("model_version").size()
 
     res, eci, eci_se = fit(v, "model_version", anchors)
@@ -115,7 +146,7 @@ if __name__ == "__main__":
         print(pd.DataFrame({"eci": ext, "se": eci_se[ext.index], "scores": n_scores[ext.index]}).round(1).to_string())
 
     # comparison with the model-level fit on Epoch's sample: best version of each ECI model
-    e = eci_data.load(check=False)
+    e, _ = estimation_sample(eci_data.load(check=False), "model")   # same sample rules as the version-level fit
     res_e, eci_e, se_e = fit(e, "model", ANCHOR_MODELS)
     print(f"\nEpoch-sample model-level fit: converged {res_e.converged}, {res_e.seconds:.0f} s")
     v2m = v.drop_duplicates("model_version").set_index("model_version")["model"]
@@ -137,16 +168,60 @@ if __name__ == "__main__":
     out.sort_values("eci", ascending=False).to_csv(outdir / "all_versions_eci.csv", index_label="model_version")
 
     # ------------------------------------------------------------------ ECI against release date
-    BLUE, GRAY = "#2a78d6", "#c8c7c1"
+    # version level: each version at its own release; model level: each model at its earliest version in the
+    # model-level sample. Orange: frontier models (data/frontier_models.csv); at version level only the
+    # highest-effort version of each (top_effort). Both figures share their axis ranges.
+    BLUE, ORANGE, GRAY = "#2a78d6", "#ff7a00", "#c8c7c1"
     plt.rcParams["font.family"] = "LM Roman 10"
     figdir = here / "output" / "figures"
     figdir.mkdir(parents=True, exist_ok=True)
-    fig, ax = plt.subplots(figsize=(7, 4.5))
-    ax.scatter(date, eci, s=12, color=BLUE, edgecolor="white", lw=0.4)
-    ax.set_xlabel("release date")
-    ax.set_ylabel("ECI, floored fractional logit by version")
-    ax.grid(color=GRAY, lw=0.5)
-    ax.spines[["top", "right"]].set_visible(False)
-    fig.savefig(figdir / "all_versions_eci_vs_releasedate.png", dpi=150, bbox_inches="tight")
-    print(f"\nscatter of ECI against release date: {date.notna().sum()} dated versions "
-          f"({date.isna().sum()} undated, not shown) -> output/figures/all_versions_eci_vs_releasedate.png")
+    top = top_effort(eci.index, out["model"], out["scores"])
+    front_v = (v.drop_duplicates("model_version").set_index("model_version")["frontier"].reindex(eci.index).astype(bool)
+               & eci.index.isin(top))
+    date_e = pd.to_datetime(e["date"]).groupby(e["model"]).min().reindex(eci_e.index)
+    front_e = e.groupby("model")["frontier"].first().reindex(eci_e.index).astype(bool)
+    xlim = (min(date.min(), date_e.min()) - pd.Timedelta(60, unit="D"), max(date.max(), date_e.max()) + pd.Timedelta(60, unit="D"))
+    ylim = (min(eci.min(), eci_e.min()) - 4, max(eci.max(), eci_e.max()) + 4)
+
+    def scatter(x, y, front, label_front, ylabel, fname):
+        fig, ax = plt.subplots(figsize=(7, 4.5))
+        ax.scatter(x[~front], y[~front], s=12, color=BLUE, edgecolor="white", lw=0.4, label="other")
+        ax.scatter(x[front], y[front], s=16, color=ORANGE, edgecolor="white", lw=0.4, label=label_front)
+        ax.legend(frameon=False, loc="upper left")
+        ax.set(xlabel="release date", ylabel=ylabel, xlim=xlim, ylim=ylim)
+        ax.grid(color=GRAY, lw=0.5)
+        ax.spines[["top", "right"]].set_visible(False)
+        fig.savefig(figdir / fname, dpi=150, bbox_inches="tight")
+        print(f"scatter of ECI against release date: {x.notna().sum()} dated units ({x.isna().sum()} undated, "
+              f"not shown), {front.sum()} orange -> output/figures/{fname}")
+
+    print()
+    scatter(date, eci, front_v, "frontier model, highest-effort version", "ECI, floored fractional logit by version",
+            "all_versions_eci_vs_releasedate.png")
+    scatter(date_e, eci_e, front_e, "frontier model", "ECI, floored fractional logit by model (Epoch's sample)",
+            "model_level_eci_vs_releasedate.png")
+
+    # frontier models only, with 90% CIs (ECI +/- 1.645 SE; the anchors have SE 0); shared axes
+    Z90 = 1.645
+    fx = pd.concat([date[front_v], date_e[front_e]])
+    flo = pd.concat([(eci - Z90 * eci_se)[front_v], (eci_e - Z90 * se_e.reindex(eci_e.index))[front_e]])
+    fhi = pd.concat([(eci + Z90 * eci_se)[front_v], (eci_e + Z90 * se_e.reindex(eci_e.index))[front_e]])
+    fxlim = (fx.min() - pd.Timedelta(60, unit="D"), fx.max() + pd.Timedelta(60, unit="D"))
+    fylim = (flo.min() - 2, fhi.max() + 2)
+
+    def frontier_scatter(x, y, se, ylabel, fname):
+        x, y, se = x.dropna(), y[x.notna()], se.reindex(y.index)[x.notna()]
+        fig, ax = plt.subplots(figsize=(7, 4.5))
+        ax.errorbar(x, y, yerr=Z90 * se, fmt="o", ms=4, color=ORANGE, mec="white", mew=0.4, ecolor=ORANGE,
+                    elinewidth=1, capsize=0, label="frontier model, 90% CI")
+        ax.legend(frameon=False, loc="upper left")
+        ax.set(xlabel="release date", ylabel=ylabel, xlim=fxlim, ylim=fylim)
+        ax.grid(color=GRAY, lw=0.5)
+        ax.spines[["top", "right"]].set_visible(False)
+        fig.savefig(figdir / fname, dpi=150, bbox_inches="tight")
+        print(f"frontier models with 90% CIs: {len(x)} -> output/figures/{fname}")
+
+    frontier_scatter(date[front_v], eci[front_v], eci_se, "ECI, floored fractional logit by version",
+                     "all_versions_frontier_eci_ci.png")
+    frontier_scatter(date_e[front_e], eci_e[front_e], se_e, "ECI, floored fractional logit by model (Epoch's sample)",
+                     "model_level_frontier_eci_ci.png")
