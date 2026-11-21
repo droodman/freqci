@@ -1,8 +1,6 @@
 # freqci
 
-Frequentist alternatives to Epoch AI's ECI (Epoch Capabilities Index): fractional logit and related
-estimators fitted to Epoch's raw benchmark scores, with the chance floor and ceiling of each benchmark
-in the model rather than in the data.
+Frequentist variants of the Epoch Capabilities Index
 
 Run everything, in order, from this folder:
 
