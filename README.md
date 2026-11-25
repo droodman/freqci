@@ -8,6 +8,8 @@ Run everything, in order, from this folder:
 
 Inputs are in `data/`, code in `src/`, results in `output/`.
 
+Models of the trend in these ECIs (a broken linear trend at o1-preview, a diffusion fitted to the frontier models, and the same for METR's AECI series of Anthropic models) are in a separate repository, eci-trends. It reads this repository's `output/betabinom/model_tbl_betabinom.csv` and `eci_flf_cov.csv`, `data/frontier_models.csv` and `data/eci_scores*.csv`, and imports `eci_data.py` and `all_versions_fit.py`.
+
 ## Data (`data/`)
 
 | File | Contents |
@@ -18,7 +20,7 @@ Inputs are in `data/`, code in `src/`, results in `output/`.
 | `eci_scores.csv`, `edi_scores.csv` | Epoch's published model and benchmark scores: the Bayesian ECI |
 | `eci_scores 2026-10-13.csv`, `edi_scores 2026-10-13.csv` | The same from the earlier, frequentist ECI |
 | `benchmark_counts.csv` | Questions and repeated runs per benchmark, with notes on sources |
-| `frontier_models.csv` | Hand-made list of frontier models: those their makers presented as a global leader (OpenAI, Anthropic and Google flagships and top tiers), with a reason for each; read by `eci_data.py` into the `frontier` marker |
+| `frontier_models.csv` | Hand-made list of frontier models, with a reason for each: the top general-purpose tier of OpenAI, Anthropic and Google at each release, one tier per company at a time (later updates of a model and lower tiers released beside a higher one are left out). Read by `eci_data.py` into the `frontier` marker, and by `frontier_feller.jl` in the eci-trends repository |
 | `PR #1447.md` | Source of most question counts (Epoch website pull request) |
 | `arena_text_style_control_latest.csv` | Arena text leaderboard snapshot (downloaded by `arena_text.py` if missing) |
 | `arena_text.csv` | Arena text ratings matched to ECI models (written by `arena_text.py`) |
@@ -35,9 +37,9 @@ Inputs are in `data/`, code in `src/`, results in `output/`.
 | `My ECI.py` | Model-level fractional logit on Epoch's chance-corrected scores, compared with Epoch's published ECIs |
 | `My ECI betabinom.py` | Model-level floored fractional logit and beta-binomial on raw scores |
 | `slope_vs_difficulty.py` | Benchmark slope against difficulty, with and without the floor |
+| `link_sensitivity.py` | The unfloored and floored fractional logit refitted with probit, cauchit, complementary log-log and log-log links in place of the logit: how far each link's ECIs are from the logit's (correlations, RMS and mean absolute differences, by range of ECI) -> `output/link_sensitivity/` (not run by `run_all.py`) |
 | `all_versions_fit.py` | Floored fractional logit on all available data, with model versions as units |
 | `frontier_compare.py` | Monthly frontier from the model-level and version-level fits; difference, SE (joint sandwich across the two fits) and z |
-| `o1_break.py` | Tests for a jump and a slope change in the frontier at o1-preview (12 Sep 2024). One stage: the floored fractional logit with frontier models' abilities replaced by a broken line, clustered by model, with robust score tests. Two stage, for comparison: OLS on the frontier models' ECIs |
 | `floor_violators_check.py` | Multi-start check that dropping scores improbably far below the chance floor leaves a single optimum (prints only) |
 | `below_chance.py` | Tests every score against pure guessing at its chance floor |
 | `mirt2.py` | Two-dimensional compensatory floored model |
@@ -55,9 +57,9 @@ Inputs are in `data/`, code in `src/`, results in `output/`.
 | Folder | Files | Written by |
 |---|---|---|
 | `fraclogit/` | `model_tbl_public.csv`, `model_tbl_freq_2026-10-13.csv`: each model's ECI and CI beside Epoch's Bayesian and frequentist ECIs | `My ECI.py` |
-| `betabinom/` | `model_tbl_betabinom.csv` (ECIs and SEs from every estimator), `bench_tbl_betabinom.csv`, `params_betabinom.csv`; `bench_tbl_slope_difficulty.csv` | `My ECI betabinom.py`; `slope_vs_difficulty.py` |
+| `betabinom/` | `model_tbl_betabinom.csv` (ECIs and SEs from every estimator), `eci_flf_cov.csv` (joint covariance of the floored fractional logit ECIs), `bench_tbl_betabinom.csv`, `params_betabinom.csv`; `bench_tbl_slope_difficulty.csv` | `My ECI betabinom.py`; `slope_vs_difficulty.py` |
 | `all_versions/` | `all_versions_eci.csv`: ECI, SE, release date and score count of every model version; `frontier_compare.csv`: monthly frontier holders, ECIs, difference, SE and z | `all_versions_fit.py`, `frontier_compare.py` |
-| `o1_break/` | `o1_break.csv`: coefficients, unit-free ratios, Wald SEs and p-values, and score tests | `o1_break.py` |
+| `link_sensitivity/` | `eci_by_link.csv`: each model's ECI under the 5 links, unfloored and floored; `link_sensitivity.csv`: each link against the logit; `fits.csv`: convergence and quasi-log-likelihood of the 10 fits | `link_sensitivity.py` |
 | `below_chance/` | `below_chance.csv`: every score on a benchmark with a chance floor, with p-values against pure guessing | `below_chance.py` |
 | `mirt2/` | `model_tbl_mirt2.csv`, `bench_tbl_mirt2.csv`, `mirt2_theta.npy`; `model_tbl_mirt2_re.csv`, `bench_tbl_mirt2_re.csv`, `mirt2_re_cv.csv` | `mirt2.py`; `mirt2_re.py` |
 | `arena/` | `model_tbl_arena.csv`: ECIs with and without the Arena benchmarks | `arena_fit.py` |
@@ -77,6 +79,5 @@ Inputs are in `data/`, code in `src/`, results in `output/`.
 | `all_versions_frontier_eci_ci.png`, `model_level_frontier_eci_ci.png` | Frontier models only (version level: highest-effort version), ECI with 90% CI against release date, same axes | `all_versions_fit.py` |
 | `frontier_model_vs_version.png` | Model- and version-level frontiers by month, and their difference with 95% CI | `frontier_compare.py` |
 | `frontier_diff_pvalues.png` | Histogram of the monthly two-sided p-values for the frontier difference | `frontier_compare.py` |
-| `o1_break.png` | Frontier models' ECIs (90% CIs) with the one-stage broken line (90% band) and the two-stage OLS line | `o1_break.py` |
 | `floored2s_arena_vs_*` | ECIs with the Arena benchmarks against those without, and against Epoch's ECI | `arena_fit.py` |
 | `backtest_paths.png`, `backtest_drift.png`, `backtest_anchors.png` | Each model's ECI over refits; movement per refit; what each convention does to the others' anchors | `backtest_normalizations.py` |

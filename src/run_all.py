@@ -21,7 +21,6 @@ SCRIPTS = [
     # version-level estimates on all available data
     "all_versions_fit.py",       # floored fractional logit, model versions as units, CR2 SEs -> output/all_versions/
     "frontier_compare.py",       # model- vs version-level frontier by month, difference SEs from the joint sandwich
-    "o1_break.py",               # jump and slope change in the frontier at o1-preview (12 Sep 2024): one-stage fit with robust score tests; two-stage OLS for comparison
     "floor_violators_check.py",  # multi-start check that dropping floor violators leaves one optimum (prints only; ~15 min)
     # two-dimensional models
     "mirt2.py",                  # 2-D compensatory floored model -> output/mirt2/

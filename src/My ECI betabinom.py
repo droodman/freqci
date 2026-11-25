@@ -401,7 +401,7 @@ if __name__ == "__main__":
     model_tbl.index.name = "model"
     model_tbl.to_csv(outdir / "model_tbl_betabinom.csv")
     # joint covariance of the floored fractional logit ECIs (eci_flf), models in the order of model_tbl; the anchors'
-    # rows and columns are zero. For analyses that take the ECIs as data, e.g. frontier_feller.do
+    # rows and columns are zero. For analyses that take the ECIs as data, e.g. frontier_feller.jl in the eci-trends repository
     mnames = [f"model_{m}" for m in models]
     V_flf = S_flf ** 2 * extract(flf, fixed)[1].loc[mnames, mnames]
     assert np.allclose(np.sqrt(np.diag(V_flf)), se_flf)
