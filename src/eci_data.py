@@ -29,7 +29,10 @@ The markers describe the data; they are not regressors.
 
 Every row also carries `frontier`: the model is listed in data/frontier_models.csv, a hand-made list of
 models their makers presented as a global leader (the top general-purpose model of OpenAI, Anthropic or
-Google at release, or its top tier), independent of any ECI estimate.
+Google at release, or its top tier), independent of any ECI estimate. `metr_frontier` marks the models
+listed in data/metr_frontier_models.csv: the Anthropic models METR's AECI graph shows as frontier
+(https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/) that are in Epoch's data, with
+METR's label for each.
 
 load() returns the in_eci rows: one row per (model, benchmark) with columns model, benchmark,
 model_version, raw (unclipped, on the 0-1 scale), floor, ceiling (Epoch's, raised to the highest raw score
@@ -99,11 +102,16 @@ def raw_scores(raw_dir=DATA / "benchmark_data"):
 
 
 COLUMNS = ["model", "benchmark", "model_version", "raw", "floor", "ceiling", "ceiling_epoch", "performance", "date",
-           "benchmark_release_date", "frontier"]
+           "benchmark_release_date", "frontier", "metr_frontier"]
 
 
 def frontier_models(path=DATA / "frontier_models.csv"):
     """Models presented by their makers as a global leader; every name must be a model_group in the raw data."""
+    return set(pd.read_csv(path)["model"])
+
+
+def metr_frontier_models(path=DATA / "metr_frontier_models.csv"):
+    """Anthropic models METR's AECI graph shows as frontier; every name must be a model_group in the raw data."""
     return set(pd.read_csv(path)["model"])
 MARKERS = ["pre2023", "not_best", "superseded", "fails_inclusion", "in_eci"]
 
@@ -123,10 +131,11 @@ def load_all(raw_dir=DATA / "benchmark_data"):
     informative = cells[cells["performance"].between(LO, HI)].groupby("model").size()
     r["fails_inclusion"] = r["model"].map(informative).fillna(0) < MIN_INFORMATIVE
     r["in_eci"] = ~(r["pre2023"] | r["not_best"] | r["superseded"] | r["fails_inclusion"])
-    frontier = frontier_models()
-    if missing := frontier - set(r["model"]):
-        raise ValueError(f"frontier_models.csv names models with no ECI-benchmark scores: {sorted(missing)}")
-    r["frontier"] = r["model"].isin(frontier)
+    for col, listed, file in (("frontier", frontier_models(), "frontier_models.csv"),
+                              ("metr_frontier", metr_frontier_models(), "metr_frontier_models.csv")):
+        if missing := listed - set(r["model"]):
+            raise ValueError(f"{file} names models with no ECI-benchmark scores: {sorted(missing)}")
+        r[col] = r["model"].isin(listed)
     return r.sort_values(["model", "benchmark", "raw"], ascending=[True, True, False]).reset_index(drop=True)[COLUMNS + MARKERS]
 
 
@@ -154,6 +163,9 @@ if __name__ == "__main__":
           f"raw below floor {(df['raw'] < df['floor']).sum()}, above Epoch's ceiling {(df['raw'] > df['ceiling_epoch']).sum()}")
     print(f"frontier models: {a.loc[a['frontier'], 'model'].nunique()} with scores, "
           f"{df.loc[df['frontier'], 'model'].nunique()} in Epoch's sample")
+    print(f"METR frontier models: {a.loc[a['metr_frontier'], 'model'].nunique()} with scores, "
+          f"{df.loc[df['metr_frontier'], 'model'].nunique()} in Epoch's sample: "
+          + ", ".join(sorted(df.loc[df['metr_frontier'], 'model'].unique())))
     raised = a.loc[a["ceiling"] > a["ceiling_epoch"]].groupby("benchmark")[["ceiling_epoch", "ceiling"]].first()
     if len(raised):
         print("ceilings raised to the highest raw score:\n" + raised.to_string())

@@ -21,6 +21,7 @@ Models of the trend in these ECIs (a broken linear trend at o1-preview, a diffus
 | `eci_scores 2026-10-13.csv`, `edi_scores 2026-10-13.csv` | The same from the earlier, frequentist ECI |
 | `benchmark_counts.csv` | Questions and repeated runs per benchmark, with notes on sources |
 | `frontier_models.csv` | Hand-made list of frontier models, with a reason for each: the top general-purpose tier of OpenAI, Anthropic and Google at each release, one tier per company at a time (later updates of a model and lower tiers released beside a higher one are left out). Read by `eci_data.py` into the `frontier` marker, and by `frontier_feller.jl` in the eci-trends repository |
+| `metr_frontier_models.csv` | The Anthropic models METR's AECI graph ([METR, 5 Nov 2026](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/)) shows as frontier, by our name and METR's label (`metr_label`); internal-only snapshots without Epoch scores are left out. Read by `eci_data.py` into the `metr_frontier` marker |
 | `PR #1447.md` | Source of most question counts (Epoch website pull request) |
 | `arena_text_style_control_latest.csv` | Arena text leaderboard snapshot (downloaded by `arena_text.py` if missing) |
 | `arena_text.csv` | Arena text ratings matched to ECI models (written by `arena_text.py`) |
@@ -34,6 +35,7 @@ Models of the trend in these ECIs (a broken linear trend at o1-preview, a diffus
 | `run_all.py` | Runs every analysis below, in order |
 | `eci_data.py` | Builds the estimation data from the raw scores. `load()` reproduces Epoch's ECI sample exactly (and checks it); `load_all()` returns every score with markers for Epoch's sample restrictions. Also the floor-violation rule (`floor_violation`) and the raised ceilings |
 | `fraclogit.py` | The fractional logit estimator (`FracLogit`): chance floors and ceilings, weights, unbounded (ELO-type) scores, HC0/HC2 and clustered CR0/CR2 standard errors; `estimable()` drops units and benchmarks that cannot be estimated |
+| `fraclogit_jl/` | Julia version of `FracLogit` for bounded scores (`FracLogit.jl`: floors, ceilings, weights, HC0 or model-based standard errors; no unbounded scores, HC2 or clustering), a Julia project (`Project.toml`), `export_testdata.py` (writes Epoch's sample and the Python fit to `testdata/` and times the Python fit) and `compare.jl` (checks the Julia fit against it and times it): `python src/fraclogit_jl/export_testdata.py`, then `julia --project=src/fraclogit_jl src/fraclogit_jl/compare.jl`. Not run by `run_all.py` |
 | `My ECI.py` | Model-level fractional logit on Epoch's chance-corrected scores, compared with Epoch's published ECIs |
 | `My ECI betabinom.py` | Model-level floored fractional logit and beta-binomial on raw scores |
 | `slope_vs_difficulty.py` | Benchmark slope against difficulty, with and without the floor |
