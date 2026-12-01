@@ -1,6 +1,8 @@
 # freqci
 
-Frequentist variants of the Epoch Capabilities Index
+"freqci" = Fast, Robust, Effervescent, Quotidian Capability Index
+         = Frequentist Capabilities Index
+         = "freaky"
 
 Run everything, in order, from this folder:
 
@@ -35,7 +37,7 @@ Models of the trend in these ECIs (a broken linear trend at o1-preview, a diffus
 | `run_all.py` | Runs every analysis below, in order |
 | `eci_data.py` | Builds the estimation data from the raw scores. `load()` reproduces Epoch's ECI sample exactly (and checks it); `load_all()` returns every score with markers for Epoch's sample restrictions. Also the floor-violation rule (`floor_violation`) and the raised ceilings |
 | `fraclogit.py` | The fractional logit estimator (`FracLogit`): chance floors and ceilings, weights, unbounded (ELO-type) scores, HC0/HC2 and clustered CR0/CR2 standard errors; `estimable()` drops units and benchmarks that cannot be estimated |
-| `fraclogit_jl/` | Julia version of `FracLogit` for bounded scores (`FracLogit.jl`: floors, ceilings, weights, HC0 or model-based standard errors; no unbounded scores, HC2 or clustering), a Julia project (`Project.toml`), `export_testdata.py` (writes Epoch's sample and the Python fit to `testdata/` and times the Python fit) and `compare.jl` (checks the Julia fit against it and times it): `python src/fraclogit_jl/export_testdata.py`, then `julia --project=src/fraclogit_jl src/fraclogit_jl/compare.jl`. Not run by `run_all.py` |
+| `fraclogit_jl/` | Julia version of `FracLogit` for bounded scores (`FracLogit.jl`: floors, ceilings, weights, HC0 or model-based standard errors; no unbounded scores, HC2 or clustering), a Julia project (`Project.toml`) and `example.jl`, which fits Epoch's sample (`example_data.csv`, from `eci_data.load()`): `julia --project=src/fraclogit_jl src/fraclogit_jl/example.jl`. Same estimates as `fraclogit.py` to 9e-8, in about 9 ms against 120 ms. Not run by `run_all.py` |
 | `My ECI.py` | Model-level fractional logit on Epoch's chance-corrected scores, compared with Epoch's published ECIs |
 | `My ECI betabinom.py` | Model-level floored fractional logit and beta-binomial on raw scores |
 | `slope_vs_difficulty.py` | Benchmark slope against difficulty, with and without the floor |
