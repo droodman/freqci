@@ -2,6 +2,8 @@
 
 "freqci" = Frequentist Capability Index = Fast, Robust, Effervescent, Quotidian Capability Index = "freaky"
 
+A variant of the ECI using the fractional logit model. In the preferred "floored fractional logit," guessing floors, as well as ceilings created by impossible benchmark tasks, are factored into the modeling rather than the data preparation.
+
 Run everything, in order, from this folder:
 
     python src/run_all.py
