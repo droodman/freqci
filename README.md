@@ -1,9 +1,7 @@
 # freqci
 
-<p style="padding-left: 2em; text-indent: -2em;">"freqci" = Fast, Robust, Effervescent, Quotidian Capability Index \
-         = Frequentist Capability Index \
-         = "freaky"
-</p>
+"freqci" = Fast, Robust, Effervescent, Quotidian Capability Index = Frequentist Capability Index = "freaky"
+
 Run everything, in order, from this folder:
 
     python src/run_all.py
