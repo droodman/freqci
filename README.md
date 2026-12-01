@@ -1,7 +1,7 @@
 # freqci
 
-"freqci" = Fast, Robust, Effervescent, Quotidian Capability Index
-         = Frequentist Capabilities Index
+"freqci" = Fast, Robust, Effervescent, Quotidian Capability Index \
+         = Frequentist Capability Index \
          = "freaky"
 
 Run everything, in order, from this folder:
